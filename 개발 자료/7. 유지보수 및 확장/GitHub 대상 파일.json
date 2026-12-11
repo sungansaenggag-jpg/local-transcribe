@@ -1,13 +1,13 @@
 [
   {
     "path": "AGENTS.md",
-    "size": 3211,
-    "sha256": "a036a8d29a539b7d4a261e19004a906b07b4a48bfbbce10cddcad5b9795e736b"
+    "size": 3232,
+    "sha256": "740a176777fdff446d06dc2d5a74f556bb0cb31520d1eae216e412ad17c215cd"
   },
   {
     "path": "README.md",
-    "size": 2905,
-    "sha256": "1b576ec4d9e97b3e07073bd24bcefa22cfd5ab9300dbe8ece1bdd39964a57b30"
+    "size": 2931,
+    "sha256": "e63b3284f491c78f2363c5fbd3a936ac5e511db64795261ef183be630196ef30"
   },
   {
     "path": "개발 자료/.gitattributes",
@@ -426,8 +426,8 @@
   },
   {
     "path": "개발 자료/5. 성능 및 검증/구성 검증 결과.md",
-    "size": 6229,
-    "sha256": "9578a01e8574ff145ca89ebf46397edbf8a0ff55509ca70b783be6047a682f7e"
+    "size": 6542,
+    "sha256": "effcc0b4e5f9a3473835eafa261059bdcdfe05bb80b1127226d558ac784d31a8"
   },
   {
     "path": "개발 자료/5. 성능 및 검증/구성 시험.py",

@@ -1,0 +1,65 @@
+# Allow only the product, development materials and repository entry points at the root.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/AGENTS.md
+!/LICENSE
+!/완성품/
+!/개발 자료/
+
+# Local credentials, runtime, model caches and generated jobs at any depth
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.log
+.venv/
+venv/
+__pycache__/
+*.pyc
+models/
+.cache/
+wheels/
+runs/
+checks/
+*.whl
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.srt
+*.vtt
+/완성품/프로그램/*.md
+/완성품/프로그램/*.txt
+/완성품/프로그램/*.json
+!/완성품/프로그램/asset-sha256.json
+
+# Recordings and video; allow the six archived, provenance-checked fixtures by name.
+*.[wW][aA][vV]
+*.[mM][pP]3
+*.[fF][lL][aA][cC]
+*.[oO][gG][gG]
+*.[oO][pP][uU][sS]
+*.[mM]4[aA]
+*.[mM][pP]4
+*.[aA][aA][cC]
+*.[wW][mM][aA]
+*.[wW][mM][vV]
+*.[mM][oO][vV]
+*.[wW][eE][bB][mM]
+*.[mM][kK][vV]
+*.[aA][vV][iI]
+*.[aA][iI][fF][fF]
+*.[aA][mM][rR]
+*.3[gG][pP]
+!/개발 자료/5. 성능 및 검증/시험 자료/02-한국어-두화자.wav
+!/개발 자료/5. 성능 및 검증/시험 자료/03-한국어-모델비교.wav
+!/개발 자료/5. 성능 및 검증/시험 자료/04-무음.wav
+!/개발 자료/5. 성능 및 검증/시험 자료/05-en_us.wav
+!/개발 자료/5. 성능 및 검증/시험 자료/05-ja_jp.wav
+!/개발 자료/5. 성능 및 검증/시험 자료/06-한국어-숫자와고유명사.wav

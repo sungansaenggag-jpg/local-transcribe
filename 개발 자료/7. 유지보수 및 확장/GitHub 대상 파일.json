@@ -1,13 +1,28 @@
 [
   {
+    "path": ".gitattributes",
+    "size": 92,
+    "sha256": "8e5c24dbf452ade7f563c74c5a4d3dcb37ef6280f79b717b5ca32642c643c577"
+  },
+  {
+    "path": ".gitignore",
+    "size": 1357,
+    "sha256": "44e0de0ab59f834bc3c2455c0f6bafc53aa68c8714e2c6570a6b2c56ce5e390a"
+  },
+  {
     "path": "AGENTS.md",
-    "size": 3232,
-    "sha256": "740a176777fdff446d06dc2d5a74f556bb0cb31520d1eae216e412ad17c215cd"
+    "size": 3813,
+    "sha256": "f00cc498f01f919e3fa6bbdaac24f35d8b327cbb30fe861a6b52e47fa43c064b"
+  },
+  {
+    "path": "LICENSE",
+    "size": 1113,
+    "sha256": "cafdcfd8a1f5672d2ac7999e91a842f3ee287c7daf5002946351472bf3778dda"
   },
   {
     "path": "README.md",
-    "size": 2931,
-    "sha256": "e63b3284f491c78f2363c5fbd3a936ac5e511db64795261ef183be630196ef30"
+    "size": 3746,
+    "sha256": "19eaf2db5788eae1ae8f81110500af7d96ebf245ec843c5ad8cfe3676ee7d53e"
   },
   {
     "path": "개발 자료/.gitattributes",
@@ -18,6 +33,11 @@
     "path": "개발 자료/.gitignore",
     "size": 44,
     "sha256": "4a7d024cd9ed54e1bdc9aa57c2d533ea643d2acf60acfdef15703c00269ba04b"
+  },
+  {
+    "path": "개발 자료/1. 소스코드/Launcher.cs",
+    "size": 965,
+    "sha256": "7d84ac50f2e15aa8ae3304df5a3cb680a850a67532ac304c3cfb6df241e72a67"
   },
   {
     "path": "개발 자료/1. 소스코드/alignment_stage.py",
@@ -88,11 +108,6 @@
     "path": "개발 자료/1. 소스코드/jobs.py",
     "size": 19490,
     "sha256": "00980b3dd47703030ce8cfe7c24be8f8b753c73f1fbca9f3ae3a318ee536f0fd"
-  },
-  {
-    "path": "개발 자료/1. 소스코드/Launcher.cs",
-    "size": 965,
-    "sha256": "7d84ac50f2e15aa8ae3304df5a3cb680a850a67532ac304c3cfb6df241e72a67"
   },
   {
     "path": "개발 자료/1. 소스코드/local-transcribe.ico",
@@ -335,14 +350,9 @@
     "sha256": "c2ddbbc064d0f36fedc0537016723106e5cca3413335f2cf036c5a1b4c3c821a"
   },
   {
-    "path": "개발 자료/3. 기술 및 부품 명세/배치 명세/검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3/LICENSE.openai-whisper.txt",
-    "size": 1063,
-    "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
-  },
-  {
-    "path": "개발 자료/3. 기술 및 부품 명세/배치 명세/검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3/MODEL-SOURCE.json",
-    "size": 2201,
-    "sha256": "24ffe0277d03c1d0780a0b5eb6d01c1202087f93262413ab67f24490cccfe9a3"
+    "path": "개발 자료/3. 기술 및 부품 명세/배치 명세/검증용 부품/2. 음성 인식 모델/MODEL-INVENTORY.md",
+    "size": 3658,
+    "sha256": "b8d81b5ec4e37c31711a28a44054fa259e4461648062efad2e9cbf68caa83e35"
   },
   {
     "path": "개발 자료/3. 기술 및 부품 명세/배치 명세/검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3-turbo/LICENSE.openai-whisper.txt",
@@ -355,9 +365,14 @@
     "sha256": "7ee91ae3395f5016833a5dc8a8cc44fb1ef2a5f8208b2137b94db034fd8070eb"
   },
   {
-    "path": "개발 자료/3. 기술 및 부품 명세/배치 명세/검증용 부품/2. 음성 인식 모델/MODEL-INVENTORY.md",
-    "size": 3658,
-    "sha256": "b8d81b5ec4e37c31711a28a44054fa259e4461648062efad2e9cbf68caa83e35"
+    "path": "개발 자료/3. 기술 및 부품 명세/배치 명세/검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3/LICENSE.openai-whisper.txt",
+    "size": 1063,
+    "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
+  },
+  {
+    "path": "개발 자료/3. 기술 및 부품 명세/배치 명세/검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3/MODEL-SOURCE.json",
+    "size": 2201,
+    "sha256": "24ffe0277d03c1d0780a0b5eb6d01c1202087f93262413ab67f24490cccfe9a3"
   },
   {
     "path": "개발 자료/3. 기술 및 부품 명세/배치 명세/검증용 부품/3. 시간 정렬 모델/en/WAV2VEC2_ASR_BASE_960H/MODEL-SOURCE.json",
@@ -401,8 +416,23 @@
   },
   {
     "path": "개발 자료/3. 기술 및 부품 명세/사용 조건.md",
-    "size": 14673,
-    "sha256": "12bb1a1763ace3a134623b728049cdd1fb648d35b35ed678e5aa6a0891168307"
+    "size": 15282,
+    "sha256": "c07ae29b88f6f92ceb4eb9414edc10b2499edcbd618cc432d4cb89c4890cfe61"
+  },
+  {
+    "path": "개발 자료/3. 기술 및 부품 명세/외부 고지/ANTLR-4.9.3.txt",
+    "size": 2699,
+    "sha256": "b1b379fcaf3219593a4c433feb1b35c780bed23fafaae440b1ae2771a9521e3a"
+  },
+  {
+    "path": "개발 자료/3. 기술 및 부품 명세/외부 고지/Julius-MIT.txt",
+    "size": 1059,
+    "sha256": "60f83da40026e37e259b69158852384ff2ee20615d9103a3f86b6cff48784661"
+  },
+  {
+    "path": "개발 자료/3. 기술 및 부품 명세/외부 고지/WhisperX-BSD.txt",
+    "size": 1297,
+    "sha256": "cddc25bce26226b4a04ed12839d9006b7a4403da9020ef6428ef7282a6567441"
   },
   {
     "path": "개발 자료/4. 개발 경험과 판단/근거 색인.json",
@@ -816,8 +846,8 @@
   },
   {
     "path": "개발 자료/7. 유지보수 및 확장/GitHub 보관 범위.md",
-    "size": 2190,
-    "sha256": "d10aa5062534092b8c42a22b2a1b954adbea5740d453fc90f5b4efd80022421e"
+    "size": 2251,
+    "sha256": "8f986efc530e8bc470361bde61914af5d1a72343382afbb5132fb4bd7e91951b"
   },
   {
     "path": "개발 자료/7. 유지보수 및 확장/안내.md",
@@ -828,6 +858,11 @@
     "path": "개발 자료/8. 에이전트 스킬/CLI 사용 지침.md",
     "size": 5575,
     "sha256": "c08cfe6f54a7558550f20ca937ba55b2b26610f81741e6e57ea9b709c0004436"
+  },
+  {
+    "path": "개발 자료/8. 에이전트 스킬/local-transcribe/SKILL.md",
+    "size": 2862,
+    "sha256": "1a7e44800045f5a32f979f2e276da5637b5a6abcd4d14d371831f0dd9b199475"
   },
   {
     "path": "개발 자료/8. 에이전트 스킬/local-transcribe/references/jobs.md",
@@ -843,11 +878,6 @@
     "path": "개발 자료/8. 에이전트 스킬/local-transcribe/scripts/transcribe.py",
     "size": 8711,
     "sha256": "3c720804184e5f059c84634c5ba3857a7c7f79fae234bc2854722fd3377fa28e"
-  },
-  {
-    "path": "개발 자료/8. 에이전트 스킬/local-transcribe/SKILL.md",
-    "size": 2862,
-    "sha256": "1a7e44800045f5a32f979f2e276da5637b5a6abcd4d14d371831f0dd9b199475"
   },
   {
     "path": "완성품/.gitattributes",

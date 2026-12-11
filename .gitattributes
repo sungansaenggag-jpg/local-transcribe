@@ -1,0 +1,2 @@
+# Preserve the audited bytes of top-level files across Windows and Unix checkouts.
+/* -text

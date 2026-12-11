@@ -1,0 +1,17 @@
+{
+  "name": "CPython Windows x64",
+  "role": "프로그램 가상환경 생성, Tcl/Tk 데스크톱, pip",
+  "version": "3.13.13",
+  "file": "python-3.13.13-amd64.exe",
+  "url": "https://www.python.org/ftp/python/3.13.13/python-3.13.13-amd64.exe",
+  "provider": "https://www.python.org/downloads/release/python-31313/",
+  "sha256": "3c9c81d80f91c002ced86d645422d81432c68c7d9b6b0e974768ca2e449a4d00",
+  "size": 29143512,
+  "auth": false,
+  "license": "PSF License Agreement and incorporated software notices",
+  "terms": "https://docs.python.org/3/license.html",
+  "signer": "Python Software Foundation",
+  "installation": "공식 Windows 사용자별 Python 설치 위치를 선택. pip, venv, Tcl/Tk 사용. Windows 설치 관리자가 선택하는 기반 인터프리터는 프로젝트 외부여도 됨.",
+  "project_path": "완성품/검증/.venv/Scripts/python.exe",
+  "check": "configure.py check"
+}

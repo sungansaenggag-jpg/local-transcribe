@@ -1,0 +1,265 @@
+[
+  {
+    "name": "julius/__init__.py",
+    "date": [
+      2022,
+      9,
+      19,
+      16,
+      4,
+      36
+    ],
+    "system": 0,
+    "create": 20,
+    "extract": 20,
+    "external": 2176188416,
+    "internal": 0,
+    "compression": 8,
+    "member": "julius-0.2.7/julius/__init__.py",
+    "eol": 0
+  },
+  {
+    "name": "julius/bands.py",
+    "date": [
+      2022,
+      9,
+      19,
+      16,
+      4,
+      36
+    ],
+    "system": 0,
+    "create": 20,
+    "extract": 20,
+    "external": 2176188416,
+    "internal": 0,
+    "compression": 8,
+    "member": "julius-0.2.7/julius/bands.py",
+    "eol": 0
+  },
+  {
+    "name": "julius/core.py",
+    "date": [
+      2022,
+      9,
+      19,
+      16,
+      4,
+      36
+    ],
+    "system": 0,
+    "create": 20,
+    "extract": 20,
+    "external": 2176188416,
+    "internal": 0,
+    "compression": 8,
+    "member": "julius-0.2.7/julius/core.py",
+    "eol": 0
+  },
+  {
+    "name": "julius/fftconv.py",
+    "date": [
+      2022,
+      9,
+      19,
+      16,
+      4,
+      36
+    ],
+    "system": 0,
+    "create": 20,
+    "extract": 20,
+    "external": 2176188416,
+    "internal": 0,
+    "compression": 8,
+    "member": "julius-0.2.7/julius/fftconv.py",
+    "eol": 0
+  },
+  {
+    "name": "julius/filters.py",
+    "date": [
+      2022,
+      9,
+      19,
+      16,
+      4,
+      36
+    ],
+    "system": 0,
+    "create": 20,
+    "extract": 20,
+    "external": 2176188416,
+    "internal": 0,
+    "compression": 8,
+    "member": "julius-0.2.7/julius/filters.py",
+    "eol": 0
+  },
+  {
+    "name": "julius/lowpass.py",
+    "date": [
+      2022,
+      9,
+      19,
+      16,
+      4,
+      36
+    ],
+    "system": 0,
+    "create": 20,
+    "extract": 20,
+    "external": 2176188416,
+    "internal": 0,
+    "compression": 8,
+    "member": "julius-0.2.7/julius/lowpass.py",
+    "eol": 0
+  },
+  {
+    "name": "julius/py.typed",
+    "date": [
+      2022,
+      9,
+      19,
+      16,
+      4,
+      36
+    ],
+    "system": 0,
+    "create": 20,
+    "extract": 20,
+    "external": 2176188416,
+    "internal": 0,
+    "compression": 8,
+    "member": "julius-0.2.7/julius/py.typed",
+    "eol": 0
+  },
+  {
+    "name": "julius/resample.py",
+    "date": [
+      2022,
+      9,
+      19,
+      16,
+      8,
+      30
+    ],
+    "system": 0,
+    "create": 20,
+    "extract": 20,
+    "external": 2176188416,
+    "internal": 0,
+    "compression": 8,
+    "member": "julius-0.2.7/julius/resample.py",
+    "eol": 0
+  },
+  {
+    "name": "julius/utils.py",
+    "date": [
+      2022,
+      9,
+      19,
+      16,
+      4,
+      36
+    ],
+    "system": 0,
+    "create": 20,
+    "extract": 20,
+    "external": 2176188416,
+    "internal": 0,
+    "compression": 8,
+    "member": "julius-0.2.7/julius/utils.py",
+    "eol": 0
+  },
+  {
+    "name": "julius-0.2.7.dist-info/licenses/LICENSE",
+    "date": [
+      2026,
+      12,
+      9,
+      13,
+      59,
+      12
+    ],
+    "system": 0,
+    "create": 20,
+    "extract": 20,
+    "external": 2176188416,
+    "internal": 0,
+    "compression": 8,
+    "member": "julius-0.2.7/LICENSE",
+    "eol": 0
+  },
+  {
+    "name": "julius-0.2.7.dist-info/METADATA",
+    "date": [
+      2026,
+      12,
+      9,
+      13,
+      59,
+      12
+    ],
+    "system": 0,
+    "create": 20,
+    "extract": 20,
+    "external": 2176188416,
+    "internal": 0,
+    "compression": 8,
+    "metadata_b64": "TWV0YWRhdGEtVmVyc2lvbjogMi40DQpOYW1lOiBqdWxpdXMNClZlcnNpb246IDAuMi43DQpTdW1tYXJ5OiBOaWNlIERTUCBzd2VldHM6IHJlc2FtcGxpbmcsIEZGVCBDb252b2x1dGlvbnMuIEFsbCB3aXRoIFB5VG9yY2gsIGRpZmZlcmVudGlhYmxlIGFuZCB3aXRoIENVREEgc3VwcG9ydC4NCkhvbWUtcGFnZTogaHR0cHM6Ly9naXRodWIuY29tL2FkZWZvc3Nlei9qdWxpdXMNCkF1dGhvcjogQWxleGFuZHJlIETDqWZvc3Nleg0KQXV0aG9yLWVtYWlsOiBhbGV4YW5kcmUuZGVmb3NzZXpAZ21haWwuY29tDQpMaWNlbnNlOiBNSVQgTGljZW5zZQ0KQ2xhc3NpZmllcjogTGljZW5zZSA6OiBPU0kgQXBwcm92ZWQgOjogTUlUIExpY2Vuc2UNCkNsYXNzaWZpZXI6IFRvcGljIDo6IE11bHRpbWVkaWEgOjogU291bmQvQXVkaW8NCkNsYXNzaWZpZXI6IFRvcGljIDo6IFNjaWVudGlmaWMvRW5naW5lZXJpbmcNClJlcXVpcmVzLVB5dGhvbjogPj0zLjYuMA0KRGVzY3JpcHRpb24tQ29udGVudC1UeXBlOiB0ZXh0L21hcmtkb3duDQpMaWNlbnNlLUZpbGU6IExJQ0VOU0UNClJlcXVpcmVzLURpc3Q6IHRvcmNoPj0xLjcuMA0KUHJvdmlkZXMtRXh0cmE6IGRldg0KUmVxdWlyZXMtRGlzdDogY292ZXJhZ2U7IGV4dHJhID09ICJkZXYiDQpSZXF1aXJlcy1EaXN0OiBmbGFrZTg7IGV4dHJhID09ICJkZXYiDQpSZXF1aXJlcy1EaXN0OiBteXB5OyBleHRyYSA9PSAiZGV2Ig0KUmVxdWlyZXMtRGlzdDogb25ueHJ1bnRpbWU7IGV4dHJhID09ICJkZXYiDQpSZXF1aXJlcy1EaXN0OiByZXNhbXB5PT0wLjIuMjsgZXh0cmEgPT0gImRldiINClJlcXVpcmVzLURpc3Q6IHBkb2MzOyBleHRyYSA9PSAiZGV2Ig0KRHluYW1pYzogYXV0aG9yDQpEeW5hbWljOiBhdXRob3ItZW1haWwNCkR5bmFtaWM6IGNsYXNzaWZpZXINCkR5bmFtaWM6IGRlc2NyaXB0aW9uDQpEeW5hbWljOiBkZXNjcmlwdGlvbi1jb250ZW50LXR5cGUNCkR5bmFtaWM6IGhvbWUtcGFnZQ0KRHluYW1pYzogbGljZW5zZQ0KRHluYW1pYzogbGljZW5zZS1maWxlDQpEeW5hbWljOiBwcm92aWRlcy1leHRyYQ0KRHluYW1pYzogcmVxdWlyZXMtZGlzdA0KRHluYW1pYzogcmVxdWlyZXMtcHl0aG9uDQpEeW5hbWljOiBzdW1tYXJ5DQoNCg0KIyBKdWxpdXMsIGZhc3QgUHlUb3JjaCBiYXNlZCBEU1AgZm9yIGF1ZGlvIGFuZCAxRCBzaWduYWxzDQoNCiFbbGludGVyIGJhZGdlXShodHRwczovL2dpdGh1Yi5jb20vYWRlZm9zc2V6L2p1bGl1cy93b3JrZmxvd3MvbGludGVyL2JhZGdlLnN2ZykNCiFbdGVzdHMgYmFkZ2VdKGh0dHBzOi8vZ2l0aHViLmNvbS9hZGVmb3NzZXovanVsaXVzL3dvcmtmbG93cy90ZXN0cy9iYWRnZS5zdmcpDQohW2NvdiBiYWRnZV0oaHR0cHM6Ly9naXRodWIuY29tL2FkZWZvc3Nlei9qdWxpdXMvd29ya2Zsb3dzL2NvdiUzRTkwJTI1L2JhZGdlLnN2ZykNCg0KSnVsaXVzIGNvbnRhaW5zIGRpZmZlcmVudCBEaWdpdGFsIFNpZ25hbCBQcm9jZXNzaW5nIGFsZ29yaXRobXMgaW1wbGVtZW50ZWQNCndpdGggUHlUb3JjaCwgc28gdGhhdCB0aGV5IGFyZSBkaWZmZXJlbnRpYWJsZSBhbmQgYXZhaWxhYmxlIG9uIENVREEuDQpOb3RlIHRoYXQgYWxsIHRoZSBtb2R1bGVzIGltcGxlbWVudGVkIGhlcmUgY2FuIGJlIHVzZWQgd2l0aCBUb3JjaFNjcmlwdC4NCg0KRm9yIG5vdywgSSBoYXZlIGltcGxlbWVudGVkOg0KDQotIFtqdWxpdXMucmVzYW1wbGVdKGh0dHBzOi8vYWRlZm9zc2V6LmdpdGh1Yi5pby9qdWxpdXMvanVsaXVzL3Jlc2FtcGxlLmh0bWwpOiBmYXN0IHNpbmMgcmVzYW1wbGluZy4NCi0gW2p1bGl1cy5mZnRjb252XShodHRwczovL2FkZWZvc3Nlei5naXRodWIuaW8vanVsaXVzL2p1bGl1cy9mZnRjb252Lmh0bWwpOiBGRlQgYmFzZWQgY29udm9sdXRpb25zLg0KLSBbanVsaXVzLmxvd3Bhc3NdKGh0dHBzOi8vYWRlZm9zc2V6LmdpdGh1Yi5pby9qdWxpdXMvanVsaXVzL2xvd3Bhc3MuaHRtbCk6IEZJUiBsb3cgcGFzcyBmaWx0ZXIgYmFua3MuDQotIFtqdWxpdXMuZmlsdGVyc10oaHR0cHM6Ly9hZGVmb3NzZXouZ2l0aHViLmlvL2p1bGl1cy9qdWxpdXMvZmlsdGVycy5odG1sKTogRklSIGhpZ2ggcGFzcyBhbmQgYmFuZCBwYXNzIGZpbHRlcnMuDQotIFtqdWxpdXMuYmFuZHNdKGh0dHBzOi8vYWRlZm9zc2V6LmdpdGh1Yi5pby9qdWxpdXMvanVsaXVzL2JhbmRzLmh0bWwpOiBEZWNvbXBvc2l0aW9uIG9mIGEgd2F2ZWZvcm0gc2lnbmFsIG92ZXIgbWVsLXNjYWxlIGZyZXF1ZW5jeSBiYW5kcy4NCg0KQWxvbmcgdGhhdCwgeW91IG1pZ2h0IGZvdW5kIHVzZWZ1bCB1dGlsaXRpZXMgaW46DQoNCi0gW2p1bGl1cy5jb3JlXShodHRwczovL2FkZWZvc3Nlei5naXRodWIuaW8vanVsaXVzL2p1bGl1cy9jb3JlLmh0bWwpOiBEU1AgcmVsYXRlZCBmdW5jdGlvbnMuDQotIFtqdWxpdXMudXRpbHNdKGh0dHBzOi8vYWRlZm9zc2V6LmdpdGh1Yi5pby9qdWxpdXMvanVsaXVzL3V0aWxzLmh0bWwpOiBHZW5lcmljIHV0aWxpdGllcy4NCg0KPHAgYWxpZ249ImNlbnRlciI+DQo8aW1nIHNyYz0iLi9sb2dvLnBuZyIgYWx0PSJSZXByZXNlbnRhdGlvbiBvZiB0aGUgY29udm9sdXRpb25zIGZpbHRlcnMgdXNlZCBmb3IgdGhlIGVmZmljaWVudCByZXNhbXBsaW5nLiINCndpZHRoPSI1MDBweCI+PC9wPg0KDQojIyBOZXdzDQoNCi0gMTkvMDkvMjAyMjogX19ganVsaXVzYCAwLjIuNyByZWxlYXNlZDpfXzogZml4ZWQgT05OWCBjb21wYXQgKHRoYW5rcyBAaXZlcjU2KS4gSSBrbm93IEkgbWlzc2VkIHRoZSAwLjIuNiBvbmUuLi4NCi0gMjgvMDcvMjAyMTogX19ganVsaXVzYCAwLjIuNSByZWxlYXNlZDpfXzogc3VwcG9ydCBmb3Igc2V0dGluZyBhIGN1c3RvbSBvdXRwdXQgbGVuZ3RoIHdoZW4gcmVzYW1wbGluZy4NCi0gMjIvMDYvMjAyMTogX19ganVsaXVzYCAwLjIuNCByZWxlYXNlZDpfXzogYWRkaW5nIGhpZ2hwYXNzIGFuZCBiYW5kIHBhc3NmaWx0ZXJzLg0KICBFeHRyYSBsaW50aW5nIGFuZCB0eXBlIGNoZWNraW5nIG9mIHRoZSBjb2RlLiBOZXcgYHVuZm9sZGAgaW1wbGVtZW50aW9uLCB1cCB0bw0KICB4NiBmYXN0ZXIgRkZUIGNvbnZvbHV0aW9ucyBhbmQgbW9yZSBlZmZpY2llbnQgbWVtb3J5IHVzYWdlLg0KLSAyNi8wMS8yMDIxOiBfX2BqdWxpdXNgIDAuMi4yIHJlbGVhc2VkOl9fIGZpeGluZyBub3JtYWxpemF0aW9uIG9mIGZpbHRlcnMgaW4gbG93cGFzcyBhbmQgcmVzYW1wbGUgdG8gYXZvaWQgdmVyeSBsb3cgZnJlcXVlbmNpZXMgdG8gYmUgbGVha2VkLg0KICBTd2l0Y2ggZnJvbSB6ZXJvIHBhZGRpbmcgdG8gcmVwbGljYXRlIHBhZGRpbmcgKHVzZXMgZmlyc3QvbGFzdCB2YWx1ZSBpbnN0ZWFkIG9mIDApIHRvIGF2b2lkIGRpc2NvbnRpbnVpdGllcyB3aXRoIHN0cm9uZyBhcnRpZmFjdHMuDQotIDIwLzAxLzIwMjE6IGBqdWxpdXNgIGltcGxlbWVudGF0aW9uIG9mIHJlc2FtcGxpbmcgaXMgbm93IG9mZmljaWFsbHkgPGEgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL3B5dG9yY2gvYXVkaW8vcHVsbC8xMDg3Ij5wYXJ0IG9mIFRvcmNoYXVkaW8uPC9hPg0KDQojIyBJbnN0YWxsYXRpb24NCg0KYGp1bGl1c2AgcmVxdWlyZXMgcHl0aG9uIDMuNi4gVG8gaW5zdGFsbDoNCmBgYGJhc2gNCnBpcDMgaW5zdGFsbCAtVSBqdWxpdXMNCmBgYA0KDQoNCiMjIFVzYWdlDQoNClNlZSB0aGUgW0p1bGl1cyBkb2N1bWVudGF0aW9uXVtkb2NzXSBmb3IgdGhlIHVzYWdlIG9mIEp1bGl1cy4gSGVyZWFmdGVyIHlvdSB3aWxsIGZpbmQgYSBmZXcgZXhhbXBsZXMNCnRvIGdldCB5b3UgcXVpY2tseSBzdGFydGVkOg0KDQpgYGBweXRob24zDQppbXBvcnQganVsaXVzDQppbXBvcnQgdG9yY2gNCg0Kc2lnbmFsID0gdG9yY2gucmFuZG4oNiwgNCwgMTAyNCkNCiMgUmVzYW1wbGUgZnJvbSBhIHNhbXBsZSByYXRlIG9mIDEwMCB0byA3MC4gVGhlIG9sZCBhbmQgbmV3IHNhbXBsZSByYXRlIG11c3QgYmUgaW50ZWdlcnMsDQojIGFuZCByZXNhbXBsaW5nIHdpbGwgYmUgZmFzdCBpZiB0aGV5IGZvcm0gYW4gaXJyZWR1Y3RpYmxlIGZyYWN0aW9uIHdpdGggc21hbGwgbnVtZXJhdG9yDQojIGFuZCBkZW5vbWluYXRvciAoaGVyZSAxMCBhbmQgNykuIEFueSBzaGFwZSBpcyBzdXBwb3J0ZWQsIGxhc3QgZGltIGlzIHRpbWUuDQpyZXNhbXBsZWRfc2lnbmFsID0ganVsaXVzLnJlc2FtcGxlX2ZyYWMoc2lnbmFsLCAxMDAsIDcwKQ0KDQojIExvdyBwYXNzIGZpbHRlciB3aXRoIGEgYDAuMSAqIHNhbXBsZV9yYXRlYCBjdXRvZmYgZnJlcXVlbmN5Lg0KbG93X2ZyZXFzID0ganVsaXVzLmxvd3Bhc3NfZmlsdGVyKHNpZ25hbCwgMC4xKQ0KDQojIEZhc3QgY29udm9sdXRpb25zIHdpdGggRkZULCB1c2VmdWwgZm9yIGxhcmdlIGtlcm5lbHMNCmNvbnYgPSBqdWxpdXMuRkZUQ29udjFkKDQsIDEwLCA1MTIpDQpjb252b2x2ZWQgPSBjb252KHNpZ25hbCkNCg0KIyBEZWNvbXBvc2l0aW9uIG92ZXIgZnJlcXVlbmN5IGJhbmRzIGluIHRoZSBXYXZlZm9ybSBkb21haW4NCmJhbmRzID0ganVsaXVzLnNwbGl0X2JhbmRzKHNpZ25hbCwgbl9iYW5kcz0xMCwgc2FtcGxlX3JhdGU9MTAwKQ0KIyBEZWNvbXBvc2l0aW9uIHdpdGggbl9iYW5kcyBmcmVxdWVuY3kgYmFuZHMgZXZlbmx5IHNwYWNlZCBpbiBtZWwgc3BhY2UuDQojIElucHV0IHNoYXBlIGNhbiBiZSBgWyosIFRdYCwgb3V0cHV0IHdpbGwgYmUgYFtuX2JhbmRzLCAqLCBUXWAuDQpyYW5kb21fZXEgPSAodG9yY2gucmFuZCgxMCwgMSwgMSwgMSkgKiBiYW5kcykuc3VtKDApDQpgYGANCg0KIyMgQWxnb3JpdGhtcw0KDQojIyMgUmVzYW1wbGUNCg0KVGhpcyBpcyBhbiBpbXBsZW1lbnRhdGlvbiBvZiB0aGUgW3NpbmMgcmVzYW1wbGUgYWxnb3JpdGhtXVtyZXNhbXBsZV0gYnkgSnVsaXVzIE8uIFNtaXRoLg0KSXQgaXMgdGhlIHNhbWUgYWxnb3JpdGhtIHRoYW4gdGhlIG9uZSB1c2VkIGluIFtyZXNhbXB5XVtyZXNhbXB5XSBidXQgdG8gcnVuIGVmZmljaWVudGx5IG9uIEdQVSBpdA0KaXMgbGltaXRlZCB0byBmcmFjdGlvbmFsIGNoYW5nZXMgb2YgdGhlIHNhbXBsZSByYXRlLiBJdCB3aWxsIGJlIGZhc3QgaWYgdGhlIG9sZCBhbmQgbmV3IHNhbXBsZSByYXRlDQphcmUgc21hbGwgYWZ0ZXIgZGl2aWRpbmcgdGhlbSBieSB0aGVpciBHQ0QuIEZvciBpbnN0YW5jZSBnb2luZyBmcm9tIGEgc2FtcGxlIHJhdGUgb2YgMjAwMCB0byAzMDAwICgyLCAzIGFmdGVyIHJlbW92aW5nIHRoZSBHQ0QpDQp3aWxsIGJlIGV4dHJlbWVseSBmYXN0LCB3aGlsZSBnb2luZyBmcm9tIDIwMDAxIHRvIDMwMDAxIHdpbGwgbm90Lg0KSnVsaXVzIHJlc2FtcGxpbmcgaXMgZmFzdGVyIHRoYW4gcmVzYW1weSBldmVuIG9uIENQVSwgYW5kIHdoZW4gcnVubmluZyBvbiBHUFUgaXQgbWFrZXMgcmVzYW1wbGluZyBhIGNvbXBsZXRlbHkgbmVnbGlnaWJsZSBwYXJ0IG9mIHlvdXIgcGlwZWxpbmUNCihleGNlcHQgb2YgY291cnNlIGZvciB3ZWlyZCBjYXNlcyBsaWtlIGdvaW5nIGZyb20gYSBzYW1wbGUgcmF0ZSBvZiAyMDAwMSB0byAzMDAwMSkuDQoNCg0KIyMjIEZGVENvbnYxZA0KDQpDb21wdXRpbmcgY29udm9sdXRpb25zIHdpdGggdmVyeSBsYXJnZSBrZXJuZWxzICg+PSAxMjgpIGFuZCBhIHN0cmlkZSBvZiAxIGNhbiBiZSBtdWNoIGZhc3Rlcg0KdXNpbmcgRkZULiBUaGlzIGltcGxlbWVudHMgdGhlIHNhbWUgQVBJIGFzIGB0b3JjaC5ubi5Db252MWRgIGFuZCBgdG9yY2gubm4uZnVuY3Rpb25hbC5jb252MWRgDQpidXQgd2l0aCBhIEZGVCBiYWNrZW5kLiBEaWxhdGlvbiBhbmQgZ3JvdXBzIGFyZSBub3Qgc3VwcG9ydGVkLg0KRkZUQ29udiB3aWxsIGJlIGZhc3RlciBvbiBDUFUgZXZlbiBmb3IgcmVsYXRpdmVseSBzbWFsbCB0ZW5zb3JzIChhIGZldyBkb3plbiBjaGFubmVscywga2VybmVsIHNpemUNCm9mIDEyOCkuIE9uIENVREEsIGR1ZSB0byB0aGUgaGlnaGVyIHBhcmFsbGVsaXNtLCByZWd1bGFyIGNvbnZvbHV0aW9uIGNhbiBiZSBmYXN0ZXIgaW4gbWFueSBjYXNlcywNCmJ1dCBmb3Iga2VybmVsIHNpemVzIGFib3ZlIDEyOCwgZm9yIGEgbGFyZ2UgbnVtYmVyIG9mIGNoYW5uZWxzIG9yIGJhdGNoIHNpemUsIEZGVENvbnYxZA0Kd2lsbCBldmVudHVhbGx5IGJlIGZhc3RlciAoYmFzaWNhbGx5IHdoZW4geW91IG5vIGxvbmdlciBoYXZlIGlkbGUgY29yZXMgdGhhdCBjYW4gaGlkZQ0KdGhlIHRydWUgY29tcGxleGl0eSBvZiB0aGUgb3BlcmF0aW9uKS4NCg0KIyMjIExvd1Bhc3MNCg0KQ2xhc3NpY2FsIEZpbml0ZSBJbXB1bHNlIFJlcG9uc2Ugd2luZG93ZWQgc2luYyBsb3dwYXNzIGZpbHRlci4gSXQgd2lsbCB1c2UgRkZUIGNvbnZvbHV0aW9ucyBhdXRvbWF0aWNhbGx5DQppZiB0aGUgZmlsdGVyIHNpemUgaXMgbGFyZ2UgZW5vdWdoLiBUaGlzIGlzIHRoZSBiYXNpYyBibG9jayBmcm9tIHdoaWNoIHlvdSBjYW4gYnVpbGQNCmhpZ2ggcGFzcyBhbmQgYmFuZCBwYXNzIGZpbHRlcnMgKHNlZSBganVsaXVzLmZpbHRlcnNgKS4NCg0KIyMjIEJhbmRzDQoNCkRlY29tcG9zaXRpb24gb2YgYSBzaWduYWwgb3ZlciBmcmVxdWVuY3kgYmFuZHMgaW4gdGhlIHdhdmVmb3JtIGRvbWFpbi4gVGhpcyBjYW4gYmUgdXNlZnVsIGZvcg0KaW5zdGFuY2UgdG8gcGVyZm9ybSBwYXJhbWV0cmljIEVRIChzZWUgW1VzYWdlXSgjdXNhZ2UpIGFib3ZlKS4NCg0KIyMgQmVuY2htYXJrcw0KDQpZb3UgY2FuIGZpbmQgc3BlZWQgdGVzdHMgKGFuZCBjb21wYXJpc29ucyB0byByZWZlcmVuY2UgaW1wbGVtZW50YXRpb25zKSBvbiB0aGUNCltiZW5jaG1hcmtdW2JlbmNoXS4gVGhlIENQVSBiZW5jaG1hcmtzIGFyZSBydW4gb24gYSBNYWMgQm9vayBQcm8gMjAyMCwgd2l0aCBhIDIuNCBHSHoNCjgtY29yZSBpbnRlbCBDUFUgaTkuIFRoZSBHUFVzIGJlbmNobWFyayBhcmUgcnVuIG9uIE52aWRpYSBWMTAwIHdpdGggMTZHQiBvZiBtZW1vcnkuDQpXZSBhbHNvIGNvbXBhcmUgdGhlIHZhbGlkaXR5IG9mIG91ciBpbXBsZW1lbnRhdGlvbnMsIGFzIGNvbXBhcmVkIHRvIHJlZmVyZW5jZSBvbmVzIGxpa2UgYHJlc2FtcHlgDQpvciBgdG9yY2gubm4uQ29udjFkYC4NCg0KDQoNCiMjIFJ1bm5pbmcgdGVzdHMNCg0KQ2xvbmUgdGhpcyByZXBvc2l0b3J5LCB0aGVuDQpgYGBiYXNoDQpwaXAzIGluc3RhbGwgLltkZXZdJw0KcHl0aG9uMyB0ZXN0cy5weQ0KYGBgDQoNClRvIHJ1biB0aGUgYmVuY2htYXJrczoNCmBgYA0KcGlwMyBpbnN0YWxsIC5bZGV2XScNCnB5dGhvbjMgLW0gYmVuY2guZ2VuDQpgYGANCg0KDQojIyBMaWNlbnNlDQoNCmBqdWxpdXNgIGlzIHJlbGVhc2VkIHVuZGVyIHRoZSBNSVQgbGljZW5zZS4NCg0KIyMgVGhhbmtzDQoNClRoaXMgcGFja2FnZSBpcyBuYW1lZCBpbiB0aGUgaG9ub3Igb2YNCltKdWxpdXMgTy4gU21pdGhdKGh0dHBzOi8vY2NybWEuc3RhbmZvcmQuZWR1L35qb3MvKSwNCndob3NlIGJvb2tzIGFuZCB3ZWJzaXRlIHdlcmUgYSBnb2xkIG1pbmUgb2YgaW5mb3JtYXRpb24gZm9yIG1lIHRvIGxlYXJuIGFib3V0IERTUC4gR28gY2hlY2tvdXQgaGlzIHdlYnNpdGUgaWYgeW91IHdhbnQNCnRvIGxlYXJuIG1vcmUgYWJvdXQgRFNQLg0KDQoNCltyZXNhbXBsZV06IGh0dHBzOi8vY2NybWEuc3RhbmZvcmQuZWR1L35qb3MvcmVzYW1wbGUvcmVzYW1wbGUuaHRtbA0KW3Jlc2FtcHldOiBodHRwczovL3Jlc2FtcHkucmVhZHRoZWRvY3MuaW8vDQpbZG9jc106ICBodHRwczovL2FkZWZvc3Nlei5naXRodWIuaW8vanVsaXVzL2p1bGl1cy9pbmRleC5odG1sDQpbYmVuY2hdOiAgLi9iZW5jaC5tZA0K"
+  },
+  {
+    "name": "julius-0.2.7.dist-info/WHEEL",
+    "date": [
+      2026,
+      12,
+      9,
+      13,
+      59,
+      50
+    ],
+    "system": 0,
+    "create": 20,
+    "extract": 20,
+    "external": 2176188416,
+    "internal": 0,
+    "compression": 8,
+    "metadata_b64": "V2hlZWwtVmVyc2lvbjogMS4wCkdlbmVyYXRvcjogc2V0dXB0b29scyAoODQuMi4xKQpSb290LUlzLVB1cmVsaWI6IHRydWUKVGFnOiBweTMtbm9uZS1hbnkKCg=="
+  },
+  {
+    "name": "julius-0.2.7.dist-info/top_level.txt",
+    "date": [
+      2026,
+      12,
+      9,
+      13,
+      59,
+      12
+    ],
+    "system": 0,
+    "create": 20,
+    "extract": 20,
+    "external": 2176188416,
+    "internal": 0,
+    "compression": 8,
+    "member": "julius-0.2.7/julius.egg-info/top_level.txt",
+    "eol": 0
+  },
+  {
+    "name": "julius-0.2.7.dist-info/RECORD",
+    "date": [
+      2026,
+      12,
+      9,
+      13,
+      59,
+      50
+    ],
+    "system": 0,
+    "create": 20,
+    "extract": 20,
+    "external": 2176057344,
+    "internal": 0,
+    "compression": 8,
+    "metadata_b64": "anVsaXVzL19faW5pdF9fLnB5LHNoYTI1Nj1PM0c3Z3hraVgteklEdnZTWlo3aXM2dlNHdjlNZTZzRXlGdHRtUlQyWUNnLDE2MTUKanVsaXVzL2JhbmRzLnB5LHNoYTI1Nj03N2dlUW1Lck1DcmhTMGhWeWdjVTlmQVZtZHZlRTdnOS16bkFpLUVpOHE4LDQ4MDIKanVsaXVzL2NvcmUucHksc2hhMjU2PVR3emx0am82SG4ydlZ5RjBEMlhoWG1Pc01WQ05QbWFkWGhiWUtMbHNxZFEsMzc5OQpqdWxpdXMvZmZ0Y29udi5weSxzaGEyNTY9U2lUX1h6aVNLTWVfa2dCOTdkQ1FndVZIR3Vja3pxLUdtSzdfR0pKUW1GTSw2NDgwCmp1bGl1cy9maWx0ZXJzLnB5LHNoYTI1Nj1rVjFFR0VGckNoRUE4SWlwV2J0dE9aTmVtTEk5dW1fcGVFeHZHRTgwTS1JLDkwOTQKanVsaXVzL2xvd3Bhc3MucHksc2hhMjU2PVBkRFlieHBZRmhWaUhPOTR0RGpKbzcxVmdXaDAwYkVrb2M2VlA0a1Q3bWcsNjkxNwpqdWxpdXMvcHkudHlwZWQsc2hhMjU2PTQ3REVRcGo4SEJTYS1fVEltVy01SkNldVFlUmttNU5NcEpXWkczaFN1RlUsMApqdWxpdXMvcmVzYW1wbGUucHksc2hhMjU2PWxLWnViWHdsSjFFTk1HZnpIYXBheVlNeHl0bkF6eVFqMk11NXhaRXFKdHMsOTYxMgpqdWxpdXMvdXRpbHMucHksc2hhMjU2PXRsM2VfcDNGd3BITTZfTVMyejhsX0NsRG5DbWtGNDFBcUwxd0s2alh0bWssMzE0OQpqdWxpdXMtMC4yLjcuZGlzdC1pbmZvL2xpY2Vuc2VzL0xJQ0VOU0Usc2hhMjU2PVlQZzlwQUFtNDM0bG0ya1ZpRkk0VF9MdUlHRmRrUU9qLUd0c18waDRSbUUsMTA1OQpqdWxpdXMtMC4yLjcuZGlzdC1pbmZvL01FVEFEQVRBLHNoYTI1Nj1hWElhVWFJUWc4NS1QRjdHcDE2Z3ZkQ2EyWlhGTEpmWk8tbGw1WlB3ZDk4LDc2OTgKanVsaXVzLTAuMi43LmRpc3QtaW5mby9XSEVFTCxzaGEyNTY9bU9kWFI5QzN3TVZvdjdjU1k4UFktWEN6bzNTbW1XQ0h2R1FyNWNzSm9hbyw5MQpqdWxpdXMtMC4yLjcuZGlzdC1pbmZvL3RvcF9sZXZlbC50eHQsc2hhMjU2PUkyLXpjQWxUQUVtMmVybXhfa2c3Q0tWSE5XQjhBcW01akNGMnl5Rm03VUksNwpqdWxpdXMtMC4yLjcuZGlzdC1pbmZvL1JFQ09SRCwsCg=="
+  }
+]

@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "path_base": "프로그램 Git 루트",
+  "product_commit": "4021c757149c4e165c08ea674faecdbc5b89a27e",
+  "component_revisions_or_sha256": {
+    "whisperX": "8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365",
+    "wav2vec2-large-xlsr-korean": "629c9a3501c10ba128bf3fa1eebb12af3be03f61",
+    "wav2vec2-large-xlsr-53-japanese": "cf031e020336460d15a417eba710bbc5bb43be9a",
+    "faster-whisper-large-v3": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+    "faster-whisper-large-v3-turbo": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+    "pyannote-speaker-diarization-community-1": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+    "검증용 부품/3. 시간 정렬 모델/en/WAV2VEC2_ASR_BASE_960H/wav2vec2_fairseq_base_ls960_asr_ls960.pth": "488fd4f16de84438ffc945334278c1b9fb9b7159a806c1080b16111a958c945d",
+    "검증용 부품/5. 음성 감지 모델/pyannote-whisperx/pytorch_model.bin": "0b5b3216d60a2d32fc086b47ea8c67589aaeb26b7e07fcbe620d6d0b83e209ea",
+    "silero_decoder_v5.onnx": "8c20344f509846a07ccd85827e8857017fae67fabd58689bec1af79e1d488307",
+    "silero_encoder_v5.onnx": "0e9fc8f56407693d283f99045fb95c2b90fdca3433ce5f83e2c121fb4e615075"
+  },
+  "cases": [
+    {
+      "id": "controlled",
+      "audio": "../검증/시험 음성/01-한국어-시간기준.wav",
+      "frames": 623999,
+      "sample_rate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "reference": "../검증/시험 음성/01-한국어-시간기준.txt",
+      "annotations": "../검증/시험 음성/시험 음성 기준.json#/controlled",
+      "reference_chars": 136
+    },
+    {
+      "id": "dialogue",
+      "audio": "../검증/시험 음성/02-한국어-두화자.wav",
+      "frames": 1147752,
+      "sample_rate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "reference": "../검증/시험 음성/02-한국어-두화자.txt",
+      "annotations": "../검증/시험 음성/시험 음성 기준.json#/dialogue",
+      "reference_chars": 288
+    },
+    {
+      "id": "benchmark",
+      "audio": "../검증/시험 음성/03-한국어-모델비교.wav",
+      "frames": 577076,
+      "sample_rate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "reference": "../검증/시험 음성/03-한국어-모델비교.txt",
+      "annotations": "../검증/시험 음성/시험 음성 기준.json#/benchmark",
+      "reference_chars": 144
+    },
+    {
+      "id": "silence",
+      "audio": "../검증/시험 음성/04-무음.wav",
+      "frames": 96000,
+      "sample_rate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "reference": "empty",
+      "annotations": "../검증/시험 음성/시험 음성 기준.json#/silence",
+      "reference_chars": 0
+    },
+    {
+      "id": "en_us",
+      "audio": "../검증/시험 음성/05-en_us.wav",
+      "frames": 168960,
+      "sample_rate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "reference": "../검증/시험 음성/05-en_us.txt",
+      "annotations": "../검증/시험 음성/시험 음성 기준.json#/en_us",
+      "reference_chars": 81
+    },
+    {
+      "id": "ja_jp",
+      "audio": "../검증/시험 음성/05-ja_jp.wav",
+      "frames": 167040,
+      "sample_rate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "reference": "../검증/시험 음성/05-ja_jp.txt",
+      "annotations": "../검증/시험 음성/시험 음성 기준.json#/ja_jp",
+      "reference_chars": 45
+    },
+    {
+      "id": "numbers",
+      "audio": "../검증/시험 음성/06-한국어-숫자와고유명사.wav",
+      "frames": 590080,
+      "sample_rate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "reference": "../검증/시험 음성/추가 한국어 기준.json#/reference",
+      "annotations": "../검증/시험 음성/추가 한국어 기준.json",
+      "reference_chars": 102
+    },
+    {
+      "id": "long-30",
+      "audio": "checks/endurance/ko-30m.wav",
+      "frames": 28800000,
+      "sample_rate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "reference": "verify_endurance.py#fixture",
+      "reference_chars": 5730,
+      "normalized_utf8_sha256": "e9b11c83c9422c45b46df7e1a76069bae4a2c93ace41387377fb9cad6856e3e2"
+    },
+    {
+      "id": "long-62",
+      "audio": "checks/endurance/ko-62m.wav",
+      "frames": 59520000,
+      "sample_rate": 16000,
+      "channels": 1,
+      "bits": 16,
+      "reference": "verify_endurance.py#fixture",
+      "reference_chars": 11842,
+      "normalized_utf8_sha256": "fbb0da1f1f656aa1c2a1152bd0725e769093e87fc5337f500ace5215e7a0a5ca"
+    }
+  ],
+  "files": {
+    "../검증/시험 음성/01-한국어-시간기준.wav": {
+      "bytes": 1248042,
+      "sha256": "d361e6cdf6f57d7f2b2463ba6e17d0b4fa1d25308d32808c9080792bca8209c1"
+    },
+    "../검증/시험 음성/01-한국어-시간기준.txt": {
+      "bytes": 464,
+      "sha256": "edbad875b5313d1866ffaf504c51b328e0d1d1253870618806b84a7f1ad742c9"
+    },
+    "../검증/시험 음성/02-한국어-두화자.wav": {
+      "bytes": 2295548,
+      "sha256": "f572f7eb7de226077da1f5b2c62598d2605ca41616953a39549ed73a24f5cca8"
+    },
+    "../검증/시험 음성/02-한국어-두화자.txt": {
+      "bytes": 1001,
+      "sha256": "0fa3ba264ad7c30c4161125174eab55ec78575b517320939a7d5ecf921ebf942"
+    },
+    "../검증/시험 음성/03-한국어-모델비교.wav": {
+      "bytes": 1154196,
+      "sha256": "4237252638ccda65c2d87c3c050a0ecda048989a1b403c00e0fadcb6b71d590b"
+    },
+    "../검증/시험 음성/03-한국어-모델비교.txt": {
+      "bytes": 501,
+      "sha256": "19b44776291a3853b5125fbb8b0753e52829da8b6837e4769f14e2c35af0f5a6"
+    },
+    "../검증/시험 음성/04-무음.wav": {
+      "bytes": 192044,
+      "sha256": "47b589098cc9e4b92774cd5b6a57ccca0713c02396bf755b2318f7e81cdc534e"
+    },
+    "../검증/시험 음성/05-en_us.wav": {
+      "bytes": 337964,
+      "sha256": "7835bd6ffb54ce38a2a9bcde3905ba424faed94d50a474f21a9cbe9209b869df"
+    },
+    "../검증/시험 음성/05-en_us.txt": {
+      "bytes": 101,
+      "sha256": "52de05eb67e0cbae8b24f14ea07822711003ac30a24abe51ead04b0332dcbe74"
+    },
+    "../검증/시험 음성/05-ja_jp.wav": {
+      "bytes": 334124,
+      "sha256": "26b6cd491b5d52cf05d89207cb88499cdaba89749aebc29c8f216e834e3d9071"
+    },
+    "../검증/시험 음성/05-ja_jp.txt": {
+      "bytes": 140,
+      "sha256": "dbf6aa030ff250b252313a0ebf468ace7a51318bc162ca943f442331ea1b644a"
+    },
+    "../검증/시험 음성/06-한국어-숫자와고유명사.wav": {
+      "bytes": 1180204,
+      "sha256": "43d7c9a076616d733ffd40d256f5bd8262a1d8d612336fa1a83d5362668558ac"
+    },
+    "../검증/시험 음성/시험 음성 기준.json": {
+      "bytes": 7997,
+      "sha256": "a2af2e686c0325eac2d3ef0cee3b318a268c6f95a7b9efb374a64d64a4b0e248"
+    },
+    "../검증/시험 음성/추가 한국어 기준.json": {
+      "bytes": 1752,
+      "sha256": "769fc924ce62473a297d13fee888738e43ad7238e6d2878c006c2bad68a477cd"
+    },
+    "../검증/시험 음성/FLEURS 음원 출처.json": {
+      "bytes": 2678,
+      "sha256": "b3bafd3bced285aeb1ee2f5c6825eb9a51fa0b93f4eba99bba956bc128f024a4"
+    },
+    "../검증/결과/09-2-배치문맥/02-한국어-두화자.json": {
+      "bytes": 2171,
+      "sha256": "09e96c0eb03b6785d56172eeac744ee03fe126c7576d86be6ee8b61d9899de7a"
+    },
+    "checks/endurance/ko-30m.wav": {
+      "bytes": 57600044,
+      "sha256": "28082194f66bf8b2963a505f5bfdb24f84a3ac9e8b5a97433df9bbe45b95fd14"
+    },
+    "checks/endurance/ko-62m.wav": {
+      "bytes": 119040044,
+      "sha256": "f99c7b396f413b4dea810aacb78dadb11bbf9fd3279638d92f2c854adc6aaa38"
+    },
+    "windows-cpu.lock": {
+      "bytes": 10690,
+      "sha256": "366efb2d7b01ac7c1e399a557249c9ab85b2154facf578c103e3e201839f0021",
+      "git_blob_sha256": "7534071465ec433def0a9d315d29b9b569b7e9a1667a19b85bfaae42edbbe002"
+    },
+    "asset-sha256.json": {
+      "bytes": 11156,
+      "sha256": "ecb62604b8d9da47dc7e21b623ce6c0b3856d853c53c73c6f70b117cd2105cfa",
+      "git_blob_sha256": "c7a11429dc9a71c849a6dc06bace4cefe032e55f3cb85dcd6e1531403eba79da"
+    },
+    "1단계 측정값.json": {
+      "bytes": 7065,
+      "sha256": "d5a35ee16ffa2fe0ea3b840673d3c1398cd487f6ab765650b77e7eb61362e561",
+      "git_blob_sha256": "11dd4b2d337e5cfcb8fbe3f2e487a5297cb0a27ab3981d5d2da9a80866cfe85f"
+    },
+    "2단계 측정값.json": {
+      "bytes": 10712,
+      "sha256": "fdcfcc3cef49a36e466a66cb06345d79be230de42d179d737e0e7106d2e86847",
+      "git_blob_sha256": "0be9ea55a99270248b089170f988346722c8c047e083216dd04c21c279655271"
+    },
+    "3단계 측정값.json": {
+      "bytes": 43008,
+      "sha256": "dd1744da10c72f18f6a9d6ec8dde3b3f6f6bbc5e3a18b2ec0c8aff98affadde6",
+      "git_blob_sha256": "dd1744da10c72f18f6a9d6ec8dde3b3f6f6bbc5e3a18b2ec0c8aff98affadde6"
+    },
+    "5단계 측정값.json": {
+      "bytes": 59091,
+      "sha256": "ef01f966fa6f855cc3bcd46bdba24a295bc807062e7a27ad8dd2558a820b1fca",
+      "git_blob_sha256": "70e2c76702dd1e47d939932f2aacdc08a81184c27aa52ce0f9179ce59fc6d7b7"
+    },
+    "문서/8.7 최종 통합 검증/측정/다국어 및 화자 9건.json": {
+      "bytes": 9134,
+      "sha256": "aaf76ed75e5f4fcdec15f0f5faf451f83fb1ed9a0a9602da4b5e9f25a2a93def",
+      "git_blob_sha256": "b4e9e4974e43908c4bfede9d9fde411a3c32f84162fc137fa3ccd525763a52d3"
+    },
+    "문서/8.7 최종 통합 검증/측정/품질 검토 13후보.json": {
+      "bytes": 14111,
+      "sha256": "e17a8cad7d80a23d77a7c031272c71dd1e4db70bfb58c183398fdbd4f2f4478c",
+      "git_blob_sha256": "b4afaa5c1620e951f52606d385dd0b10478118f3a169e2bd6dd419d93a6e82b8"
+    }
+  }
+}

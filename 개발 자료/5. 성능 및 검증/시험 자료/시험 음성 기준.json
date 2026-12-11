@@ -1,0 +1,171 @@
+{
+  "controlled": {
+    "audio": "01-한국어-시간기준.wav",
+    "duration_s": 38.9999375,
+    "sha256": "d361e6cdf6f57d7f2b2463ba6e17d0b4fa1d25308d32808c9080792bca8209c1",
+    "reference": "오늘 준비한 첫 번째 단어를 말씀드리겠습니다. 바다 다음 말도 잘 들어 주세요. 기차 잠시 쉬었다가 계속 읽겠습니다. 우산 이번에는 다른 낱말로 넘어갑니다. 책상 지금부터 이어지는 말을 기록해 주세요. 도서관 조금 더 천천히 다음 단어를 읽겠습니다. 자전거 마지막 두 단어를 차례대로 읽겠습니다. 커피 이제 오늘의 마지막 단어입니다. 고양이",
+    "voice": "Microsoft Heami Desktop - Korean",
+    "reference_method": "Separately synthesized marker clips, fixed join offsets and a pre-inference 2%-of-peak PCM amplitude boundary; not manual annotations.",
+    "word_markers": [
+      {
+        "word": "바다",
+        "start": 4.0962,
+        "end": 4.4066
+      },
+      {
+        "word": "기차",
+        "start": 8.1022,
+        "end": 8.5225
+      },
+      {
+        "word": "우산",
+        "start": 12.8285,
+        "end": 13.2724
+      },
+      {
+        "word": "책상",
+        "start": 17.4429,
+        "end": 18.0344
+      },
+      {
+        "word": "도서관",
+        "start": 22.4686,
+        "end": 23.0373
+      },
+      {
+        "word": "자전거",
+        "start": 27.8008,
+        "end": 28.4059
+      },
+      {
+        "word": "커피",
+        "start": 32.8166,
+        "end": 33.2519
+      },
+      {
+        "word": "고양이",
+        "start": 37.1006,
+        "end": 37.5629
+      }
+    ]
+  },
+  "dialogue": {
+    "audio": "02-한국어-두화자.wav",
+    "duration_s": 71.7345,
+    "sha256": "f572f7eb7de226077da1f5b2c62598d2605ca41616953a39549ed73a24f5cca8",
+    "reference": "'적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다. '적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다. '적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다. '적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다. '적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다. '적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다. '적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다. '적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다.",
+    "turns": [
+      {
+        "speaker": "A",
+        "start": 0.4,
+        "end": 9.2803,
+        "source": "FLEURS-ko-A.wav",
+        "text": "'적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다."
+      },
+      {
+        "speaker": "B",
+        "start": 10.0003,
+        "end": 17.5136,
+        "source": "FLEURS-ko-B.wav",
+        "text": "'적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다."
+      },
+      {
+        "speaker": "A",
+        "start": 18.2336,
+        "end": 27.1139,
+        "source": "FLEURS-ko-A.wav",
+        "text": "'적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다."
+      },
+      {
+        "speaker": "B",
+        "start": 27.8339,
+        "end": 35.3473,
+        "source": "FLEURS-ko-B.wav",
+        "text": "'적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다."
+      },
+      {
+        "speaker": "A",
+        "start": 36.0673,
+        "end": 44.9476,
+        "source": "FLEURS-ko-A.wav",
+        "text": "'적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다."
+      },
+      {
+        "speaker": "B",
+        "start": 45.6676,
+        "end": 53.1809,
+        "source": "FLEURS-ko-B.wav",
+        "text": "'적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다."
+      },
+      {
+        "speaker": "A",
+        "start": 53.9009,
+        "end": 62.7812,
+        "source": "FLEURS-ko-A.wav",
+        "text": "'적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다."
+      },
+      {
+        "speaker": "B",
+        "start": 63.5012,
+        "end": 71.0145,
+        "source": "FLEURS-ko-B.wav",
+        "text": "'적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다."
+      }
+    ],
+    "reference_method": "Two distinct FLEURS recordings joined with known non-overlapping offsets; original speaker names not used."
+  },
+  "benchmark": {
+    "audio": "03-한국어-모델비교.wav",
+    "duration_s": 36.06725,
+    "sha256": "4237252638ccda65c2d87c3c050a0ecda048989a1b403c00e0fadcb6b71d590b",
+    "reference": "'적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다. '적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다. '적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다. '적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다.",
+    "turns": [
+      {
+        "speaker": "A",
+        "start": 0.4,
+        "end": 9.2803,
+        "source": "FLEURS-ko-A.wav",
+        "text": "'적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다."
+      },
+      {
+        "speaker": "B",
+        "start": 10.0003,
+        "end": 17.5136,
+        "source": "FLEURS-ko-B.wav",
+        "text": "'적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다."
+      },
+      {
+        "speaker": "A",
+        "start": 18.2336,
+        "end": 27.1139,
+        "source": "FLEURS-ko-A.wav",
+        "text": "'적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다."
+      },
+      {
+        "speaker": "B",
+        "start": 27.8339,
+        "end": 35.3473,
+        "source": "FLEURS-ko-B.wav",
+        "text": "'적대적 환경 코스'에 대한 인터넷 검색 결과가 아마도 현지 회사 주소를 제공해 줄 것입니다."
+      }
+    ],
+    "reference_method": "Two distinct FLEURS recordings joined with known non-overlapping offsets; original speaker names not used."
+  },
+  "silence": {
+    "audio": "04-무음.wav",
+    "duration_s": 6.0,
+    "sha256": "47b589098cc9e4b92774cd5b6a57ccca0713c02396bf755b2318f7e81cdc534e"
+  },
+  "en_us": {
+    "audio": "05-en_us.wav",
+    "duration_s": 10.56,
+    "sha256": "7835bd6ffb54ce38a2a9bcde3905ba424faed94d50a474f21a9cbe9209b869df",
+    "reference": "however due to the slow communication channels styles in the west could lag behind by 25 to 30 year"
+  },
+  "ja_jp": {
+    "audio": "05-ja_jp.wav",
+    "duration_s": 10.44,
+    "sha256": "26b6cd491b5d52cf05d89207cb88499cdaba89749aebc29c8f216e834e3d9071",
+    "reference": "インターネットで 敵対的環境コース について検索すると おそらく現地企業の住所が出てくるでしょう"
+  }
+}

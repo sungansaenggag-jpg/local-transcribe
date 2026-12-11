@@ -1,0 +1,617 @@
+{
+  "base": "완성품/검증",
+  "groups": {
+    "faster-whisper-large-v3": {
+      "role": "음성 인식",
+      "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+      "license": "mit",
+      "auth": false,
+      "required": true
+    },
+    "faster-whisper-large-v3-turbo": {
+      "role": "음성 인식",
+      "revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+      "license": "mit",
+      "auth": false,
+      "required": true
+    },
+    "프로젝트 장부": {
+      "role": "판 추적·FFmpeg 상대 경로",
+      "revision": "4021c75",
+      "license": "프로젝트 작성 기록",
+      "auth": false,
+      "required": true
+    },
+    "WAV2VEC2_ASR_BASE_960H": {
+      "role": "언어별 시간 정렬",
+      "revision": "2.8.0",
+      "license": "MIT",
+      "auth": false,
+      "required": true
+    },
+    "wav2vec2-large-xlsr-53-japanese": {
+      "role": "언어별 시간 정렬",
+      "revision": "cf031e020336460d15a417eba710bbc5bb43be9a",
+      "license": "Apache-2.0",
+      "auth": false,
+      "required": true
+    },
+    "wav2vec2-large-xlsr-korean": {
+      "role": "언어별 시간 정렬",
+      "revision": "629c9a3501c10ba128bf3fa1eebb12af3be03f61",
+      "license": "Apache-2.0",
+      "auth": false,
+      "required": true
+    },
+    "pyannote-speaker-diarization-community-1": {
+      "role": "화자 분리",
+      "revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+      "license": "CC-BY-4.0 · 제공자 정보 공유/승인",
+      "auth": true,
+      "required": true
+    },
+    "pyannote-whisperx": {
+      "role": "과거 보관 VAD · 실제 실행은 wheel 내 가중치",
+      "revision": "8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365",
+      "license": "MIT (pyannote/segmentation model card)",
+      "auth": false,
+      "required": false
+    },
+    "silero-vad-v6.3": {
+      "role": "과거 보관 VAD · 실제 실행은 wheel 내 가중치",
+      "revision": "63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01",
+      "license": "MIT",
+      "auth": false,
+      "required": false
+    },
+    "punkt_tab": {
+      "role": "정렬 토큰화 자료",
+      "revision": "4f15a3d89eefe9748ec1c05be495d91289197155",
+      "license": "데이터별 조건 확인 · 로컬 취득",
+      "auth": false,
+      "required": true
+    },
+    "FFmpeg": {
+      "role": "미디어 분석·PCM 변환 및 TorchCodec DLL",
+      "revision": "7.1.1-full_build-shared",
+      "license": "GPL v3 빌드",
+      "auth": false,
+      "required": true
+    }
+  },
+  "archives": {
+    "ffmpeg": {
+      "name": "ffmpeg-7.1.1-full_build-shared.zip",
+      "url": "https://github.com/GyanD/codexffmpeg/releases/download/7.1.1/ffmpeg-7.1.1-full_build-shared.zip",
+      "size": 71806900,
+      "sha256": "9f28727e8b472a04c1d2e520aaa425dca82721b995139b35710091130ea6e699"
+    },
+    "punkt": {
+      "name": "punkt_tab.zip",
+      "url": "https://raw.githubusercontent.com/nltk/nltk_data/4f15a3d89eefe9748ec1c05be495d91289197155/packages/tokenizers/punkt_tab.zip",
+      "size": 4319076,
+      "sha256": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106"
+    }
+  },
+  "files": [
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3/.gitattributes",
+      "size": 1519,
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+      "url": "https://huggingface.co/Systran/faster-whisper-large-v3/resolve/edaa852ec7e145841d8ffdb056a99866b5f0a478/.gitattributes",
+      "group": "faster-whisper-large-v3"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3/config.json",
+      "size": 2394,
+      "sha256": "a9306624f5ec14270a014b647e5c316b6e03a662c369758d1b90697a7b0655b9",
+      "url": "https://huggingface.co/Systran/faster-whisper-large-v3/resolve/edaa852ec7e145841d8ffdb056a99866b5f0a478/config.json",
+      "group": "faster-whisper-large-v3"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3/LICENSE.openai-whisper.txt",
+      "size": 1063,
+      "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d",
+      "template": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3/LICENSE.openai-whisper.txt",
+      "group": "faster-whisper-large-v3"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3/MODEL-SOURCE.json",
+      "size": 2201,
+      "sha256": "24ffe0277d03c1d0780a0b5eb6d01c1202087f93262413ab67f24490cccfe9a3",
+      "template": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3/MODEL-SOURCE.json",
+      "group": "faster-whisper-large-v3"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3/model.bin",
+      "size": 3087284237,
+      "sha256": "69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1",
+      "url": "https://huggingface.co/Systran/faster-whisper-large-v3/resolve/edaa852ec7e145841d8ffdb056a99866b5f0a478/model.bin",
+      "group": "faster-whisper-large-v3"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3/preprocessor_config.json",
+      "size": 340,
+      "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+      "url": "https://huggingface.co/Systran/faster-whisper-large-v3/resolve/edaa852ec7e145841d8ffdb056a99866b5f0a478/preprocessor_config.json",
+      "group": "faster-whisper-large-v3"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3/README.md",
+      "size": 2052,
+      "sha256": "39e96252229f5a3d0141dc81afb65a36fd205461ac21e5b70f2cd1248ef0082c",
+      "url": "https://huggingface.co/Systran/faster-whisper-large-v3/resolve/edaa852ec7e145841d8ffdb056a99866b5f0a478/README.md",
+      "group": "faster-whisper-large-v3"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3/tokenizer.json",
+      "size": 2480617,
+      "sha256": "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca",
+      "url": "https://huggingface.co/Systran/faster-whisper-large-v3/resolve/edaa852ec7e145841d8ffdb056a99866b5f0a478/tokenizer.json",
+      "group": "faster-whisper-large-v3"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3/vocabulary.json",
+      "size": 1068114,
+      "sha256": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1",
+      "url": "https://huggingface.co/Systran/faster-whisper-large-v3/resolve/edaa852ec7e145841d8ffdb056a99866b5f0a478/vocabulary.json",
+      "group": "faster-whisper-large-v3"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3-turbo/.gitattributes",
+      "size": 1519,
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+      "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/.gitattributes",
+      "group": "faster-whisper-large-v3-turbo"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3-turbo/config.json",
+      "size": 2263,
+      "sha256": "b0253ea6c0d3bea6b1e19e91a02acfd3b53f4467362efcb5a3e6b16c9b3a9b7e",
+      "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/config.json",
+      "group": "faster-whisper-large-v3-turbo"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3-turbo/LICENSE.openai-whisper.txt",
+      "size": 1063,
+      "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d",
+      "template": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3-turbo/LICENSE.openai-whisper.txt",
+      "group": "faster-whisper-large-v3-turbo"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3-turbo/MODEL-SOURCE.json",
+      "size": 2225,
+      "sha256": "7ee91ae3395f5016833a5dc8a8cc44fb1ef2a5f8208b2137b94db034fd8070eb",
+      "template": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3-turbo/MODEL-SOURCE.json",
+      "group": "faster-whisper-large-v3-turbo"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3-turbo/model.bin",
+      "size": 1617884929,
+      "sha256": "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da",
+      "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/model.bin",
+      "group": "faster-whisper-large-v3-turbo"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3-turbo/preprocessor_config.json",
+      "size": 340,
+      "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+      "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/preprocessor_config.json",
+      "group": "faster-whisper-large-v3-turbo"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3-turbo/README.md",
+      "size": 1445,
+      "sha256": "b3068692728faed23580cce5cd569fc47ff76c690c032b2641ffd5554ea64d8f",
+      "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/README.md",
+      "group": "faster-whisper-large-v3-turbo"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3-turbo/tokenizer.json",
+      "size": 2710337,
+      "sha256": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd",
+      "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/tokenizer.json",
+      "group": "faster-whisper-large-v3-turbo"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3-turbo/vocabulary.json",
+      "size": 1068114,
+      "sha256": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1",
+      "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/vocabulary.json",
+      "group": "faster-whisper-large-v3-turbo"
+    },
+    {
+      "path": "검증용 부품/2. 음성 인식 모델/MODEL-INVENTORY.md",
+      "size": 3658,
+      "sha256": "b8d81b5ec4e37c31711a28a44054fa259e4461648062efad2e9cbf68caa83e35",
+      "template": "검증용 부품/2. 음성 인식 모델/MODEL-INVENTORY.md",
+      "group": "프로젝트 장부"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/en/WAV2VEC2_ASR_BASE_960H/LICENSE.fairseq.txt",
+      "size": 1086,
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "url": "https://raw.githubusercontent.com/pytorch/fairseq/ce6c9eeae163ac04b79539c78e74f292f29eaa18/LICENSE",
+      "group": "WAV2VEC2_ASR_BASE_960H"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/en/WAV2VEC2_ASR_BASE_960H/MODEL-SOURCE.json",
+      "size": 1146,
+      "sha256": "10610cf8e2e1bafa1b13cc351f4c423e303825686b474076b2018cb7fe88037f",
+      "template": "검증용 부품/3. 시간 정렬 모델/en/WAV2VEC2_ASR_BASE_960H/MODEL-SOURCE.json",
+      "group": "WAV2VEC2_ASR_BASE_960H"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/en/WAV2VEC2_ASR_BASE_960H/wav2vec2_fairseq_base_ls960_asr_ls960.pth",
+      "size": 377664473,
+      "sha256": "488fd4f16de84438ffc945334278c1b9fb9b7159a806c1080b16111a958c945d",
+      "url": "https://download.pytorch.org/torchaudio/models/wav2vec2_fairseq_base_ls960_asr_ls960.pth",
+      "group": "WAV2VEC2_ASR_BASE_960H"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ja/wav2vec2-large-xlsr-53-japanese/.gitattributes",
+      "size": 736,
+      "sha256": "989510633921a32875e2290fefbac3b82b1803a98c40d489ee3e7d7c47ae7d21",
+      "url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/resolve/cf031e020336460d15a417eba710bbc5bb43be9a/.gitattributes?download=true",
+      "group": "wav2vec2-large-xlsr-53-japanese"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ja/wav2vec2-large-xlsr-53-japanese/config.json",
+      "size": 1567,
+      "sha256": "552b8c8c85c54a761899eb94b5eb3d58166e769df8e26cf515ab9da695772cd7",
+      "url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/resolve/cf031e020336460d15a417eba710bbc5bb43be9a/config.json?download=true",
+      "group": "wav2vec2-large-xlsr-53-japanese"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ja/wav2vec2-large-xlsr-53-japanese/LICENSE.Apache-2.0.txt",
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "group": "wav2vec2-large-xlsr-53-japanese"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ja/wav2vec2-large-xlsr-53-japanese/MODEL-SOURCE.json",
+      "size": 4034,
+      "sha256": "c780243d8492f8c3dda0c98075e6063b9eea6c9d551117b31b913fa594a0e7d9",
+      "template": "검증용 부품/3. 시간 정렬 모델/ja/wav2vec2-large-xlsr-53-japanese/MODEL-SOURCE.json",
+      "group": "wav2vec2-large-xlsr-53-japanese"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ja/wav2vec2-large-xlsr-53-japanese/preprocessor_config.json",
+      "size": 158,
+      "sha256": "c403ce09975b90dff0dd8302c42d422e9de1f166cd7772df23490069893cb0cf",
+      "url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/resolve/cf031e020336460d15a417eba710bbc5bb43be9a/preprocessor_config.json?download=true",
+      "group": "wav2vec2-large-xlsr-53-japanese"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ja/wav2vec2-large-xlsr-53-japanese/pytorch_model.bin",
+      "size": 1271531927,
+      "sha256": "4f6821dcd79770fcd4c11487c4ee5c040b3a7e1863425224014ba5ea8fbc1b67",
+      "url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/resolve/cf031e020336460d15a417eba710bbc5bb43be9a/pytorch_model.bin?download=true",
+      "group": "wav2vec2-large-xlsr-53-japanese"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ja/wav2vec2-large-xlsr-53-japanese/README.md",
+      "size": 8634,
+      "sha256": "5b903915e4edb98bf7a5a7f6be42792458272c73cbff07f5c2f8f33765f8f070",
+      "url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/resolve/cf031e020336460d15a417eba710bbc5bb43be9a/README.md?download=true",
+      "group": "wav2vec2-large-xlsr-53-japanese"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ja/wav2vec2-large-xlsr-53-japanese/special_tokens_map.json",
+      "size": 85,
+      "sha256": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675",
+      "url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/resolve/cf031e020336460d15a417eba710bbc5bb43be9a/special_tokens_map.json?download=true",
+      "group": "wav2vec2-large-xlsr-53-japanese"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ja/wav2vec2-large-xlsr-53-japanese/vocab.json",
+      "size": 29298,
+      "sha256": "9ffedf9c2da2617b01c4227a4db875d2dfd4e8c31fb9a13182d03c3280679ffe",
+      "url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/resolve/cf031e020336460d15a417eba710bbc5bb43be9a/vocab.json?download=true",
+      "group": "wav2vec2-large-xlsr-53-japanese"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ko/wav2vec2-large-xlsr-korean/.gitattributes",
+      "size": 1229,
+      "sha256": "98ccb431c012ebfe976280fbd45aea4cec7409935868ccecf3954370f96732a1",
+      "url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/.gitattributes?download=true",
+      "group": "wav2vec2-large-xlsr-korean"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ko/wav2vec2-large-xlsr-korean/config.json",
+      "size": 2313,
+      "sha256": "51dc5f213d247606740afc690711e9880349d2e2ff29c922c657e2116b660ffa",
+      "url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/config.json?download=true",
+      "group": "wav2vec2-large-xlsr-korean"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ko/wav2vec2-large-xlsr-korean/LICENSE.Apache-2.0.txt",
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "group": "wav2vec2-large-xlsr-korean"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ko/wav2vec2-large-xlsr-korean/MODEL-SOURCE.json",
+      "size": 4483,
+      "sha256": "356c60cb8f5fd32cff561e4d1221d42cbabfc7de33ddf17818f2dd783eb619c6",
+      "template": "검증용 부품/3. 시간 정렬 모델/ko/wav2vec2-large-xlsr-korean/MODEL-SOURCE.json",
+      "group": "wav2vec2-large-xlsr-korean"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ko/wav2vec2-large-xlsr-korean/model.safetensors",
+      "size": 1266747952,
+      "sha256": "29be111b9247cfc2c72f125c1b1f50021ecfded8f0d947bbfb7e31dc7f0ddd07",
+      "url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/model.safetensors?download=true",
+      "group": "wav2vec2-large-xlsr-korean"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ko/wav2vec2-large-xlsr-korean/preprocessor_config.json",
+      "size": 214,
+      "sha256": "60ca5a31e13f69ee2fbf147504c8676db5f6398fd7a6b12294341dff838edfcf",
+      "url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/preprocessor_config.json?download=true",
+      "group": "wav2vec2-large-xlsr-korean"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ko/wav2vec2-large-xlsr-korean/README.md",
+      "size": 1891,
+      "sha256": "9a1472ae3d3f81d17789147112929375736b480bd43798c634f5824a298f0d53",
+      "url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/README.md?download=true",
+      "group": "wav2vec2-large-xlsr-korean"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ko/wav2vec2-large-xlsr-korean/special_tokens_map.config",
+      "size": 85,
+      "sha256": "50eb73d51191696209d30d42d6ede50e57e7a542ca1db12df714b2c0aa3da8e2",
+      "url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/special_tokens_map.config?download=true",
+      "group": "wav2vec2-large-xlsr-korean"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ko/wav2vec2-large-xlsr-korean/tokenizer_config.json",
+      "size": 161,
+      "sha256": "739a1c535c79132847eba6488d1160638450012037d9114ea2f9b01bcd64cbb1",
+      "url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/tokenizer_config.json?download=true",
+      "group": "wav2vec2-large-xlsr-korean"
+    },
+    {
+      "path": "검증용 부품/3. 시간 정렬 모델/ko/wav2vec2-large-xlsr-korean/vocab.json",
+      "size": 18163,
+      "sha256": "4db1411162e9603b3b555a7dbc08807256b885ea0beb60ab110b283c338cfc85",
+      "url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/vocab.json?download=true",
+      "group": "wav2vec2-large-xlsr-korean"
+    },
+    {
+      "path": "검증용 부품/4. 화자 분리 모델/pyannote-speaker-diarization-community-1/config.yaml",
+      "size": 444,
+      "sha256": "5ce2bfa9a938dc132cec1172592d65173cbb8f444ea1e4133f10f9391de155be",
+      "url": "https://huggingface.co/pyannote/speaker-diarization-community-1/resolve/3533c8cf8e369892e6b79ff1bf80f7b0286a54ee/config.yaml",
+      "group": "pyannote-speaker-diarization-community-1"
+    },
+    {
+      "path": "검증용 부품/4. 화자 분리 모델/pyannote-speaker-diarization-community-1/embedding/pytorch_model.bin",
+      "size": 26646242,
+      "sha256": "6f10ff60898a1d185fa22e1d11e0bfa8a92efec811f11bca48cb8cafebefd929",
+      "url": "https://huggingface.co/pyannote/speaker-diarization-community-1/resolve/3533c8cf8e369892e6b79ff1bf80f7b0286a54ee/embedding/pytorch_model.bin",
+      "group": "pyannote-speaker-diarization-community-1"
+    },
+    {
+      "path": "검증용 부품/4. 화자 분리 모델/pyannote-speaker-diarization-community-1/plda/plda.npz",
+      "size": 133852,
+      "sha256": "9b77bcd840692710dd3496f62ecfeed8d8e5f002fd991b785079b244eab7d255",
+      "url": "https://huggingface.co/pyannote/speaker-diarization-community-1/resolve/3533c8cf8e369892e6b79ff1bf80f7b0286a54ee/plda/plda.npz",
+      "group": "pyannote-speaker-diarization-community-1"
+    },
+    {
+      "path": "검증용 부품/4. 화자 분리 모델/pyannote-speaker-diarization-community-1/plda/xvec_transform.npz",
+      "size": 134376,
+      "sha256": "325f1ce8e48f7e55e9c8aa47e05d2766b7c48c4b25b8de8dd751e7a4cc5fbe8f",
+      "url": "https://huggingface.co/pyannote/speaker-diarization-community-1/resolve/3533c8cf8e369892e6b79ff1bf80f7b0286a54ee/plda/xvec_transform.npz",
+      "group": "pyannote-speaker-diarization-community-1"
+    },
+    {
+      "path": "검증용 부품/4. 화자 분리 모델/pyannote-speaker-diarization-community-1/segmentation/pytorch_model.bin",
+      "size": 5906507,
+      "sha256": "7ad24338d844fb95985486eb1a464e32d229f6d7a03c9abe60f978bacf3f816e",
+      "url": "https://huggingface.co/pyannote/speaker-diarization-community-1/resolve/3533c8cf8e369892e6b79ff1bf80f7b0286a54ee/segmentation/pytorch_model.bin",
+      "group": "pyannote-speaker-diarization-community-1"
+    },
+    {
+      "path": "검증용 부품/5. 음성 감지 모델/pyannote-whisperx/MODEL-SOURCE.json",
+      "size": 1004,
+      "sha256": "d04e3c54bf1641982048ceb7e2f7909d04929f1ff3f81999cea6939e707153a0",
+      "template": "검증용 부품/5. 음성 감지 모델/pyannote-whisperx/MODEL-SOURCE.json",
+      "group": "pyannote-whisperx"
+    },
+    {
+      "path": "검증용 부품/5. 음성 감지 모델/pyannote-whisperx/pytorch_model.bin",
+      "size": 17719103,
+      "sha256": "0b5b3216d60a2d32fc086b47ea8c67589aaeb26b7e07fcbe620d6d0b83e209ea",
+      "url": "https://raw.githubusercontent.com/m-bain/whisperX/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/whisperx/assets/pytorch_model.bin",
+      "group": "pyannote-whisperx"
+    },
+    {
+      "path": "검증용 부품/5. 음성 감지 모델/silero-vad-v6.3/LICENSE",
+      "size": 1075,
+      "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b",
+      "url": "https://raw.githubusercontent.com/snakers4/silero-vad/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/LICENSE",
+      "group": "silero-vad-v6.3"
+    },
+    {
+      "path": "검증용 부품/5. 음성 감지 모델/silero-vad-v6.3/MODEL-SOURCE.json",
+      "size": 2329,
+      "sha256": "911623738171102036574bf3a3b5940ec94399b114ef16f117558ab1c4f54299",
+      "template": "검증용 부품/5. 음성 감지 모델/silero-vad-v6.3/MODEL-SOURCE.json",
+      "group": "silero-vad-v6.3"
+    },
+    {
+      "path": "검증용 부품/5. 음성 감지 모델/silero-vad-v6.3/silero_vad.jit",
+      "size": 2241404,
+      "sha256": "07b3e9d41c520f59db3ca3f38fb944eb87e641bc3108ba14254f062b3fd9b24a",
+      "url": "https://raw.githubusercontent.com/snakers4/silero-vad/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/src/silero_vad/data/silero_vad.jit",
+      "group": "silero-vad-v6.3"
+    },
+    {
+      "path": "검증용 부품/5. 음성 감지 모델/silero-vad-v6.3/silero_vad.onnx",
+      "size": 2204103,
+      "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+      "url": "https://raw.githubusercontent.com/snakers4/silero-vad/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/src/silero_vad/data/silero_vad.onnx",
+      "group": "silero-vad-v6.3"
+    },
+    {
+      "path": "검증용 부품/5. 음성 감지 모델/silero-vad-v6.3/silero_vad_16k.safetensors",
+      "size": 1239740,
+      "sha256": "64cf7fecff23d5f1c4053940a94290b21959efae78b32b6e535f69758591797d",
+      "url": "https://raw.githubusercontent.com/snakers4/silero-vad/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/src/silero_vad/data/silero_vad_16k.safetensors",
+      "group": "silero-vad-v6.3"
+    },
+    {
+      "path": "검증용 부품/5. 음성 감지 모델/silero-vad-v6.3/silero_vad_16k_op15.onnx",
+      "size": 1250932,
+      "sha256": "59892301a48e373121ff29ef512598b4e5ff7ebba1a461e05d490fb3c21b354b",
+      "url": "https://raw.githubusercontent.com/snakers4/silero-vad/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/src/silero_vad/data/silero_vad_16k_op15.onnx",
+      "group": "silero-vad-v6.3"
+    },
+    {
+      "path": "검증용 부품/5. 음성 감지 모델/silero-vad-v6.3/silero_vad_16k_sequence.onnx",
+      "size": 1246164,
+      "sha256": "b8918bcf4e9e13870dd43a6eda22ab4faaa0afcb22b9c7cd6bc85900d30cffca",
+      "url": "https://raw.githubusercontent.com/snakers4/silero-vad/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/src/silero_vad/data/silero_vad_16k_sequence.onnx",
+      "group": "silero-vad-v6.3"
+    },
+    {
+      "path": "데이터/nltk_data/tokenizers/punkt_tab/english/abbrev_types.txt",
+      "size": 619,
+      "sha256": "92a3e070f43d9b4c5534758ca40ad7343b04e7e29bfe0c2eb658a39445a4f779",
+      "archive": "punkt",
+      "member": "punkt_tab/english/abbrev_types.txt",
+      "group": "punkt_tab"
+    },
+    {
+      "path": "데이터/nltk_data/tokenizers/punkt_tab/english/collocations.tab",
+      "size": 594,
+      "sha256": "8e2da1225e4dd2cc9dba261ee231ccb134859e21b46006e7f472c5ee269af0cf",
+      "archive": "punkt",
+      "member": "punkt_tab/english/collocations.tab",
+      "group": "punkt_tab"
+    },
+    {
+      "path": "데이터/nltk_data/tokenizers/punkt_tab/english/ortho_context.tab",
+      "size": 236303,
+      "sha256": "4bbcca25ed3d3f06c02402abf8419b9f033b8adc06e7b482eca4e45f81a5dc4c",
+      "archive": "punkt",
+      "member": "punkt_tab/english/ortho_context.tab",
+      "group": "punkt_tab"
+    },
+    {
+      "path": "데이터/nltk_data/tokenizers/punkt_tab/english/sent_starters.txt",
+      "size": 241,
+      "sha256": "f3f8535483e1dba487241b764945168123bca3209a9645e59acd1225dc76edac",
+      "archive": "punkt",
+      "member": "punkt_tab/english/sent_starters.txt",
+      "group": "punkt_tab"
+    },
+    {
+      "path": "도구/ffmpeg/ffmpeg-7.1.1-full_build-shared/bin/avcodec-61.dll",
+      "size": 89117184,
+      "sha256": "0209f3620970037bbade73939e53bd51f4422b3a79f290b130c2eb1224087cf7",
+      "archive": "ffmpeg",
+      "member": "ffmpeg-7.1.1-full_build-shared/bin/avcodec-61.dll",
+      "group": "FFmpeg"
+    },
+    {
+      "path": "도구/ffmpeg/ffmpeg-7.1.1-full_build-shared/bin/avdevice-61.dll",
+      "size": 4514816,
+      "sha256": "53144e6fc84c0e2d977cdd10c347d35ca886e30b6eb72f339abaa3c570262661",
+      "archive": "ffmpeg",
+      "member": "ffmpeg-7.1.1-full_build-shared/bin/avdevice-61.dll",
+      "group": "FFmpeg"
+    },
+    {
+      "path": "도구/ffmpeg/ffmpeg-7.1.1-full_build-shared/bin/avfilter-10.dll",
+      "size": 41882624,
+      "sha256": "910321e4a32329dcd8057ce189a003f4be3c631a645daa34c9dcc344a0aa767e",
+      "archive": "ffmpeg",
+      "member": "ffmpeg-7.1.1-full_build-shared/bin/avfilter-10.dll",
+      "group": "FFmpeg"
+    },
+    {
+      "path": "도구/ffmpeg/ffmpeg-7.1.1-full_build-shared/bin/avformat-61.dll",
+      "size": 18723328,
+      "sha256": "233cd46f0f5860c032d65d7bd124ae945470883b85e1d1bc248991fe8115a28e",
+      "archive": "ffmpeg",
+      "member": "ffmpeg-7.1.1-full_build-shared/bin/avformat-61.dll",
+      "group": "FFmpeg"
+    },
+    {
+      "path": "도구/ffmpeg/ffmpeg-7.1.1-full_build-shared/bin/avutil-59.dll",
+      "size": 2840576,
+      "sha256": "2e6cd0a65a892c3af3d0cc1b6588e2ed8304c0e22e7488b7629e2b3e98cd8573",
+      "archive": "ffmpeg",
+      "member": "ffmpeg-7.1.1-full_build-shared/bin/avutil-59.dll",
+      "group": "FFmpeg"
+    },
+    {
+      "path": "도구/ffmpeg/ffmpeg-7.1.1-full_build-shared/bin/ffmpeg.exe",
+      "size": 431616,
+      "sha256": "82813a6b5e4c3590c6fc36553d74e1812f51dd48d2a46cd0f966785fde9609eb",
+      "archive": "ffmpeg",
+      "member": "ffmpeg-7.1.1-full_build-shared/bin/ffmpeg.exe",
+      "group": "FFmpeg"
+    },
+    {
+      "path": "도구/ffmpeg/ffmpeg-7.1.1-full_build-shared/bin/ffplay.exe",
+      "size": 15461888,
+      "sha256": "799badf6f33cde85eef28995f2bad1252bc3871b1c5505d4754661e6b735cc47",
+      "archive": "ffmpeg",
+      "member": "ffmpeg-7.1.1-full_build-shared/bin/ffplay.exe",
+      "group": "FFmpeg"
+    },
+    {
+      "path": "도구/ffmpeg/ffmpeg-7.1.1-full_build-shared/bin/ffprobe.exe",
+      "size": 221184,
+      "sha256": "21757b5df8f2247a2c7176e279cdc4f80039e07a19288d374c164f7bef00468e",
+      "archive": "ffmpeg",
+      "member": "ffmpeg-7.1.1-full_build-shared/bin/ffprobe.exe",
+      "group": "FFmpeg"
+    },
+    {
+      "path": "도구/ffmpeg/ffmpeg-7.1.1-full_build-shared/bin/postproc-58.dll",
+      "size": 87552,
+      "sha256": "079d7da925d44d399daac6d4f0503154e4ff655cf4cb026246cf56fb3f4a3246",
+      "archive": "ffmpeg",
+      "member": "ffmpeg-7.1.1-full_build-shared/bin/postproc-58.dll",
+      "group": "FFmpeg"
+    },
+    {
+      "path": "도구/ffmpeg/ffmpeg-7.1.1-full_build-shared/bin/swresample-5.dll",
+      "size": 438784,
+      "sha256": "d0294107447a14168ce4343fc54105886d2b595efd5d52f51fe04177fbd230ca",
+      "archive": "ffmpeg",
+      "member": "ffmpeg-7.1.1-full_build-shared/bin/swresample-5.dll",
+      "group": "FFmpeg"
+    },
+    {
+      "path": "도구/ffmpeg/ffmpeg-7.1.1-full_build-shared/bin/swscale-8.dll",
+      "size": 707584,
+      "sha256": "c01dd5d2995ec445315b9e67ad444e349d3186b5c0efd31ea599b48594b51250",
+      "archive": "ffmpeg",
+      "member": "ffmpeg-7.1.1-full_build-shared/bin/swscale-8.dll",
+      "group": "FFmpeg"
+    },
+    {
+      "path": "결과/설치-FFmpeg.json",
+      "size": 453,
+      "sha256": "f641ca7b6b29e288d4bf69012e7d485203220e8c7ec9f904bb2b43ecaf97d6d1",
+      "template": "결과/설치-FFmpeg.json",
+      "group": "프로젝트 장부"
+    },
+    {
+      "path": "결과/검증 부품 기록.json",
+      "size": 1719,
+      "sha256": "d1745fc5a35a5eff373971b3674a1fa3ea19b3dda11cbf8eb7680eb90fbdac22",
+      "template": "결과/검증 부품 기록.json",
+      "group": "프로젝트 장부"
+    }
+  ]
+}

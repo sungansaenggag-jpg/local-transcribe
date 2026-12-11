@@ -1,0 +1,43 @@
+{
+  "whisperX": {
+    "revision": "8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365",
+    "copy": "검증용 부품/whisperX"
+  },
+  "snakers4_silero-vad_master": {
+    "revision": "63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01",
+    "copy": "데이터/torch-home/hub/snakers4_silero-vad_master"
+  },
+  "pyannote-whisperx": {
+    "revision": null,
+    "copy": "검증용 부품/5. 음성 감지 모델/pyannote-whisperx"
+  },
+  "silero-vad-v6.3": {
+    "revision": "63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01",
+    "copy": "검증용 부품/5. 음성 감지 모델/silero-vad-v6.3"
+  },
+  "wav2vec2-large-xlsr-korean": {
+    "revision": "629c9a3501c10ba128bf3fa1eebb12af3be03f61",
+    "copy": "검증용 부품/3. 시간 정렬 모델/ko/wav2vec2-large-xlsr-korean"
+  },
+  "wav2vec2-large-xlsr-53-japanese": {
+    "revision": "cf031e020336460d15a417eba710bbc5bb43be9a",
+    "copy": "검증용 부품/3. 시간 정렬 모델/ja/wav2vec2-large-xlsr-53-japanese"
+  },
+  "WAV2VEC2_ASR_BASE_960H": {
+    "revision": null,
+    "copy": "검증용 부품/3. 시간 정렬 모델/en/WAV2VEC2_ASR_BASE_960H"
+  },
+  "faster-whisper-large-v3": {
+    "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+    "copy": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3"
+  },
+  "faster-whisper-large-v3-turbo": {
+    "revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+    "copy": "검증용 부품/2. 음성 인식 모델/faster-whisper-large-v3-turbo"
+  },
+  "pyannote-speaker-diarization-community-1": {
+    "revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+    "copy": "검증용 부품/4. 화자 분리 모델/pyannote-speaker-diarization-community-1",
+    "files": 5
+  }
+}

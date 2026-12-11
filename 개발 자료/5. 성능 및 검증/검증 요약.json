@@ -1,0 +1,127 @@
+{
+  "input_sha256": "f572f7eb7de226077da1f5b2c62598d2605ca41616953a39549ed73a24f5cca8",
+  "audio_ms": 71734,
+  "model": "turbo",
+  "language": "ko",
+  "segments": 7,
+  "alignment_units": 82,
+  "speaker_turns": 16,
+  "distinct_speakers": 2,
+  "same_segment_texts": true,
+  "same_turns": true,
+  "identical_exports": {
+    "md": true,
+    "txt": true,
+    "srt": true
+  },
+  "configuration": {
+    "manual": {
+      "seconds": 84.727,
+      "optional": {
+        "align": {
+          "status": "completed",
+          "seconds": 18.172,
+          "peak_bytes": 3796443136
+        },
+        "speakers": {
+          "status": "completed",
+          "seconds": 24.17,
+          "peak_bytes": 3191373824
+        }
+      },
+      "installed_distribution_count": 107,
+      "installed_record_digest_count": 30417,
+      "external_assets": 63
+    },
+    "automatic": {
+      "seconds": 70.281,
+      "optional": {
+        "align": {
+          "status": "completed",
+          "seconds": 17.222,
+          "peak_bytes": 3795898368
+        },
+        "speakers": {
+          "status": "completed",
+          "seconds": 24.374,
+          "peak_bytes": 3191152640
+        }
+      },
+      "installed_distribution_count": 107,
+      "installed_record_digest_count": 30417,
+      "external_assets": 63
+    }
+  },
+  "gui": {
+    "exe_window": true,
+    "opened": true,
+    "frames": 1147752,
+    "observed_frame": 16244,
+    "device_frame": 16377,
+    "paused": true
+  },
+  "skill": {
+    "capabilities": {
+      "status": "completed",
+      "rc": 0
+    },
+    "status": {
+      "status": "completed",
+      "rc": 0
+    },
+    "review": {
+      "status": "completed",
+      "rc": 0
+    },
+    "export": {
+      "status": "completed",
+      "same_md": true
+    },
+    "revision_guard": {
+      "status": "failed",
+      "rc": 5
+    }
+  },
+  "public_model_url_probe": {
+    "small_files_verified": 25,
+    "large_headers_and_sizes": 15
+  },
+  "atomic_failed_hash_preserves_existing": true,
+  "regression_tests_passed": 43,
+  "windows_native_isolation": {
+    "appcontainer": true,
+    "network_capabilities": 0,
+    "original_tree_windows_open_error_codes": [
+      5,
+      5,
+      5
+    ],
+    "tcp_winerror": 10013,
+    "doctor": "completed",
+    "transcribe": {
+      "status": "completed",
+      "rc": 0,
+      "error": null,
+      "optional": {
+        "align": {
+          "status": "completed",
+          "seconds": 15.42,
+          "peak_bytes": 3795709952
+        },
+        "speakers": {
+          "status": "completed",
+          "seconds": 22.781,
+          "peak_bytes": 3193319424
+        }
+      },
+      "exports": [
+        "json",
+        "txt",
+        "md",
+        "srt"
+      ]
+    },
+    "private_test_python_inherit_temp_acl": true
+  },
+  "repeatable_sample_smoke_seconds": 65.021
+}

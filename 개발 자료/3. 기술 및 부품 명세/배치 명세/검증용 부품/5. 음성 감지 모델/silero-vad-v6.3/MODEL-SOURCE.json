@@ -1,0 +1,49 @@
+{
+  "archive_date_kst": "2026-12-09",
+  "component": "Silero VAD",
+  "repository": "https://github.com/snakers4/silero-vad",
+  "tag": "v6.3",
+  "revision": "63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01",
+  "license": "MIT",
+  "license_file": {
+    "path": "LICENSE",
+    "source_url": "https://raw.githubusercontent.com/snakers4/silero-vad/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/LICENSE",
+    "size_bytes": 1075,
+    "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b"
+  },
+  "release": "https://github.com/snakers4/silero-vad/releases/tag/v6.3",
+  "portable_torch_home": "1. 소스코드/torch-home",
+  "whisperx_default_entrypoint_checkpoint": "silero_vad.jit",
+  "files": [
+    {
+      "path": "silero_vad.jit",
+      "source_url": "https://raw.githubusercontent.com/snakers4/silero-vad/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/src/silero_vad/data/silero_vad.jit",
+      "size_bytes": 2241404,
+      "sha256": "07b3e9d41c520f59db3ca3f38fb944eb87e641bc3108ba14254f062b3fd9b24a"
+    },
+    {
+      "path": "silero_vad.onnx",
+      "source_url": "https://raw.githubusercontent.com/snakers4/silero-vad/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/src/silero_vad/data/silero_vad.onnx",
+      "size_bytes": 2204103,
+      "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31"
+    },
+    {
+      "path": "silero_vad_16k.safetensors",
+      "source_url": "https://raw.githubusercontent.com/snakers4/silero-vad/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/src/silero_vad/data/silero_vad_16k.safetensors",
+      "size_bytes": 1239740,
+      "sha256": "64cf7fecff23d5f1c4053940a94290b21959efae78b32b6e535f69758591797d"
+    },
+    {
+      "path": "silero_vad_16k_op15.onnx",
+      "source_url": "https://raw.githubusercontent.com/snakers4/silero-vad/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/src/silero_vad/data/silero_vad_16k_op15.onnx",
+      "size_bytes": 1250932,
+      "sha256": "59892301a48e373121ff29ef512598b4e5ff7ebba1a461e05d490fb3c21b354b"
+    },
+    {
+      "path": "silero_vad_16k_sequence.onnx",
+      "source_url": "https://raw.githubusercontent.com/snakers4/silero-vad/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/src/silero_vad/data/silero_vad_16k_sequence.onnx",
+      "size_bytes": 1246164,
+      "sha256": "b8918bcf4e9e13870dd43a6eda22ab4faaa0afcb22b9c7cd6bc85900d30cffca"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "archive_date_kst": "2026-12-09",
+  "component": "WhisperX bundled Pyannote VAD",
+  "whisperx_revision": "8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365",
+  "model_card_url": "https://huggingface.co/pyannote/segmentation",
+  "license": "MIT (pyannote/segmentation model card)",
+  "legacy_download_url": "https://whisperx.s3.eu-west-2.amazonaws.com/model_weights/segmentation/0b5b3216d60a2d32fc086b47ea8c67589aaeb26b7e07fcbe620d6d0b83e209ea/pytorch_model.bin",
+  "legacy_download_status_2026_12_09": 301,
+  "current_official_raw_status_2026_12_09": 200,
+  "verified_identical_file_reference": "https://huggingface.co/philschmid/pyannote-segmentation/blob/main/pytorch_model.bin",
+  "files": [
+    {
+      "path": "pytorch_model.bin",
+      "source_url": "https://raw.githubusercontent.com/m-bain/whisperX/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/whisperx/assets/pytorch_model.bin",
+      "size_bytes": 17719103,
+      "sha256": "0b5b3216d60a2d32fc086b47ea8c67589aaeb26b7e07fcbe620d6d0b83e209ea"
+    }
+  ]
+}

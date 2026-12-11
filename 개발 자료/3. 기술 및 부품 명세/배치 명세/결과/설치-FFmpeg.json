@@ -1,0 +1,7 @@
+{
+  "Version": "7.1.1",
+  "Source": "https://github.com/GyanD/codexffmpeg/releases/download/7.1.1/ffmpeg-7.1.1-full_build-shared.zip",
+  "SHA256": "9f28727e8b472a04c1d2e520aaa425dca82721b995139b35710091130ea6e699",
+  "ChecksumSource": "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/g/Gyan/FFmpeg/Shared/7.1.1/Gyan.FFmpeg.Shared.installer.yaml",
+  "BinDirectory": "도구\\ffmpeg\\ffmpeg-7.1.1-full_build-shared\\bin"
+}

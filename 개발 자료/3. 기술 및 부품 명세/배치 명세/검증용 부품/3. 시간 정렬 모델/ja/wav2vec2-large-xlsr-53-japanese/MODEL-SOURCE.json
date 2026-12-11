@@ -1,0 +1,76 @@
+{
+  "download_date_kst": "2026-12-09",
+  "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+  "revision": "cf031e020336460d15a417eba710bbc5bb43be9a",
+  "license": "Apache-2.0",
+  "model_tree_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/tree/cf031e020336460d15a417eba710bbc5bb43be9a",
+  "upstream_file_tree_api": "https://huggingface.co/api/models/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/tree/cf031e020336460d15a417eba710bbc5bb43be9a?recursive=true",
+  "scope": "Inference checkpoint, processor/tokenizer metadata and upstream model card",
+  "unused_upstream_files": [
+    "flax_model.msgpack"
+  ],
+  "license_reference": {
+    "path": "LICENSE.Apache-2.0.txt",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "size_bytes": 11358
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "source_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/resolve/cf031e020336460d15a417eba710bbc5bb43be9a/.gitattributes?download=true",
+      "size_bytes": 736,
+      "sha256": "989510633921a32875e2290fefbac3b82b1803a98c40d489ee3e7d7c47ae7d21",
+      "upstream_git_blob_oid": "d699711d884c16db686245dffb53739ddf85119c",
+      "upstream_lfs_sha256": null
+    },
+    {
+      "path": "README.md",
+      "source_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/resolve/cf031e020336460d15a417eba710bbc5bb43be9a/README.md?download=true",
+      "size_bytes": 8634,
+      "sha256": "5b903915e4edb98bf7a5a7f6be42792458272c73cbff07f5c2f8f33765f8f070",
+      "upstream_git_blob_oid": "5efc334ea7193d235d3bb7431256add39d1d3518",
+      "upstream_lfs_sha256": null
+    },
+    {
+      "path": "config.json",
+      "source_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/resolve/cf031e020336460d15a417eba710bbc5bb43be9a/config.json?download=true",
+      "size_bytes": 1567,
+      "sha256": "552b8c8c85c54a761899eb94b5eb3d58166e769df8e26cf515ab9da695772cd7",
+      "upstream_git_blob_oid": "18458ce9324d1e48c3957285a718584b5def32a8",
+      "upstream_lfs_sha256": null
+    },
+    {
+      "path": "preprocessor_config.json",
+      "source_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/resolve/cf031e020336460d15a417eba710bbc5bb43be9a/preprocessor_config.json?download=true",
+      "size_bytes": 158,
+      "sha256": "c403ce09975b90dff0dd8302c42d422e9de1f166cd7772df23490069893cb0cf",
+      "upstream_git_blob_oid": "0886a48276922a77013d8aa4681192138ae90d90",
+      "upstream_lfs_sha256": null
+    },
+    {
+      "path": "special_tokens_map.json",
+      "source_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/resolve/cf031e020336460d15a417eba710bbc5bb43be9a/special_tokens_map.json?download=true",
+      "size_bytes": 85,
+      "sha256": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675",
+      "upstream_git_blob_oid": "25bc39604f72700b3b8e10bd69bb2f227157edd1",
+      "upstream_lfs_sha256": null
+    },
+    {
+      "path": "vocab.json",
+      "source_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/resolve/cf031e020336460d15a417eba710bbc5bb43be9a/vocab.json?download=true",
+      "size_bytes": 29298,
+      "sha256": "9ffedf9c2da2617b01c4227a4db875d2dfd4e8c31fb9a13182d03c3280679ffe",
+      "upstream_git_blob_oid": "6987c9c0e3dca61b6158ceffdb70288a9d1393e6",
+      "upstream_lfs_sha256": null
+    },
+    {
+      "path": "pytorch_model.bin",
+      "source_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese/resolve/cf031e020336460d15a417eba710bbc5bb43be9a/pytorch_model.bin?download=true",
+      "size_bytes": 1271531927,
+      "sha256": "4f6821dcd79770fcd4c11487c4ee5c040b3a7e1863425224014ba5ea8fbc1b67",
+      "upstream_git_blob_oid": "f6236a13770500af65dd0d782392fb6512649641",
+      "upstream_lfs_sha256": "4f6821dcd79770fcd4c11487c4ee5c040b3a7e1863425224014ba5ea8fbc1b67"
+    }
+  ]
+}

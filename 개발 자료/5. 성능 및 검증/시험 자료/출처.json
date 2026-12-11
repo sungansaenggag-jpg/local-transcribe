@@ -1,0 +1,32 @@
+[
+  {
+    "dataset": "google/fleurs",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "configuration": "ko_kr",
+    "split": "test",
+    "dataset_id": "1828",
+    "original_name": "3116756755202581685.wav",
+    "license": "CC BY 4.0"
+  },
+  {
+    "dataset": "google/fleurs",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "configuration": "ko_kr",
+    "split": "test",
+    "dataset_id": "1828",
+    "original_name": "9863712155123694675.wav",
+    "license": "CC BY 4.0"
+  },
+  {
+    "dataset": "google/fleurs",
+    "configuration": "en_us",
+    "split": "test",
+    "license": "CC BY 4.0"
+  },
+  {
+    "dataset": "google/fleurs",
+    "configuration": "ja_jp",
+    "split": "test",
+    "license": "CC BY 4.0"
+  }
+]

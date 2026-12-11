@@ -1,0 +1,112 @@
+[
+  {
+    "name": "1단계 작동 검증 결과.md",
+    "scope": "로컬 보존 원본",
+    "sha256": "56e283f7c6bbb58d5f47c1f4dea0bc201f25b0e75c9c5011a65127e9a414b2da"
+  },
+  {
+    "name": "3단계 작동 검증 결과.md",
+    "scope": "로컬 보존 원본",
+    "sha256": "86e64364300448385c2c22db4f9fd112f7376144879418643354767d0bd7ba90"
+  },
+  {
+    "name": "종합 검증 보고서.md",
+    "scope": "로컬 보존 원본",
+    "sha256": "571134d57c96dd12fcde104f5668658855a156b6001606ca2774cdbccc1f6b06"
+  },
+  {
+    "name": "최종 작동 검증 보고서.md",
+    "scope": "로컬 보존 원본",
+    "sha256": "d8281c1622cf612f9c80c316c23a7a92f73fcb393dbdd7bf4f3c05b4e0f80f53"
+  },
+  {
+    "name": "디자인 시안 1.png",
+    "scope": "로컬 보존 원본",
+    "sha256": "0976ffd44e51eca7778212d313fbbc9f182e15006f715e8b4e2db326c0f6eb34"
+  },
+  {
+    "name": "디자인 시안 2.png",
+    "scope": "로컬 보존 원본",
+    "sha256": "8bb4f9e98cc4991e22a1f1cc22369d512e215e82ce239c81bbb4cb50a6caa67f"
+  },
+  {
+    "name": "디자인 시안 안내.md",
+    "scope": "로컬 보존 원본",
+    "sha256": "78fa79224b3cf10565a3e85b670bb6bdc5a9a9c5d75fdbfd30c021ec26697812"
+  },
+  {
+    "name": "실제 화면과 검증 결과.md",
+    "scope": "로컬 보존 원본",
+    "sha256": "fc76606dbb38c0b1376a97f0f502baac9d58250bc7e9c1e79c83bf0eb5e28b14"
+  },
+  {
+    "name": "미해결 사항.md",
+    "scope": "로컬 보존 원본",
+    "sha256": "ee4102e42dc412f97e15025ca7268893a0dcd7bde247fbb4e09fc457c00125c7"
+  },
+  {
+    "name": "작업 경로 독립성 개선 및 복원 검증.md",
+    "scope": "로컬 보존 원본",
+    "sha256": "aecf4fe64f1840ee66262e768ab7494f8c6de29cbaf6ffd6ad110f3e222bc778"
+  },
+  {
+    "name": "경로 독립성 검증 측정.json",
+    "scope": "로컬 보존 원본",
+    "sha256": "4bc583a9d476772b0d43043a5cfbbd00d3428495984b3f9edf31a8696ed2310b"
+  },
+  {
+    "name": "3단계 측정값.json",
+    "scope": "로컬 보존 원본",
+    "sha256": "dd1744da10c72f18f6a9d6ec8dde3b3f6f6bbc5e3a18b2ec0c8aff98affadde6"
+  },
+  {
+    "name": "1단계 측정값.json",
+    "scope": "로컬 보존 원본",
+    "sha256": "d5a35ee16ffa2fe0ea3b840673d3c1398cd487f6ab765650b77e7eb61362e561"
+  },
+  {
+    "name": "2단계 측정값.json",
+    "scope": "로컬 보존 원본",
+    "sha256": "fdcfcc3cef49a36e466a66cb06345d79be230de42d179d737e0e7106d2e86847"
+  },
+  {
+    "name": "다국어 및 화자 9건.json",
+    "scope": "로컬 보존 원본",
+    "sha256": "aaf76ed75e5f4fcdec15f0f5faf451f83fb1ed9a0a9602da4b5e9f25a2a93def"
+  },
+  {
+    "name": "5단계 측정값.json",
+    "scope": "로컬 보존 원본",
+    "sha256": "ef01f966fa6f855cc3bcd46bdba24a295bc807062e7a27ad8dd2558a820b1fca"
+  },
+  {
+    "name": "품질 검토 13후보.json",
+    "scope": "로컬 보존 원본",
+    "sha256": "e17a8cad7d80a23d77a7c031272c71dd1e4db70bfb58c183398fdbd4f2f4478c"
+  },
+  {
+    "name": "구현 및 검증 결과.md",
+    "scope": "로컬 보존 원본",
+    "sha256": "9f182086207fd86160cdf89f5203bf6239190ad05e4c67488e00d9228be9e782"
+  },
+  {
+    "name": "일시정지와 본문 읽기.png",
+    "scope": "로컬 보존 원본",
+    "sha256": "44544f6fafada4a361b7862419d079820aaae34289492df56292138cae2ff39d"
+  },
+  {
+    "name": "설치 및 사용 설명서.md",
+    "scope": "로컬 보존 원본",
+    "sha256": "439189f45c56d13778de70543c2f1839c04b82e2b788bad3bffe9928fc0ed938"
+  },
+  {
+    "name": "미해결 문제 및 향후 개선 사항.md",
+    "scope": "로컬 보존 원본",
+    "sha256": "bf481050f9cb1266eb2202bd2a7a45dad978bc0a6464570bde38beec0c49a4ee"
+  },
+  {
+    "name": "README.md",
+    "scope": "로컬 보존 원본",
+    "sha256": "69f9a31589f3e838c901553b48acc3ba5a6acb215b747f886b41c01d932fe192"
+  }
+]

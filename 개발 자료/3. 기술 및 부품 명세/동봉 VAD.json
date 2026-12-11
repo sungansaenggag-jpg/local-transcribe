@@ -1,0 +1,29 @@
+[
+  {
+    "role": "전체 전사 VAD",
+    "supply": "whisperx",
+    "path": "완성품/검증/.venv/Lib/site-packages/whisperx/assets/pytorch_model.bin",
+    "size": 17719103,
+    "sha256": "0b5b3216d60a2d32fc086b47ea8c67589aaeb26b7e07fcbe620d6d0b83e209ea",
+    "auth": false,
+    "validation": "wheels.json 고정 wheel 설치 후 configure.py check"
+  },
+  {
+    "role": "부분 재전사 VAD",
+    "supply": "faster-whisper",
+    "path": "완성품/검증/.venv/Lib/site-packages/faster_whisper/assets/silero_encoder_v5.onnx",
+    "size": 713415,
+    "sha256": "0e9fc8f56407693d283f99045fb95c2b90fdca3433ce5f83e2c121fb4e615075",
+    "auth": false,
+    "validation": "wheels.json 고정 wheel 설치 후 configure.py check"
+  },
+  {
+    "role": "부분 재전사 VAD",
+    "supply": "faster-whisper",
+    "path": "완성품/검증/.venv/Lib/site-packages/faster_whisper/assets/silero_decoder_v5.onnx",
+    "size": 532505,
+    "sha256": "8c20344f509846a07ccd85827e8857017fae67fabd58689bec1af79e1d488307",
+    "auth": false,
+    "validation": "wheels.json 고정 wheel 설치 후 configure.py check"
+  }
+]

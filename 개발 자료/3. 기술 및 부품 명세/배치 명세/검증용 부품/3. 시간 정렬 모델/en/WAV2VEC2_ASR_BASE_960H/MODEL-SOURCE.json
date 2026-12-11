@@ -1,0 +1,25 @@
+{
+  "download_date_kst": "2026-12-09",
+  "bundle": "WAV2VEC2_ASR_BASE_960H",
+  "torchaudio_version": "2.8.0",
+  "bundle_source": "https://github.com/pytorch/audio/blob/v2.8.0/src/torchaudio/pipelines/_wav2vec2/impl.py#L289",
+  "license": "MIT",
+  "license_reference": {
+    "path": "LICENSE.fairseq.txt",
+    "url": "https://raw.githubusercontent.com/pytorch/fairseq/ce6c9eeae163ac04b79539c78e74f292f29eaa18/LICENSE",
+    "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+    "size_bytes": 1086
+  },
+  "integrity": "Official file length, 23-part S3 ETag and ZIP CRC verified; local SHA-256 recorded.",
+  "files": [
+    {
+      "path": "wav2vec2_fairseq_base_ls960_asr_ls960.pth",
+      "source_url": "https://download.pytorch.org/torchaudio/models/wav2vec2_fairseq_base_ls960_asr_ls960.pth",
+      "size_bytes": 377664473,
+      "sha256": "488fd4f16de84438ffc945334278c1b9fb9b7159a806c1080b16111a958c945d",
+      "upstream_s3_version_id": "O21Ph9MqOYFGwLGQongRQJUTJ96I3Kd2",
+      "upstream_last_modified_utc": "2021-10-15T15:23:28Z",
+      "upstream_multipart_etag": "ac14bf300dff9b8d21560e4a1a465d36-23"
+    }
+  ]
+}

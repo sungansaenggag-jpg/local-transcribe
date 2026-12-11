@@ -1,0 +1,8 @@
+/검증/*
+!/검증/부품 배치 안내.md
+/프로그램/runs/
+/프로그램/checks/
+__pycache__/
+*.pyc
+*.log
+.env

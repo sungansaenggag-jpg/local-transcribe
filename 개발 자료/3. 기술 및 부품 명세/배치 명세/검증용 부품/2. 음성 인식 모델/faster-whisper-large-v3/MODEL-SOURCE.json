@@ -1,0 +1,61 @@
+{
+  "repository": "Systran/faster-whisper-large-v3",
+  "requested_repository": "Systran/faster-whisper-large-v3",
+  "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+  "last_modified_utc": "2023-11-23T09:41:12.000Z",
+  "download_date_kst": "2026-12-09",
+  "format": "CTranslate2",
+  "weights_dtype": "float16",
+  "model_card_license": "mit",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size_bytes": 1519,
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+      "hf_git_blob_oid": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "hf_lfs_sha256": null
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2052,
+      "sha256": "39e96252229f5a3d0141dc81afb65a36fd205461ac21e5b70f2cd1248ef0082c",
+      "hf_git_blob_oid": "a84bfa7f20cac02ea5a99efa5eaf687ad58c1caf",
+      "hf_lfs_sha256": null
+    },
+    {
+      "path": "config.json",
+      "size_bytes": 2394,
+      "sha256": "a9306624f5ec14270a014b647e5c316b6e03a662c369758d1b90697a7b0655b9",
+      "hf_git_blob_oid": "75336feae814999bae6ccccdecf177639ffc6f9d",
+      "hf_lfs_sha256": null
+    },
+    {
+      "path": "model.bin",
+      "size_bytes": 3087284237,
+      "sha256": "69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1",
+      "hf_git_blob_oid": "e91bbba72de41ca3cdc9a656b17aa9407c7e85b6",
+      "hf_lfs_sha256": "69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1"
+    },
+    {
+      "path": "preprocessor_config.json",
+      "size_bytes": 340,
+      "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+      "hf_git_blob_oid": "931c77a740890c46365c7ae0c9d350ba3cca908f",
+      "hf_lfs_sha256": null
+    },
+    {
+      "path": "tokenizer.json",
+      "size_bytes": 2480617,
+      "sha256": "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca",
+      "hf_git_blob_oid": "3a5e2ba63acdcac9a19ba56cf9bd27f185bfff61",
+      "hf_lfs_sha256": null
+    },
+    {
+      "path": "vocabulary.json",
+      "size_bytes": 1068114,
+      "sha256": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1",
+      "hf_git_blob_oid": "0adcd01e7c237205d593b707e66dd5d7bc785d2d",
+      "hf_lfs_sha256": null
+    }
+  ]
+}

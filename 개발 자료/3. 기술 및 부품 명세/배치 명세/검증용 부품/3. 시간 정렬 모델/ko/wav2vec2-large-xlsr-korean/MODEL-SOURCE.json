@@ -1,0 +1,90 @@
+{
+  "download_date_kst": "2026-12-09",
+  "repository": "kresnik/wav2vec2-large-xlsr-korean",
+  "revision": "629c9a3501c10ba128bf3fa1eebb12af3be03f61",
+  "license": "Apache-2.0",
+  "model_tree_url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/tree/629c9a3501c10ba128bf3fa1eebb12af3be03f61",
+  "upstream_file_tree_api": "https://huggingface.co/api/models/kresnik/wav2vec2-large-xlsr-korean/tree/629c9a3501c10ba128bf3fa1eebb12af3be03f61?recursive=true",
+  "scope": "Inference checkpoint, processor/tokenizer metadata and upstream model card",
+  "unused_upstream_files": [
+    "optimizer.pt",
+    "pytorch_model.bin",
+    "rng_state.pth",
+    "scaler.pt",
+    "scheduler.pt",
+    "trainer_state.json",
+    "training_args.bin"
+  ],
+  "license_reference": {
+    "path": "LICENSE.Apache-2.0.txt",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "size_bytes": 11358
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "source_url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/.gitattributes?download=true",
+      "size_bytes": 1229,
+      "sha256": "98ccb431c012ebfe976280fbd45aea4cec7409935868ccecf3954370f96732a1",
+      "upstream_git_blob_oid": "2bf99854609538f90af03c921c41a0cbde670b2f",
+      "upstream_lfs_sha256": null
+    },
+    {
+      "path": "README.md",
+      "source_url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/README.md?download=true",
+      "size_bytes": 1891,
+      "sha256": "9a1472ae3d3f81d17789147112929375736b480bd43798c634f5824a298f0d53",
+      "upstream_git_blob_oid": "5861297a8f23640de846012d64aa4bf510e68379",
+      "upstream_lfs_sha256": null
+    },
+    {
+      "path": "config.json",
+      "source_url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/config.json?download=true",
+      "size_bytes": 2313,
+      "sha256": "51dc5f213d247606740afc690711e9880349d2e2ff29c922c657e2116b660ffa",
+      "upstream_git_blob_oid": "e3f64a39d0d0c11e6bf6e98fa20a30392e7af823",
+      "upstream_lfs_sha256": null
+    },
+    {
+      "path": "preprocessor_config.json",
+      "source_url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/preprocessor_config.json?download=true",
+      "size_bytes": 214,
+      "sha256": "60ca5a31e13f69ee2fbf147504c8676db5f6398fd7a6b12294341dff838edfcf",
+      "upstream_git_blob_oid": "73caa151574001d3d495fae897e1d38968249712",
+      "upstream_lfs_sha256": null
+    },
+    {
+      "path": "special_tokens_map.config",
+      "source_url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/special_tokens_map.config?download=true",
+      "size_bytes": 85,
+      "sha256": "50eb73d51191696209d30d42d6ede50e57e7a542ca1db12df714b2c0aa3da8e2",
+      "upstream_git_blob_oid": "9abf71998c3e0de2f13c0fd73ed81477c9dae118",
+      "upstream_lfs_sha256": null
+    },
+    {
+      "path": "tokenizer_config.json",
+      "source_url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/tokenizer_config.json?download=true",
+      "size_bytes": 161,
+      "sha256": "739a1c535c79132847eba6488d1160638450012037d9114ea2f9b01bcd64cbb1",
+      "upstream_git_blob_oid": "ec5c17ae213d6892cdfe6b97422f86b517efa3a6",
+      "upstream_lfs_sha256": null
+    },
+    {
+      "path": "vocab.json",
+      "source_url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/vocab.json?download=true",
+      "size_bytes": 18163,
+      "sha256": "4db1411162e9603b3b555a7dbc08807256b885ea0beb60ab110b283c338cfc85",
+      "upstream_git_blob_oid": "f4d2a33e4cfff1c92bca9bbc4f0c5a4df1b459c8",
+      "upstream_lfs_sha256": null
+    },
+    {
+      "path": "model.safetensors",
+      "source_url": "https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean/resolve/629c9a3501c10ba128bf3fa1eebb12af3be03f61/model.safetensors?download=true",
+      "size_bytes": 1266747952,
+      "sha256": "29be111b9247cfc2c72f125c1b1f50021ecfded8f0d947bbfb7e31dc7f0ddd07",
+      "upstream_git_blob_oid": "47e11b12dd84b0d5bbbf46b0c64d6fe6d3ee624f",
+      "upstream_lfs_sha256": "29be111b9247cfc2c72f125c1b1f50021ecfded8f0d947bbfb7e31dc7f0ddd07"
+    }
+  ]
+}

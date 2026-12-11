@@ -1,0 +1,1415 @@
+{
+  "date": "2026-12-11",
+  "product": "v1.0.0 / a814767",
+  "research_base": "a251c06",
+  "machine": {
+    "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+    "ram": 66157649920,
+    "os": "10.0.26300",
+    "python": "3.13.13",
+    "fixtures": {
+      "03-한국어-모델비교.wav": {
+        "sha256": "4237252638ccda65c2d87c3c050a0ecda048989a1b403c00e0fadcb6b71d590b",
+        "duration": 36.06725,
+        "channels": 1,
+        "rate": 16000
+      },
+      "04-무음.wav": {
+        "sha256": "47b589098cc9e4b92774cd5b6a57ccca0713c02396bf755b2318f7e81cdc534e",
+        "duration": 6.0,
+        "channels": 1,
+        "rate": 16000
+      },
+      "06-한국어-숫자와고유명사.wav": {
+        "sha256": "43d7c9a076616d733ffd40d256f5bd8262a1d8d612336fa1a83d5362668558ac",
+        "duration": 36.88,
+        "channels": 1,
+        "rate": 16000
+      }
+    }
+  },
+  "gpu": {
+    "name": "AMD Radeon RX 7900 XTX",
+    "pci": "0000:03:00.0",
+    "driver": "32.0.32029.2010",
+    "hip_bytes": 25753026560,
+    "hip_index": 0,
+    "ct2_api": "cuda",
+    "enumerated": [
+      "float32",
+      "float16",
+      "bfloat16",
+      "int8",
+      "int8_bfloat16",
+      "int8_float16",
+      "int8_float32"
+    ]
+  },
+  "acquisitions": [
+    {
+      "file": "rocm-python-wheels-Windows.zip",
+      "url": "https://github.com/OpenNMT/CTranslate2/releases/download/v4.9.2/rocm-python-wheels-Windows.zip",
+      "size": 193976433,
+      "sha256": "7fcd67104e0d36fff10f94cd145af5c686fb6943b1c562173a96c4346cd46b7c",
+      "upstream_sha256": "7fcd67104e0d36fff10f94cd145af5c686fb6943b1c562173a96c4346cd46b7c"
+    },
+    {
+      "file": "rocm_sdk_core-7.2.0.dev0-py3-none-win_amd64.whl",
+      "url": "https://repo.radeon.com/rocm/windows/rocm-rel-7.2/rocm_sdk_core-7.2.0.dev0-py3-none-win_amd64.whl",
+      "size": 636833391,
+      "sha256": "f8dac46ea54d570dd73a694e9f6793e80889a8168dd484be57b0d2f65079dde3",
+      "upstream_sha256": null,
+      "version": "7.2.0.dev0",
+      "metadata_license": null,
+      "requires": [],
+      "notices": [
+        "_rocm_sdk_core/share/doc/amd_comgr/LICENSE.txt",
+        "_rocm_sdk_core/share/doc/hipcc/LICENSE.txt"
+      ]
+    },
+    {
+      "file": "rocm_sdk_libraries_custom-7.2.0.dev0-py3-none-win_amd64.whl",
+      "url": "https://repo.radeon.com/rocm/windows/rocm-rel-7.2/rocm_sdk_libraries_custom-7.2.0.dev0-py3-none-win_amd64.whl",
+      "size": 492439790,
+      "sha256": "29a155b8f0da7b4ea05481ba665dc08749462a66bfc7cee27a6976bdea41f0cc",
+      "upstream_sha256": null,
+      "version": "7.2.0.dev0",
+      "metadata_license": null,
+      "requires": [],
+      "notices": []
+    },
+    {
+      "file": "ctranslate2-4.9.2-cp313-cp313-win_amd64.whl",
+      "url": "https://github.com/OpenNMT/CTranslate2/releases/download/v4.9.2/rocm-python-wheels-Windows.zip#temp-windows/ctranslate2-4.9.2-cp313-cp313-win_amd64.whl",
+      "size": 21889084,
+      "sha256": "bae5e9955a06e97681cc15bf9a022656a1ca7f79aaedc0d9dafe69689b837dac",
+      "version": "4.9.2",
+      "metadata_license": "MIT",
+      "requires": [
+        "numpy",
+        "pyyaml<7,>=5.3"
+      ],
+      "notices": []
+    },
+    {
+      "file": "ctranslate2-4.9.2-cp313-cp313-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/22/ff/137ab986daa53b1f6d68b5491562d94a7270c63c1689421e407d69a9dc44/ctranslate2-4.9.2-cp313-cp313-win_amd64.whl",
+      "metadata_url": "https://pypi.org/pypi/ctranslate2/4.9.2/json",
+      "size": 23106592,
+      "sha256": "14ebf0c7bfbfd7240ee0ea9b11704bdb6bdef9f6f5639cc1ed4241779cdfb13a",
+      "upstream_sha256": "14ebf0c7bfbfd7240ee0ea9b11704bdb6bdef9f6f5639cc1ed4241779cdfb13a",
+      "version": "4.9.2",
+      "license": "MIT",
+      "requires": [
+        "numpy",
+        "pyyaml<7,>=5.3"
+      ]
+    }
+  ],
+  "verified_model": {
+    "files": [
+      [
+        ".gitattributes",
+        1519,
+        "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+      ],
+      [
+        "config.json",
+        2263,
+        "b0253ea6c0d3bea6b1e19e91a02acfd3b53f4467362efcb5a3e6b16c9b3a9b7e"
+      ],
+      [
+        "LICENSE.openai-whisper.txt",
+        1063,
+        "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
+      ],
+      [
+        "MODEL-SOURCE.json",
+        2225,
+        "7ee91ae3395f5016833a5dc8a8cc44fb1ef2a5f8208b2137b94db034fd8070eb"
+      ],
+      [
+        "model.bin",
+        1617884929,
+        "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da"
+      ],
+      [
+        "preprocessor_config.json",
+        340,
+        "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711"
+      ],
+      [
+        "README.md",
+        1445,
+        "b3068692728faed23580cce5cd569fc47ff76c690c032b2641ffd5554ea64d8f"
+      ],
+      [
+        "tokenizer.json",
+        2710337,
+        "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd"
+      ],
+      [
+        "vocabulary.json",
+        1068114,
+        "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1"
+      ]
+    ],
+    "audio": "43d7c9a076616d733ffd40d256f5bd8262a1d8d612336fa1a83d5362668558ac"
+  },
+  "local_reproduction_hashes": {
+    "cpu46.lock": "366efb2d7b01ac7c1e399a557249c9ab85b2154facf578c103e3e201839f0021",
+    "hip49.lock": "eb87ca3652249ffa31100769bae84b0270d630fd7b6afdf2746fb2c6fbb73550",
+    "acquire.py": "db27e04d666c90a43d59a5666d9f07009da0ff03e3e2dfef3175880dce3624ef",
+    "setup_env.py": "ef748f23ad23e5cb487f70e772255d4017d49f3782a05f44229815cf09f875e7",
+    "standard_cpu.py": "106b5a72681775e40e3d0918dd791135b91fe9f7e42cd5833c5e76af81c8d61a",
+    "probe.py": "a8a2ca3eec62c17ceab74af7a885ce5ad1965201ef3b160242c25eb7b246d15e",
+    "meters.py": "2ef63ab913f15470a4a2cccdb7f8ff558503f9fe75ea422932ad82fcd3dd5a85",
+    "trial.py": "739f70d7124752f4b1aa6850ae4ebda11319c515c8e4ad172b303df05d697bb2",
+    "run.py": "d6ed1581e05d3583dd3321b988df919c94c0c5bb4ccf6a4b0d38c5fc93a66002",
+    "compare.py": "12c5b3f10b3ce830283e9a798ad5d0b3ebd184fb8417e1d3c8282a5601e8291f",
+    "finish_cases.py": "5d133b78f894734e6b66601953ca2a73f1c1769a30ff2ede4fa6f84320b10fa8",
+    "standard_cases.py": "f0cc597ba6d24aa8c013321371195638385c6cbff2f890ecebca4d9d05e90fdb",
+    "summarize.py": "137ca90e776b1a54da74d22722f7c91ad08fa02dbeabef99474c649651ed9e93"
+  },
+  "protocol": {
+    "unit": "one fresh inference process per row",
+    "silence_cer": null,
+    "unavailable_counter": null,
+    "settings": "ko, beam=5, threads=4, batch=1, chunk=30s, CPU VAD",
+    "cpu49": "PyPI Windows, independent venv with lab cpu46 shared dependencies",
+    "hip49": "GitHub ROCm Windows wheel, cpu or cuda explicitly selected",
+    "peak_ram": "working set bytes for inference PID",
+    "wddm_mem": "peak dedicated bytes for inference PID",
+    "kernel_peak": "max percent on one non-copy engine sampling window overlapping decode",
+    "board_wh": "ADL external board energy over sampled interval; not whole system",
+    "raw_evidence": "Local lab bench-{profile}-{device}-{precision}-{mode}.json and .meter.json"
+  },
+  "trials": [
+    {
+      "profile": "cpu46",
+      "device": "cpu",
+      "precision": "int8",
+      "mode": "full",
+      "ct2": "4.6.0",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 102,
+        "substitutions": 2,
+        "deletions": 1,
+        "insertions": 0,
+        "errors": 3,
+        "cer_percent": 2.941
+      },
+      "output_chars": 101,
+      "peak_ram": 2509643776,
+      "duration": 36.88,
+      "ok": true,
+      "load_s": 2.655731699998796,
+      "decode_s": 7.154517900000428,
+      "total_s": 34.48895830000038,
+      "prep_s": 24.094494300001315,
+      "discovery_s": 0,
+      "board_mean_w": 44.39533722500162,
+      "board_wh": 0.42362108348618194,
+      "metered_s": 34.35126290000153,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 29,
+      "period_ms": 121.39864999971905,
+      "hip_delta": 0,
+      "nsegments": 2,
+      "raw_result_sha256": "c8e238aa76d6d15b94b695bb2c9bfe7b189c26963190fe794871cf7bed538bb5",
+      "raw_meter_sha256": "abcc1d0dae6950af8b90bd32295f559e296bb73849cd0f2f6dda31622f043be1",
+      "loaded_dlls": {}
+    },
+    {
+      "profile": "cpu46",
+      "device": "cpu",
+      "precision": "int8",
+      "mode": "partial",
+      "ct2": "4.6.0",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 37,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 2,
+        "cer_percent": 5.405
+      },
+      "output_chars": 37,
+      "peak_ram": 2182123520,
+      "duration": 13.78,
+      "ok": true,
+      "load_s": 1.4913545999988855,
+      "decode_s": 3.117420200000197,
+      "total_s": 7.916680299998916,
+      "prep_s": 3.062460099999953,
+      "discovery_s": 0,
+      "board_mean_w": 30.115557627773985,
+      "board_wh": 0.0650747994861303,
+      "metered_s": 7.779011800001172,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 44,
+      "period_ms": 121.2927500009755,
+      "hip_delta": 0,
+      "nsegments": 1,
+      "nwords": 11,
+      "word_range": [
+        10820,
+        18840
+      ],
+      "bounds_ok": true,
+      "ordered": true,
+      "matched_words": 11,
+      "mean_edge_ms": 0,
+      "max_edge_ms": 0,
+      "raw_result_sha256": "74a678bf92843309eb06e1030e1c92728151b586a74a941d6a17836d9b4dc6ea",
+      "raw_meter_sha256": "fbd2dd7eaf025a8b422c7c3f0a1b50f782c9f853f85982a024efc47448ed299f",
+      "loaded_dlls": {}
+    },
+    {
+      "profile": "cpu46",
+      "device": "cpu",
+      "precision": "int8",
+      "mode": "repeat",
+      "ct2": "4.6.0",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 144,
+        "substitutions": 0,
+        "deletions": 36,
+        "insertions": 0,
+        "errors": 36,
+        "cer_percent": 25.0
+      },
+      "output_chars": 108,
+      "peak_ram": 2510127104,
+      "duration": 36.06725,
+      "ok": true,
+      "load_s": 1.9941550999992614,
+      "decode_s": 6.0337528999989445,
+      "total_s": 18.75659209999867,
+      "prep_s": 10.233402300000307,
+      "discovery_s": 0,
+      "board_mean_w": 43.96109020149086,
+      "board_wh": 0.22562000245833663,
+      "metered_s": 18.47615709999991,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 18,
+      "period_ms": 121.35369999941759,
+      "hip_delta": 0,
+      "nsegments": 2,
+      "raw_result_sha256": "4dd9d270804adee7e61e01f5a88af26590395b49cc86f288025c51aad1ef8df4",
+      "raw_meter_sha256": "77ec0ecb92187a8d8779921593c8e904fecaeb5b16264af40033dd4215c4dff8",
+      "loaded_dlls": {},
+      "repeat_phrase_occurrences": 3,
+      "expected_phrase_occurrences": 4
+    },
+    {
+      "profile": "cpu46",
+      "device": "cpu",
+      "precision": "int8",
+      "mode": "short",
+      "ct2": "4.6.0",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 24,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 1,
+        "errors": 5,
+        "cer_percent": 20.833
+      },
+      "output_chars": 25,
+      "peak_ram": 2182610944,
+      "duration": 8.4,
+      "ok": true,
+      "load_s": 1.5770382999999129,
+      "decode_s": 2.817669100000785,
+      "total_s": 18.032126000000062,
+      "prep_s": 13.282294799999363,
+      "discovery_s": 0,
+      "board_mean_w": 32.11166958242803,
+      "board_wh": 0.15829200350000874,
+      "metered_s": 17.74592289999964,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 18,
+      "period_ms": 121.29765000008774,
+      "hip_delta": 0,
+      "nsegments": 1,
+      "raw_result_sha256": "b1392344607b1294eb9597122b39cf2a81ef43d75b69df840a87e13ca8989c7c",
+      "raw_meter_sha256": "14087deb7f0ae7c08c9b479c815725bb4f5b32a78fff305819ed419ad9031cd1",
+      "loaded_dlls": {}
+    },
+    {
+      "profile": "cpu46",
+      "device": "cpu",
+      "precision": "int8",
+      "mode": "silence",
+      "ct2": "4.6.0",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": null,
+      "output_chars": 0,
+      "peak_ram": 2506125312,
+      "duration": 6.0,
+      "ok": true,
+      "load_s": 1.8575001999997767,
+      "decode_s": 0.021000300001105643,
+      "total_s": 12.641113299998324,
+      "prep_s": 10.264966499998991,
+      "discovery_s": 0,
+      "board_mean_w": 32.915892113355035,
+      "board_wh": 0.11431716669445728,
+      "metered_s": 12.502829900000506,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 9,
+      "period_ms": 121.19540000094275,
+      "hip_delta": 0,
+      "nsegments": 0,
+      "raw_result_sha256": "a8402da707271ed5cd7811128a44c4cdf62b608d830c6f79cdcfb0cccc4bea3f",
+      "raw_meter_sha256": "5cc49186effb9e5c763606b9b5f7cdcdaac549f783d7a3e81f468ccff3883890",
+      "loaded_dlls": {}
+    },
+    {
+      "profile": "cpu49",
+      "device": "cpu",
+      "precision": "int8",
+      "mode": "full",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 102,
+        "substitutions": 3,
+        "deletions": 1,
+        "insertions": 0,
+        "errors": 4,
+        "cer_percent": 3.922
+      },
+      "output_chars": 101,
+      "peak_ram": 2477629440,
+      "duration": 36.88,
+      "ok": true,
+      "load_s": 1.9458374999994703,
+      "decode_s": 5.594035300000542,
+      "total_s": 17.867736899999727,
+      "prep_s": 9.781711600000563,
+      "discovery_s": 0,
+      "board_mean_w": 41.18126462467253,
+      "board_wh": 0.20282956445832245,
+      "metered_s": 17.731034700000237,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 14,
+      "period_ms": 121.88200000036886,
+      "hip_delta": 0,
+      "nsegments": 2,
+      "raw_result_sha256": "918f6f9ab297631fd0bc61de8fd342f82b643d1492640fc293c7136854e73473",
+      "raw_meter_sha256": "d24061167bd24b3a997f78b1af42cd3117c1a843df0f3ab99ac181e636d91606",
+      "loaded_dlls": {}
+    },
+    {
+      "profile": "cpu49",
+      "device": "cpu",
+      "precision": "int8",
+      "mode": "partial",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 37,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 2,
+        "cer_percent": 5.405
+      },
+      "output_chars": 37,
+      "peak_ram": 1979789312,
+      "duration": 13.78,
+      "ok": true,
+      "load_s": 1.5247775000007096,
+      "decode_s": 2.8726788999993005,
+      "total_s": 4.946205100000952,
+      "prep_s": 0.48184820000096806,
+      "discovery_s": 0,
+      "board_mean_w": 41.77940352802526,
+      "board_wh": 0.05580837945832779,
+      "metered_s": 4.808832799999436,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 13,
+      "period_ms": 122.60070000047563,
+      "hip_delta": 0,
+      "nsegments": 1,
+      "nwords": 11,
+      "word_range": [
+        10820,
+        18840
+      ],
+      "bounds_ok": true,
+      "ordered": true,
+      "matched_words": 10,
+      "mean_edge_ms": 2,
+      "max_edge_ms": 20,
+      "raw_result_sha256": "62aa5af317cea9f6fd407288abae7978bf46d31d13e1988a40239d5a7501e49d",
+      "raw_meter_sha256": "2ab70dc3833199b88d193411ffe476de60b585f61e60f8651e40ab41472371e6",
+      "loaded_dlls": {}
+    },
+    {
+      "profile": "cpu49",
+      "device": "cpu",
+      "precision": "int8",
+      "mode": "repeat",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 144,
+        "substitutions": 0,
+        "deletions": 36,
+        "insertions": 0,
+        "errors": 36,
+        "cer_percent": 25.0
+      },
+      "output_chars": 108,
+      "peak_ram": 2476486656,
+      "duration": 36.06725,
+      "ok": true,
+      "load_s": 1.866848100000425,
+      "decode_s": 5.615824399999838,
+      "total_s": 17.814812800001164,
+      "prep_s": 9.814806200000021,
+      "discovery_s": 0,
+      "board_mean_w": 36.790709959296294,
+      "board_wh": 0.18067255019446293,
+      "metered_s": 17.6789516000008,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 24,
+      "period_ms": 121.36119999922812,
+      "hip_delta": 0,
+      "nsegments": 2,
+      "raw_result_sha256": "de07a98c77543d059b03acc5cbf028936a944ab671e736ce2dadb72b729abc4a",
+      "raw_meter_sha256": "64fc2b9312933731902cfd8323f27c07167d058b72962b0224b0d68125039cc5",
+      "loaded_dlls": {},
+      "repeat_phrase_occurrences": 3,
+      "expected_phrase_occurrences": 4
+    },
+    {
+      "profile": "cpu49",
+      "device": "cpu",
+      "precision": "int8",
+      "mode": "short",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 24,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 1,
+        "errors": 5,
+        "cer_percent": 20.833
+      },
+      "output_chars": 25,
+      "peak_ram": 1979760640,
+      "duration": 8.4,
+      "ok": true,
+      "load_s": 1.5247056999996857,
+      "decode_s": 2.656142699999691,
+      "total_s": 4.832059700000173,
+      "prep_s": 0.48173859999951674,
+      "discovery_s": 0,
+      "board_mean_w": 40.395604170677004,
+      "board_wh": 0.051066650597214346,
+      "metered_s": 4.550988799999686,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 16,
+      "period_ms": 121.68130000100064,
+      "hip_delta": 0,
+      "nsegments": 1,
+      "raw_result_sha256": "6f62c460a3232574890fd53bcb4a0c1bf2afa6eb6caf10ab9f5f3e5d3aea5951",
+      "raw_meter_sha256": "627302bbdb353b69811d8bca3b037544b5e59086e587ac88b511840729fa4862",
+      "loaded_dlls": {}
+    },
+    {
+      "profile": "cpu49",
+      "device": "cpu",
+      "precision": "int8",
+      "mode": "silence",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": null,
+      "output_chars": 0,
+      "peak_ram": 2475601920,
+      "duration": 6.0,
+      "ok": true,
+      "load_s": 1.967140400000062,
+      "decode_s": 0.022774099999878672,
+      "total_s": 12.249734199998784,
+      "prep_s": 9.740069699999367,
+      "discovery_s": 0,
+      "board_mean_w": 37.5750813891874,
+      "board_wh": 0.12638261724999816,
+      "metered_s": 12.108487999999852,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 8,
+      "period_ms": 121.4538000003813,
+      "hip_delta": 0,
+      "nsegments": 0,
+      "raw_result_sha256": "66268c9d91e06c88d7d4f542eaf1862a156011f23ae173ed11a0d082034d706e",
+      "raw_meter_sha256": "3106185181815f420fab374c8413fbb45ec626d6464e13ac486f19a510bac11b",
+      "loaded_dlls": {}
+    },
+    {
+      "profile": "hip49",
+      "device": "cpu",
+      "precision": "float32",
+      "mode": "full",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "float32"
+      },
+      "score": {
+        "reference_chars": 102,
+        "substitutions": 2,
+        "deletions": 1,
+        "insertions": 0,
+        "errors": 3,
+        "cer_percent": 2.941
+      },
+      "output_chars": 101,
+      "peak_ram": 4659867648,
+      "duration": 36.88,
+      "ok": true,
+      "load_s": 1.7649313999991136,
+      "decode_s": 23.256429600000047,
+      "total_s": 35.37141089999932,
+      "prep_s": 9.69486870000037,
+      "discovery_s": 0.001564100000905455,
+      "board_mean_w": 30.761040927078593,
+      "board_wh": 0.30107984797222875,
+      "metered_s": 35.23572090000016,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 14,
+      "period_ms": 121.97059999925841,
+      "hip_delta": 0,
+      "nsegments": 2,
+      "raw_result_sha256": "a11e407bd640e908bdb25bbc40761109453390d72d5800a7cc136ef7ebe73546",
+      "raw_meter_sha256": "991ffb8718d7259c4721b8404478f7cc5480a6d6685d50b1b7f956446450a5ca",
+      "loaded_dlls": {}
+    },
+    {
+      "profile": "hip49",
+      "device": "cpu",
+      "precision": "int8",
+      "mode": "full",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 102,
+        "substitutions": 2,
+        "deletions": 1,
+        "insertions": 0,
+        "errors": 3,
+        "cer_percent": 2.941
+      },
+      "output_chars": 101,
+      "peak_ram": 2493005824,
+      "duration": 36.88,
+      "ok": true,
+      "load_s": 1.8505063000011432,
+      "decode_s": 21.522346199999447,
+      "total_s": 33.940290799999275,
+      "prep_s": 10.033292599999186,
+      "discovery_s": 0.0015394000001833774,
+      "board_mean_w": 34.27399798179122,
+      "board_wh": 0.3218311444861208,
+      "metered_s": 33.80382180000015,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 17,
+      "period_ms": 121.9452999994246,
+      "hip_delta": 0,
+      "nsegments": 2,
+      "raw_result_sha256": "47b2c91c3bc0f6995ee571e5edb03954f2bea86fc4fe5804f5f3fec5b3195a4e",
+      "raw_meter_sha256": "2944b24f69869edc578c4473960d5ee3e5cc59edc7f258aaca83f441265549d6",
+      "loaded_dlls": {}
+    },
+    {
+      "profile": "hip49",
+      "device": "cpu",
+      "precision": "int8",
+      "mode": "partial",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 37,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 2,
+        "cer_percent": 5.405
+      },
+      "output_chars": 37,
+      "peak_ram": 1995513856,
+      "duration": 13.78,
+      "ok": true,
+      "load_s": 1.4877546999996412,
+      "decode_s": 12.101499399999739,
+      "total_s": 14.180768799998987,
+      "prep_s": 0.4999659999994037,
+      "discovery_s": 0.0015275000005203765,
+      "board_mean_w": 35.033587727958896,
+      "board_wh": 0.13666794770830318,
+      "metered_s": 14.043797499998618,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 28,
+      "period_ms": 125.37919999977021,
+      "hip_delta": 0,
+      "nsegments": 1,
+      "nwords": 11,
+      "word_range": [
+        10820,
+        18840
+      ],
+      "bounds_ok": true,
+      "ordered": true,
+      "matched_words": 10,
+      "mean_edge_ms": 0,
+      "max_edge_ms": 0,
+      "raw_result_sha256": "c6d4d07392aa7f14fa4a1b2123255ec27fad425eb0a408daa57849d58988227a",
+      "raw_meter_sha256": "b7844074c2ac767b240760f71a4f8cb611158a320c329da127d616d1cb64705b",
+      "loaded_dlls": {}
+    },
+    {
+      "profile": "hip49",
+      "device": "cpu",
+      "precision": "int8",
+      "mode": "repeat",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 144,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 0,
+        "cer_percent": 0.0
+      },
+      "output_chars": 144,
+      "peak_ram": 2492637184,
+      "duration": 36.06725,
+      "ok": true,
+      "load_s": 1.9364938999988226,
+      "decode_s": 27.766904300000533,
+      "total_s": 40.24278819999927,
+      "prep_s": 9.913472300000649,
+      "discovery_s": 0.0016324999996868428,
+      "board_mean_w": 53.66461287596333,
+      "board_wh": 0.5977238236805967,
+      "metered_s": 40.0972941,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 26,
+      "period_ms": 125.11890000041603,
+      "hip_delta": 0,
+      "nsegments": 2,
+      "raw_result_sha256": "a866b3742d729f8f0d2779589abec031dd5ac9dba8c58c93b089c5775014750f",
+      "raw_meter_sha256": "abdcafd8d8d2ce366ab9908768871e41ebaa6a4b1765f11e85546fb51a4e353f",
+      "loaded_dlls": {},
+      "repeat_phrase_occurrences": 4,
+      "expected_phrase_occurrences": 4
+    },
+    {
+      "profile": "hip49",
+      "device": "cpu",
+      "precision": "int8",
+      "mode": "short",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 24,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 1,
+        "errors": 5,
+        "cer_percent": 20.833
+      },
+      "output_chars": 25,
+      "peak_ram": 1995304960,
+      "duration": 8.4,
+      "ok": true,
+      "load_s": 1.4907256999995298,
+      "decode_s": 8.751570300000822,
+      "total_s": 10.871798500000295,
+      "prep_s": 0.5163180000017746,
+      "discovery_s": 0.0024694000003364636,
+      "board_mean_w": 28.76658663349845,
+      "board_wh": 0.0857291714583385,
+      "metered_s": 10.72859360000075,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 16,
+      "period_ms": 124.15279999913764,
+      "hip_delta": 0,
+      "nsegments": 1,
+      "raw_result_sha256": "c7b7b7dd11ec35629374a2c56e949d4ba95a8c1d058a53e51090fdb8fbd2214d",
+      "raw_meter_sha256": "b28d07ea18fae9aef65683c1c45e54c1cc87ed88a320163e8a70b458b0b6cf4b",
+      "loaded_dlls": {}
+    },
+    {
+      "profile": "hip49",
+      "device": "cpu",
+      "precision": "int8",
+      "mode": "silence",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cpu",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": null,
+      "output_chars": 0,
+      "peak_ram": 2491023360,
+      "duration": 6.0,
+      "ok": true,
+      "load_s": 1.9003350000002683,
+      "decode_s": 0.022991699999693083,
+      "total_s": 13.029763499998808,
+      "prep_s": 10.525445999999647,
+      "discovery_s": 0.0021873000005143695,
+      "board_mean_w": 38.72184644632045,
+      "board_wh": 0.13866572009720787,
+      "metered_s": 12.89185919999909,
+      "kernel_peak": null,
+      "kernel_name": null,
+      "wddm_mem": null,
+      "board_activity_peak": 12,
+      "period_ms": 121.31260000023758,
+      "hip_delta": 0,
+      "nsegments": 0,
+      "raw_result_sha256": "864c3bb7185d16581b2f9e3718b3b3e38c5d2766186b18cec4d04b9bca7531c7",
+      "raw_meter_sha256": "1316547fd31550b29072a5667edb7e39c865000670378e0d5d8b59fb3ea77c9c",
+      "loaded_dlls": {}
+    },
+    {
+      "profile": "hip49",
+      "device": "cuda",
+      "precision": "float16",
+      "mode": "full",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cuda",
+        "index": [
+          0
+        ],
+        "precision": "float16"
+      },
+      "score": {
+        "reference_chars": 102,
+        "substitutions": 2,
+        "deletions": 1,
+        "insertions": 0,
+        "errors": 3,
+        "cer_percent": 2.941
+      },
+      "output_chars": 101,
+      "peak_ram": 2761613312,
+      "duration": 36.88,
+      "ok": true,
+      "load_s": 1.6508069999999861,
+      "decode_s": 0.9597417000004498,
+      "total_s": 17.19734360000075,
+      "prep_s": 13.905730000000403,
+      "discovery_s": 0.013649800001076073,
+      "board_mean_w": 54.37080051533889,
+      "board_wh": 0.25766110922217395,
+      "metered_s": 17.0602600000002,
+      "kernel_peak": 74.184,
+      "kernel_name": "Compute 0",
+      "wddm_mem": 2934333440.0,
+      "board_activity_peak": 81,
+      "period_ms": 121.47569999979169,
+      "hip_delta": 2540240896,
+      "nsegments": 2,
+      "raw_result_sha256": "7633f19d62deccc0486b015a70c93108b54e5beb7515e7aa82f32d3686d8e72d",
+      "raw_meter_sha256": "cf30b2fd41eedf27c4400293041bf0d8f945b0a5e56d2557724351154fb6bd5b",
+      "loaded_dlls": {
+        "amdhip64_7.dll": "_rocm_sdk_core/bin/amdhip64_7.dll",
+        "rocblas.dll": "_rocm_sdk_libraries_custom/bin/rocblas.dll",
+        "hipblas.dll": "_rocm_sdk_libraries_custom/bin/hipblas.dll",
+        "ctranslate2.dll": "ctranslate2/ctranslate2.dll"
+      }
+    },
+    {
+      "profile": "hip49",
+      "device": "cuda",
+      "precision": "float16",
+      "mode": "partial",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cuda",
+        "index": [
+          0
+        ],
+        "precision": "float16"
+      },
+      "score": {
+        "reference_chars": 37,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 2,
+        "cer_percent": 5.405
+      },
+      "output_chars": 37,
+      "peak_ram": 2271186944,
+      "duration": 13.78,
+      "ok": true,
+      "load_s": 1.1875331999999617,
+      "decode_s": 0.7034273999997822,
+      "total_s": 7.062432800001261,
+      "prep_s": 4.94118619999972,
+      "discovery_s": 0.012571199999001692,
+      "board_mean_w": 59.43563078041912,
+      "board_wh": 0.1142939271666478,
+      "metered_s": 6.922752099999343,
+      "kernel_peak": 57.035,
+      "kernel_name": "Compute 0",
+      "wddm_mem": 2912706560.0,
+      "board_activity_peak": 72,
+      "period_ms": 121.37889999939944,
+      "hip_delta": 2269380608,
+      "nsegments": 1,
+      "nwords": 11,
+      "word_range": [
+        10820,
+        18840
+      ],
+      "bounds_ok": true,
+      "ordered": true,
+      "matched_words": 10,
+      "mean_edge_ms": 4,
+      "max_edge_ms": 20,
+      "raw_result_sha256": "018821c4f0f45c0aa740c32e2904812a595035c6218a7e269dc7d9b5a5d083b4",
+      "raw_meter_sha256": "2aa8ac5a3b348655c5ab3577ea2ef4bbec0115eda4852b1379c53f757bcf5304",
+      "loaded_dlls": {
+        "amdhip64_7.dll": "_rocm_sdk_core/bin/amdhip64_7.dll",
+        "rocblas.dll": "_rocm_sdk_libraries_custom/bin/rocblas.dll",
+        "hipblas.dll": "_rocm_sdk_libraries_custom/bin/hipblas.dll",
+        "ctranslate2.dll": "ctranslate2/ctranslate2.dll"
+      }
+    },
+    {
+      "profile": "hip49",
+      "device": "cuda",
+      "precision": "float16",
+      "mode": "repeat",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cuda",
+        "index": [
+          0
+        ],
+        "precision": "float16"
+      },
+      "score": {
+        "reference_chars": 144,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 0,
+        "cer_percent": 0.0
+      },
+      "output_chars": 144,
+      "peak_ram": 2760949760,
+      "duration": 36.06725,
+      "ok": true,
+      "load_s": 1.6561735999985103,
+      "decode_s": 0.9526095000001078,
+      "total_s": 16.496337000000494,
+      "prep_s": 13.168190600001253,
+      "discovery_s": 0.012120299999878625,
+      "board_mean_w": 50.00807557226052,
+      "board_wh": 0.2272668988888692,
+      "metered_s": 16.360574299998916,
+      "kernel_peak": 72.946,
+      "kernel_name": "Compute 0",
+      "wddm_mem": 2972614656.0,
+      "board_activity_peak": 94,
+      "period_ms": 121.39509999906295,
+      "hip_delta": 2577989632,
+      "nsegments": 2,
+      "raw_result_sha256": "08be28f58a6bf1b48190db1b11fadd28d8feae659fe3042f38db7c28a07e2527",
+      "raw_meter_sha256": "cd2f2b9b85c18fccfb54a335e5ddfb5dfe0f7eb1a9cbbaf562f974d2bee0c558",
+      "loaded_dlls": {
+        "amdhip64_7.dll": "_rocm_sdk_core/bin/amdhip64_7.dll",
+        "rocblas.dll": "_rocm_sdk_libraries_custom/bin/rocblas.dll",
+        "hipblas.dll": "_rocm_sdk_libraries_custom/bin/hipblas.dll",
+        "ctranslate2.dll": "ctranslate2/ctranslate2.dll"
+      },
+      "repeat_phrase_occurrences": 4,
+      "expected_phrase_occurrences": 4
+    },
+    {
+      "profile": "hip49",
+      "device": "cuda",
+      "precision": "float16",
+      "mode": "short",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cuda",
+        "index": [
+          0
+        ],
+        "precision": "float16"
+      },
+      "score": {
+        "reference_chars": 24,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 1,
+        "errors": 5,
+        "cer_percent": 20.833
+      },
+      "output_chars": 25,
+      "peak_ram": 2295357440,
+      "duration": 8.4,
+      "ok": true,
+      "load_s": 1.403978399999687,
+      "decode_s": 0.47282610000002023,
+      "total_s": 7.687226700001702,
+      "prep_s": 5.563026300000274,
+      "discovery_s": 0.018014300001595984,
+      "board_mean_w": 50.549719767225746,
+      "board_wh": 0.10599883211116094,
+      "metered_s": 7.548920100000032,
+      "kernel_peak": 69.54,
+      "kernel_name": "Compute 0",
+      "wddm_mem": 2844286976.0,
+      "board_activity_peak": 78,
+      "period_ms": 121.49614999998448,
+      "hip_delta": 2540240896,
+      "nsegments": 1,
+      "raw_result_sha256": "29743b2502ec4da7e07a1e5bf76836f7d4c3c313fc2591076362905676b971cb",
+      "raw_meter_sha256": "f528fcaa24fb46b0f345c34d305394a5ba3cd87cc17da4eb1c21e4669dd42472",
+      "loaded_dlls": {
+        "amdhip64_7.dll": "_rocm_sdk_core/bin/amdhip64_7.dll",
+        "rocblas.dll": "_rocm_sdk_libraries_custom/bin/rocblas.dll",
+        "hipblas.dll": "_rocm_sdk_libraries_custom/bin/hipblas.dll",
+        "ctranslate2.dll": "ctranslate2/ctranslate2.dll"
+      }
+    },
+    {
+      "profile": "hip49",
+      "device": "cuda",
+      "precision": "float16",
+      "mode": "silence",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cuda",
+        "index": [
+          0
+        ],
+        "precision": "float16"
+      },
+      "score": null,
+      "output_chars": 0,
+      "peak_ram": 2759979008,
+      "duration": 6.0,
+      "ok": true,
+      "load_s": 1.5063678000005893,
+      "decode_s": 0.02430330000061076,
+      "total_s": 15.464872700000342,
+      "prep_s": 13.32787769999959,
+      "discovery_s": 0.01202749999902153,
+      "board_mean_w": 42.76466039493461,
+      "board_wh": 0.18208042858333,
+      "metered_s": 15.3278322999995,
+      "kernel_peak": 0.648,
+      "kernel_name": "Compute 0",
+      "wddm_mem": 2706268160.0,
+      "board_activity_peak": 26,
+      "period_ms": 121.50069999916013,
+      "hip_delta": 2269380608,
+      "nsegments": 0,
+      "raw_result_sha256": "010284f6b30e5e5d2624c68e12d7ea9fa156404161db8870c3c0925ccce6edda",
+      "raw_meter_sha256": "1764a9d5e7ae286e7210cf29c7ee79325f738b8e06c53bffe670ae5297215fd9",
+      "loaded_dlls": {
+        "amdhip64_7.dll": "_rocm_sdk_core/bin/amdhip64_7.dll",
+        "rocblas.dll": "_rocm_sdk_libraries_custom/bin/rocblas.dll",
+        "hipblas.dll": "_rocm_sdk_libraries_custom/bin/hipblas.dll",
+        "ctranslate2.dll": "ctranslate2/ctranslate2.dll"
+      }
+    },
+    {
+      "profile": "hip49",
+      "device": "cuda",
+      "precision": "float32",
+      "mode": "full",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cuda",
+        "index": [
+          0
+        ],
+        "precision": "float32"
+      },
+      "score": {
+        "reference_chars": 102,
+        "substitutions": 2,
+        "deletions": 1,
+        "insertions": 0,
+        "errors": 3,
+        "cer_percent": 2.941
+      },
+      "output_chars": 101,
+      "peak_ram": 4386881536,
+      "duration": 36.88,
+      "ok": true,
+      "load_s": 2.1723865999992995,
+      "decode_s": 1.2533146000005218,
+      "total_s": 17.268006199999945,
+      "prep_s": 13.170342600000367,
+      "discovery_s": 0.012666599999647588,
+      "board_mean_w": 50.77541644454129,
+      "board_wh": 0.24164445506941673,
+      "metered_s": 17.132701200000156,
+      "kernel_peak": 87.74,
+      "kernel_name": "Compute 0",
+      "wddm_mem": 5019164672.0,
+      "board_activity_peak": 96,
+      "period_ms": 121.48679999882006,
+      "hip_delta": 4365549568,
+      "nsegments": 2,
+      "raw_result_sha256": "697a07fad126e08964a68aaf614117bc8a8a319c48d0a3ded41a4386b39d1bf2",
+      "raw_meter_sha256": "1bef8be8cf7dfe77a2f0c2e8dc2952882d75164246a2de56a8bd655472742571",
+      "loaded_dlls": {
+        "amdhip64_7.dll": "_rocm_sdk_core/bin/amdhip64_7.dll",
+        "rocblas.dll": "_rocm_sdk_libraries_custom/bin/rocblas.dll",
+        "hipblas.dll": "_rocm_sdk_libraries_custom/bin/hipblas.dll",
+        "ctranslate2.dll": "ctranslate2/ctranslate2.dll"
+      }
+    },
+    {
+      "profile": "hip49",
+      "device": "cuda",
+      "precision": "int8_float32",
+      "mode": "full",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cuda",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 102,
+        "substitutions": 1,
+        "deletions": 1,
+        "insertions": 0,
+        "errors": 2,
+        "cer_percent": 1.961
+      },
+      "output_chars": 101,
+      "peak_ram": 3053318144,
+      "duration": 36.88,
+      "ok": true,
+      "load_s": 2.0254171999986283,
+      "decode_s": 1.1094374000003882,
+      "total_s": 16.906537599999865,
+      "prep_s": 13.141307800000504,
+      "discovery_s": 0.012985100000150851,
+      "board_mean_w": 37.207066574919466,
+      "board_wh": 0.17331006031941493,
+      "metered_s": 16.768755900000542,
+      "kernel_peak": 74.841,
+      "kernel_name": "Compute 0",
+      "wddm_mem": 3189604352.0,
+      "board_activity_peak": 87,
+      "period_ms": 121.51355000059993,
+      "hip_delta": 2594570240,
+      "nsegments": 2,
+      "raw_result_sha256": "b56241e48ced5564517c18243e283c2c19908b7c2d87834c9ec38b4f4002d0a3",
+      "raw_meter_sha256": "a5db465423dad890b61de150aa9e90411f1e892ac76406b54cef87a5884814ce",
+      "loaded_dlls": {
+        "amdhip64_7.dll": "_rocm_sdk_core/bin/amdhip64_7.dll",
+        "rocblas.dll": "_rocm_sdk_libraries_custom/bin/rocblas.dll",
+        "hipblas.dll": "_rocm_sdk_libraries_custom/bin/hipblas.dll",
+        "ctranslate2.dll": "ctranslate2/ctranslate2.dll"
+      }
+    },
+    {
+      "profile": "hip49",
+      "device": "cuda",
+      "precision": "int8_float32",
+      "mode": "partial",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cuda",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 37,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 2,
+        "cer_percent": 5.405
+      },
+      "output_chars": 37,
+      "peak_ram": 2562793472,
+      "duration": 13.78,
+      "ok": true,
+      "load_s": 1.6824871999997413,
+      "decode_s": 0.8168724000006478,
+      "total_s": 6.5819713000000775,
+      "prep_s": 3.8077152999994723,
+      "discovery_s": 0.01174919999903068,
+      "board_mean_w": 52.77148801871792,
+      "board_wh": 0.09447759683337255,
+      "metered_s": 6.44513470000129,
+      "kernel_peak": 57.776,
+      "kernel_name": "Compute 0",
+      "wddm_mem": 3084029952.0,
+      "board_activity_peak": 68,
+      "period_ms": 121.54469999950379,
+      "hip_delta": 2175205376,
+      "nsegments": 1,
+      "nwords": 11,
+      "word_range": [
+        10820,
+        18840
+      ],
+      "bounds_ok": true,
+      "ordered": true,
+      "matched_words": 10,
+      "mean_edge_ms": 2,
+      "max_edge_ms": 20,
+      "raw_result_sha256": "4484a63d13f78f3d09943d0d2d4eb3c427d5c05e4ec326f820f827e1d3905a77",
+      "raw_meter_sha256": "f06b79ccaf3657897e86ef6329d954732addcc2b67c3898e2aedd91f64da768d",
+      "loaded_dlls": {
+        "amdhip64_7.dll": "_rocm_sdk_core/bin/amdhip64_7.dll",
+        "rocblas.dll": "_rocm_sdk_libraries_custom/bin/rocblas.dll",
+        "hipblas.dll": "_rocm_sdk_libraries_custom/bin/hipblas.dll",
+        "ctranslate2.dll": "ctranslate2/ctranslate2.dll"
+      }
+    },
+    {
+      "profile": "hip49",
+      "device": "cuda",
+      "precision": "int8_float32",
+      "mode": "repeat",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cuda",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 144,
+        "substitutions": 0,
+        "deletions": 36,
+        "insertions": 0,
+        "errors": 36,
+        "cer_percent": 25.0
+      },
+      "output_chars": 108,
+      "peak_ram": 3053785088,
+      "duration": 36.06725,
+      "ok": true,
+      "load_s": 2.0713095999999496,
+      "decode_s": 1.173213800000667,
+      "total_s": 17.022466200000054,
+      "prep_s": 13.166814700000032,
+      "discovery_s": 0.013636499999847729,
+      "board_mean_w": 46.049456444856894,
+      "board_wh": 0.21599065959720215,
+      "metered_s": 16.8854625999993,
+      "kernel_peak": 73.196,
+      "kernel_name": "Compute 0",
+      "wddm_mem": 3189604352.0,
+      "board_activity_peak": 85,
+      "period_ms": 121.30729999989853,
+      "hip_delta": 2594570240,
+      "nsegments": 2,
+      "raw_result_sha256": "a1a8bd91dbe8567285de9579d09ea1c6fb490908b9a50d4ccad6a1e14f956aeb",
+      "raw_meter_sha256": "88f4469e339c3524d190657c40dcee87eca0ab687dd6854eaf9bcaa050938944",
+      "loaded_dlls": {
+        "amdhip64_7.dll": "_rocm_sdk_core/bin/amdhip64_7.dll",
+        "rocblas.dll": "_rocm_sdk_libraries_custom/bin/rocblas.dll",
+        "hipblas.dll": "_rocm_sdk_libraries_custom/bin/hipblas.dll",
+        "ctranslate2.dll": "ctranslate2/ctranslate2.dll"
+      },
+      "repeat_phrase_occurrences": 3,
+      "expected_phrase_occurrences": 4
+    },
+    {
+      "profile": "hip49",
+      "device": "cuda",
+      "precision": "int8_float32",
+      "mode": "short",
+      "ct2": "4.9.2",
+      "actual": {
+        "device": "cuda",
+        "index": [
+          0
+        ],
+        "precision": "int8_float32"
+      },
+      "score": {
+        "reference_chars": 24,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 1,
+        "errors": 5,
+        "cer_percent": 20.833
+      },
+      "output_chars": 25,
+      "peak_ram": 2562400256,
+      "duration": 8.4,
+      "ok": true,
+      "load_s": 1.7707824999997683,
+      "decode_s": 0.661785600001167,
+      "total_s": 6.581148700000995,
+      "prep_s": 3.9393579000006866,
+      "discovery_s": 0.01324430000022403,
+      "board_mean_w": 61.45632140681703,
+      "board_wh": 0.11000734111119502,
+      "metered_s": 6.444030800001201,
+      "kernel_peak": 69.59,
+      "kernel_name": "Compute 0",
+      "wddm_mem": 3052634112.0,
+      "board_activity_peak": 83,
+      "period_ms": 121.42300000050454,
+      "hip_delta": 2568028160,
+      "nsegments": 1,
+      "raw_result_sha256": "00c6e4edf88f708d7e01eaf052e4da1e94ed77178a562cb261f7674425ebbd5c",
+      "raw_meter_sha256": "bae2eabd33b23c2d8cb641190b5876838ce29e47ccf7ab27377bf468ca23f205",
+      "loaded_dlls": {
+        "amdhip64_7.dll": "_rocm_sdk_core/bin/amdhip64_7.dll",
+        "rocblas.dll": "_rocm_sdk_libraries_custom/bin/rocblas.dll",
+        "hipblas.dll": "_rocm_sdk_libraries_custom/bin/hipblas.dll",
+        "ctranslate2.dll": "ctranslate2/ctranslate2.dll"
+      }
+    }
+  ]
+}

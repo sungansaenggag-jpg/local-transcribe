@@ -6,13 +6,13 @@
   },
   {
     "path": ".gitignore",
-    "size": 1357,
-    "sha256": "44e0de0ab59f834bc3c2455c0f6bafc53aa68c8714e2c6570a6b2c56ce5e390a"
+    "size": 1578,
+    "sha256": "2b12c03c5afd1caf1344f1208319f4131b140b3636b8c7bfbe475b5318c43333"
   },
   {
     "path": "AGENTS.md",
-    "size": 3813,
-    "sha256": "f00cc498f01f919e3fa6bbdaac24f35d8b327cbb30fe861a6b52e47fa43c064b"
+    "size": 3890,
+    "sha256": "e3215c964a466eec468a12f8543d07c2f0eca991e65bdcc5ef9f727c5f7cd1e4"
   },
   {
     "path": "LICENSE",
@@ -21,8 +21,8 @@
   },
   {
     "path": "README.md",
-    "size": 3746,
-    "sha256": "19eaf2db5788eae1ae8f81110500af7d96ebf245ec843c5ad8cfe3676ee7d53e"
+    "size": 6591,
+    "sha256": "10ec5d9c18595e4caf6f121c36286b62ece9a08f497c0d4ac64ef0c80c4fa3d3"
   },
   {
     "path": "개발 자료/.gitattributes",
@@ -41,8 +41,23 @@
   },
   {
     "path": "개발 자료/1. 소스코드/alignment_stage.py",
-    "size": 3803,
-    "sha256": "c85b36d2679f5bf6e13f7979a82f3e21d2ffd3d7de6790131bf124251f8e7bcd"
+    "size": 4154,
+    "sha256": "bf64c002faf7b9d013257d52406f8d9cf3874bdcdede00002d89dce543a3f9aa"
+  },
+  {
+    "path": "개발 자료/1. 소스코드/amd_probe.py",
+    "size": 4355,
+    "sha256": "edf039b034ad92584c567d08013e7129dd4b6c7fa137027944d63aa88668546d"
+  },
+  {
+    "path": "개발 자료/1. 소스코드/amd_runtime.py",
+    "size": 3551,
+    "sha256": "a6356d0549bf9d8bf8497ae55e445baf2ab354fc2a45bf5546db1d2c74d1176d"
+  },
+  {
+    "path": "개발 자료/1. 소스코드/amd_stages.py",
+    "size": 2569,
+    "sha256": "b9b49e35f0230bc03954f72c7c19e97195a72957919ec56f7ddd05466e5cbd48"
   },
   {
     "path": "개발 자료/1. 소스코드/audio_input.py",
@@ -61,13 +76,38 @@
   },
   {
     "path": "개발 자료/1. 소스코드/candidates.py",
-    "size": 8275,
-    "sha256": "64c3af1155264de8e1058f361d4e991b0afaa35436e9f9ae9f7fa81bc6651f20"
+    "size": 8745,
+    "sha256": "5757f07dee6c29618f5ba113e5ae8c6665bd968fb3908119b1e0ef1a61647b83"
   },
   {
     "path": "개발 자료/1. 소스코드/cli.py",
-    "size": 5636,
-    "sha256": "c1cc9f5af0ab811e7bd5c1cf1eb71780b1bb8c378948529361012570adb3974f"
+    "size": 6122,
+    "sha256": "562cd08dca01f6652f4061b077f9df723a8e98c3cf44b3b1f82d8fadbdf4ace0"
+  },
+  {
+    "path": "개발 자료/1. 소스코드/compute.py",
+    "size": 12987,
+    "sha256": "b59d80fec8ec39738ee8bcf6ed2231519ab650296a2abc502fc2e98e2ad999de"
+  },
+  {
+    "path": "개발 자료/1. 소스코드/compute_fixture.py",
+    "size": 1762,
+    "sha256": "b9238c71aec6154e74fa1c06661ebaf8aed1cda4ac0560a645a6e8578f5ab66a"
+  },
+  {
+    "path": "개발 자료/1. 소스코드/compute_summary.py",
+    "size": 1570,
+    "sha256": "61e18b6deb0be106a1f6db707c6016e5a1b41e18568a32faef8997257adbb863"
+  },
+  {
+    "path": "개발 자료/1. 소스코드/compute_worker.py",
+    "size": 3817,
+    "sha256": "025ffc2d764464b177f15a1f6c55738c816155323305342ec6b0dfa335c6341b"
+  },
+  {
+    "path": "개발 자료/1. 소스코드/cuda_runtime.py",
+    "size": 5550,
+    "sha256": "1fb58459cf362a940dae5306511c96274e79dae1d3a972663c6699888f13ca01"
   },
   {
     "path": "개발 자료/1. 소스코드/desktop.pyw",
@@ -76,13 +116,23 @@
   },
   {
     "path": "개발 자료/1. 소스코드/desktop_app.py",
-    "size": 54490,
-    "sha256": "5b241cb7952d4b17288a2b7abfeea2292e4bcdaa3b49238b4f2f89af7750ba61"
+    "size": 60261,
+    "sha256": "e73cdfa2d08d8715ed01c78992da93075101cd183e7a8ac9621ed39d601d0f28"
+  },
+  {
+    "path": "개발 자료/1. 소스코드/device_ui.py",
+    "size": 10684,
+    "sha256": "05956abfc46173acf84a20e62474ef9b69bce297d987ffca4a3524bac6e1dec8"
   },
   {
     "path": "개발 자료/1. 소스코드/execution.py",
     "size": 2947,
     "sha256": "239557e6d367c28a00f3d736753e5257fe3b8faa6d9b9868641ba6e1245a1c31"
+  },
+  {
+    "path": "개발 자료/1. 소스코드/gpu_process.py",
+    "size": 4345,
+    "sha256": "bb8fc30c86b64e55c9bd11ddb5248594fafe1d490d45aea133a74d03f57d589d"
   },
   {
     "path": "개발 자료/1. 소스코드/home_art.png",
@@ -96,8 +146,8 @@
   },
   {
     "path": "개발 자료/1. 소스코드/home_screen.py",
-    "size": 24623,
-    "sha256": "2408267468c7a54587eb258de2676462fe92c73b306d3e9d5b68fe146a8d693d"
+    "size": 26147,
+    "sha256": "58218acda3b3312310208d38354583454592aef1659a9ea980d736e9fae8d538"
   },
   {
     "path": "개발 자료/1. 소스코드/job_artifacts.py",
@@ -106,8 +156,8 @@
   },
   {
     "path": "개발 자료/1. 소스코드/jobs.py",
-    "size": 19490,
-    "sha256": "00980b3dd47703030ce8cfe7c24be8f8b753c73f1fbca9f3ae3a318ee536f0fd"
+    "size": 24844,
+    "sha256": "e482f8a1f6b48d3585a7098b099ccc609fa10d14efbe605d576dd715595c595b"
   },
   {
     "path": "개발 자료/1. 소스코드/local-transcribe.ico",
@@ -146,8 +196,8 @@
   },
   {
     "path": "개발 자료/1. 소스코드/presets.py",
-    "size": 1827,
-    "sha256": "f263a535888a3c54e57b58ba8af0052cd876659ef9866445f5e8c25b1cc3a737"
+    "size": 1949,
+    "sha256": "d3831687b741155ab6c2e4db74e657676bbbee6d8cd65aa893793ab73dffbe59"
   },
   {
     "path": "개발 자료/1. 소스코드/quality.py",
@@ -156,18 +206,18 @@
   },
   {
     "path": "개발 자료/1. 소스코드/result_screen.py",
-    "size": 18859,
-    "sha256": "910f4eab0aa6136c226cc1f5ea41a862c71d935c59fc161c649892cda4e38afb"
+    "size": 21418,
+    "sha256": "f458cca8c27fb393f4106047f10387b49c4cda02b3524698fa93ac872f678cf0"
   },
   {
     "path": "개발 자료/1. 소스코드/retry_asr.py",
-    "size": 1199,
-    "sha256": "24e7def8a3e09bd9cdcd6d0023bdcbbbfbd440b981e0e3ae9c76613ac0843794"
+    "size": 1330,
+    "sha256": "933139bd8523c8daef2a4481b37666594e867680c8d26c44cfb0e94ef9e1f69b"
   },
   {
     "path": "개발 자료/1. 소스코드/review_ui.py",
-    "size": 8590,
-    "sha256": "94a5ebf833f4413fe9dc22a322fcf742dffa7c3fe5830916fb74e6f4158cda30"
+    "size": 9015,
+    "sha256": "c3124f2f1a124e6865a2cc8aa73e051e1796d015e2a5cc1dd947acb07ffd0c78"
   },
   {
     "path": "개발 자료/1. 소스코드/revisions.py",
@@ -176,8 +226,8 @@
   },
   {
     "path": "개발 자료/1. 소스코드/runtime.py",
-    "size": 10032,
-    "sha256": "62595b2287e2b6a05aa7a0029eb609bed9a896912deb36c95b08bcfbf0b11c65"
+    "size": 11949,
+    "sha256": "0c15c954943872f49e129d3ecf78e7d8041fa405c36a98ae3cf89898cac2a5d8"
   },
   {
     "path": "개발 자료/1. 소스코드/score.py",
@@ -191,13 +241,23 @@
   },
   {
     "path": "개발 자료/1. 소스코드/speaker_stage.py",
-    "size": 2135,
-    "sha256": "33456980945fa6699c339643fb361236bacc7f868d8e6831cee2566cedfc67c2"
+    "size": 2666,
+    "sha256": "2053839cc5d98c4a722b66d48a4977606ee711f7fa6a0445a66f374cb28bc9fe"
+  },
+  {
+    "path": "개발 자료/1. 소스코드/stage_device.py",
+    "size": 2328,
+    "sha256": "8eb4aa52fdf72c7bf5743ea145fbafce11be94fd38354836ea07c7d8730f9207"
   },
   {
     "path": "개발 자료/1. 소스코드/wave_output.py",
     "size": 4647,
     "sha256": "3b6a611c217f49b5e9129aee02ee99edd86ec8c5bdac751eb57553c0c2b2441a"
+  },
+  {
+    "path": "개발 자료/1. 소스코드/whisperx-stage-source.json",
+    "size": 794,
+    "sha256": "7fdb3e7d721628713d04695efbf064b1f38aa4fcb904aa346fa3c6c40fc996d4"
   },
   {
     "path": "개발 자료/1. 소스코드/windows_chrome.py",
@@ -211,23 +271,23 @@
   },
   {
     "path": "개발 자료/1. 소스코드/worker.py",
-    "size": 5323,
-    "sha256": "d83666c569e83bb3c224bb44a88af7c2959579116b2e21fb87ba9b9124f00b9c"
+    "size": 6529,
+    "sha256": "d1893b84a9169dc2aae88ef82cefbf6d544ba63aec4d9a76409d763b8bfc0f11"
   },
   {
     "path": "개발 자료/1. 소스코드/workspace_view.py",
-    "size": 4062,
-    "sha256": "28dace1562a1de9e919d7c4ef0ade5ed04c4c78cd5d01781c14091bf3c2ba795"
+    "size": 5215,
+    "sha256": "072379e754d1ab144e18edb1503681a71f910ddc747d931d87f0052728e14fb4"
   },
   {
     "path": "개발 자료/1. 소스코드/안내.md",
     "size": 634,
-    "sha256": "92036a81159c90c747b45e7be91992bb066e47ee30e6149dd0165cb5ffb4e430"
+    "sha256": "100c0f0334750bc659bc555ea21aa7a58de5bf68b1acd0f68e8f42eacc933e86"
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/00 프로젝트 지식 지도.md",
-    "size": 7217,
-    "sha256": "0dee46e3f764071648c5ef400e03c283c0a471827bad0080504aa7f4f2c1194e"
+    "size": 8989,
+    "sha256": "d881391c02944eff88693a6295fb48488eaeae2b8176b64802097f7dc00b812e"
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/01 개발 철학 및 사용자 요구사항.md",
@@ -241,13 +301,13 @@
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/03 프로그램 설계 및 작동 구조.md",
-    "size": 4594,
-    "sha256": "abc29552fa69424be1ad5e7d3639c7a9cee115e97c9cc7acf54abb1ff0a6f74d"
+    "size": 5773,
+    "sha256": "32d67fca24834303a63ec819eaf2526c17b1ca39349220ad566729d1b6a8db59"
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/04 단계별 개발 과정.md",
-    "size": 3889,
-    "sha256": "89c3943b7f2304fe3b24c58845da2dadf777b5fc6289eb4eb0cb2232efa5a585"
+    "size": 4606,
+    "sha256": "83468facf3e94a7393b2598cd5bc50d71fd8b6497f2f5109ba04393d519a7a8b"
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/05 실험 및 성능 검증.md",
@@ -266,8 +326,8 @@
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/08 현재 제품의 능력과 한계.md",
-    "size": 4239,
-    "sha256": "51bd37e5e823710844c2bb5b19a82cb5bb945764ce4f4519229c3961a7e0eaeb"
+    "size": 4690,
+    "sha256": "a6010edd22e858465e33f51e3e180e091e5c12d982dbbc9fdd6cf8b522dd7f6d"
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/09 유지보수 및 복원.md",
@@ -276,8 +336,88 @@
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/10 미래 기술 및 업그레이드.md",
-    "size": 5608,
-    "sha256": "3ba1f593219e0ebf8bea41e37009dc18f95b7cbd81eb7a82c1818efe9b6b87eb"
+    "size": 5770,
+    "sha256": "f487d3fed902b9d7149cb95733d3f38b380644e0976cb61f4380027b7de3f5ed"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/AMD 독립 시험 측정.json",
+    "size": 43365,
+    "sha256": "ec0e3091841170a8521effac16f4b6adb39b91b579393a11f575f2071ba0b88e"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/AMD 선택 단계 실측.json",
+    "size": 99471,
+    "sha256": "89435f7985464150a4f6de3e7de4cc336f368caaf8018979712f288bebfdff8f"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/AMD 선택 단계 제품 CLI 검증.md",
+    "size": 7239,
+    "sha256": "522f811f1932afa052b773d7a370423fc69dd10346edfda265a1888fcba53d10"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/AMD 선택 단계 제품 CLI 측정.json",
+    "size": 57543,
+    "sha256": "76de2b24823f4a5d6cf6105bf43891a24e3bfa3953855b6fb14954798c6a17c9"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/AMD 안정성 및 복구 측정.json",
+    "size": 16256,
+    "sha256": "11f3448f3a6226cebb6baf17f02a196b67b0d624cb5f630b8206a44567f73e24"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/AMD 안정성 및 혼합 실행.md",
+    "size": 11195,
+    "sha256": "7585bb4be238270322391df34cfa41e9181444f80d1dabae0facae166fb7fee7"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/AMD 정렬 및 화자 분리 독립 검증.md",
+    "size": 12602,
+    "sha256": "b40e21e26254883dbe4afda75a53bb79d9cea548a261e4543e7bf97148ad2bf0"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/AMD 정밀도 반복 시험.md",
+    "size": 13798,
+    "sha256": "9eb0c2540e86260cdfb21081b904c7b8f2c6223a88c7fc759c1c90f01bf25a8a"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/AMD 정밀도 반복 측정.json",
+    "size": 201840,
+    "sha256": "9a0f583df89857bf29b103275ba5d52a2afdf7165e1ca28c1c413e9062e34d1e"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/AMD 제품 관리 비용 계측.md",
+    "size": 5131,
+    "sha256": "2938dd622ccad571e4d69ce187f1d411a8c4077bf5e41660c592f0b1591850da"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/AMD 제품 관리 비용 측정.json",
+    "size": 13193,
+    "sha256": "c0c6a2a39bda8b25c48c78ea6c94323f8db799e8928b82a179e1cbf17f19f6d7"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/NVIDIA CUDA 제품 경로 검증.json",
+    "size": 5513,
+    "sha256": "420f668cf91b953d6d795e6282a159ab1b4a0a2d59161c7bd666553c43f92582"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/NVIDIA CUDA 제품 경로 검증.md",
+    "size": 7115,
+    "sha256": "a236cfd5d64e8e5bc718b0c4c5117235041c72d151375ac85d3a014e3abdfc67"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/v1.1.0 AMD 독립 작동 검증.md",
+    "size": 14145,
+    "sha256": "faffba0a4a67324a3f00dcf7265b7c775ae214657cf6df2e8728be5e050385d5"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/v1.1.0 GPU 부품 및 단계별 검증 계획.md",
+    "size": 12905,
+    "sha256": "07e14cdb620a7b675ea89e9484c7ac889427124f6e8ecc19da00c10df36f2b0e"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/v1.1.0 Windows GPU 가속 후보 조사.md",
+    "size": 13417,
+    "sha256": "5d2574f926e6501f97b4c17767ab7f00fb2e70d5b8b575f8f7d356f963600dec"
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/기준 시험 장부.json",
@@ -286,8 +426,8 @@
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/부품별 교체 안내.md",
-    "size": 8621,
-    "sha256": "852db63b2ccc2676c2a5b939171805b3842b42b4fce525eb78e3e97d8b954eb6"
+    "size": 9060,
+    "sha256": "1ae87f35baa602603bf728de841012c0bdb66d6c75896738d1fb7943be9e1b04"
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/비교 절차와 교체 판정.md",
@@ -298,6 +438,36 @@
     "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/새 에이전트 이해도 시험.md",
     "size": 6792,
     "sha256": "abe7e80b38d793c65ea6bda9ca5f01be75984b5421cb0f3c01ca25eaa81e0866"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/선택 환경 설치 및 복구 검증.md",
+    "size": 6686,
+    "sha256": "1353138034c30444495dc86d27ae02ba9205b8eb4fa5fa0d37cb91b11f0b46fb"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/선택 환경 설치 측정.json",
+    "size": 8309,
+    "sha256": "65e667d2d4e8c21eb60669bde47df9deacd0745df6c668ec4af12be17ae76856"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/연산 장치 CLI 검증 증거.json",
+    "size": 10643,
+    "sha256": "36f7f48f1fc4988e10fe4baa72b46e2ae41561da962baedaca7f79c66fe6f304"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/연산 장치 CLI 통합 검증.md",
+    "size": 7776,
+    "sha256": "eaad7c41ffceceed7753985f4addfe26521084178581088a8165ae28f1029123"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/장치 선택 UI 및 스킬 검증.md",
+    "size": 5169,
+    "sha256": "bcc99ae642cb99039edbce860d7704690346d96cece28b511fc1343afa7b89ef"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/장치 선택 UI 및 스킬 측정.json",
+    "size": 19660,
+    "sha256": "934e4dc05e55a21bb5f24f7f226e9d2e69addec1a5aaf26d23301c6a839b32c2"
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/후보 평가 양식.md",
@@ -340,9 +510,24 @@
     "sha256": "63d511a8438e7eb16139586de36d930fff2afc5785e186dc0e414851230ad8ed"
   },
   {
+    "path": "개발 자료/3. 기술 및 부품 명세/windows-amd-asr.json",
+    "size": 2593,
+    "sha256": "58068d3b7cb3c27f198b69830081c9dabf69efc7ca9356ec07428518d91cbec7"
+  },
+  {
+    "path": "개발 자료/3. 기술 및 부품 명세/windows-amd-stages.json",
+    "size": 58699,
+    "sha256": "b0c93baf05ebe048709095a1d4140dae264a313acbc01a9c0664b60f3bbb89bd"
+  },
+  {
     "path": "개발 자료/3. 기술 및 부품 명세/windows-cpu.lock",
     "size": 10690,
     "sha256": "366efb2d7b01ac7c1e399a557249c9ab85b2154facf578c103e3e201839f0021"
+  },
+  {
+    "path": "개발 자료/3. 기술 및 부품 명세/windows-nvidia-cuda.json",
+    "size": 6532,
+    "sha256": "8b908d338ac6016c95845402dbfe673ef6947e4f47dcec65c46ab0c6e20b81a4"
   },
   {
     "path": "개발 자료/3. 기술 및 부품 명세/동봉 VAD.json",
@@ -411,13 +596,13 @@
   },
   {
     "path": "개발 자료/3. 기술 및 부품 명세/부품 찾기.md",
-    "size": 3444,
-    "sha256": "e7cf646d292d039548b09c816fa884ea7cb917796a9883f3771b01f2042494ba"
+    "size": 5568,
+    "sha256": "60a9e0134b192e0d30d9ebab4dd0ec6a67ef70596e5cd08f60d655c5afae409f"
   },
   {
     "path": "개발 자료/3. 기술 및 부품 명세/사용 조건.md",
-    "size": 15282,
-    "sha256": "c07ae29b88f6f92ceb4eb9414edc10b2499edcbd618cc432d4cb89c4890cfe61"
+    "size": 17014,
+    "sha256": "5bd881c7752ca81c86f49cd50da7f12214a70a82d1271c41b82cefd16ceae800"
   },
   {
     "path": "개발 자료/3. 기술 및 부품 명세/외부 고지/ANTLR-4.9.3.txt",
@@ -441,13 +626,28 @@
   },
   {
     "path": "개발 자료/4. 개발 경험과 판단/읽는 순서.md",
-    "size": 532,
-    "sha256": "c93e62ee4d221c3ccd520a7ffbdb64cf9e248413865e3be5642d69a541848e1c"
+    "size": 1057,
+    "sha256": "ee26cab19820445432c87f733dfede7d275780825dd979718b555d9a5f166201"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/AMD GPU 준비 상태 확인.py",
+    "size": 285,
+    "sha256": "08865641b24cd8bd8d9a029e5572e4b35cba3dd756fa7716041fd8be7c8954a4"
   },
   {
     "path": "개발 자료/5. 성능 및 검증/run_tests.py",
     "size": 856,
     "sha256": "e84ea737b32d3578f497bcf598353ed22ed488d2c127eb8ab9374b0185bfb797"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/v1.1.0 공개 전 제품 점검.md",
+    "size": 5839,
+    "sha256": "4580d8f7514506a95d67168c5b8d8ff5ff83840c2f5b0b96ada872c9b5218e25"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/verify_compute_cli.py",
+    "size": 2946,
+    "sha256": "37456e7bf6d06319bec77e35139414ee4ea30fb083bb73d8140307f4ba9b5510"
   },
   {
     "path": "개발 자료/5. 성능 및 검증/검증 요약.json",
@@ -545,9 +745,24 @@
     "sha256": "2bed279bbf42faef7eaea31dd8f18d8fe0ed0835901d2d5d7ae7647b17ea5c7e"
   },
   {
+    "path": "개발 자료/5. 성능 및 검증/시험 코드/test_compute_backend.py",
+    "size": 3428,
+    "sha256": "6c6690b93bf5c6804c9ee227d72c2040bb341e626b245de11871203f50ae86de"
+  },
+  {
     "path": "개발 자료/5. 성능 및 검증/시험 코드/test_contract.py",
     "size": 2304,
     "sha256": "dcc244757a07404a657a575873fd0f4762c83b2bebcd171d862e5794b7a5590f"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/시험 코드/test_cuda_contract.py",
+    "size": 9289,
+    "sha256": "2172894b9dd5dca437d1f1437e2f703c3771e714f10da73055aeb0b9e841bd1d"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/시험 코드/test_device_interface.py",
+    "size": 2778,
+    "sha256": "2cbceeb1a5f1138fb5c1ce0ab7ff3342885264a6127e03ad3942d184fc6ca0af"
   },
   {
     "path": "개발 자료/5. 성능 및 검증/시험 코드/test_job_artifacts.py",
@@ -571,8 +786,18 @@
   },
   {
     "path": "개발 자료/5. 성능 및 검증/시험 코드/test_presets.py",
-    "size": 1080,
-    "sha256": "5c2509833a591308f5012c943e9edc173017f9faaceeec6f9114ca496e839565"
+    "size": 2036,
+    "sha256": "de12514af01fbfda5f5e496014d6d4b04cffd27f0e8fa0e82f194fae5a6d483e"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/시험 코드/test_profile_assets.py",
+    "size": 3265,
+    "sha256": "cece4d1b9496ac7c7c8c6737dbe5413e3dfcf98843216465eaa4ed9bfe7e8125"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/시험 코드/test_profile_install.py",
+    "size": 2499,
+    "sha256": "3580fc8d7d8afe5ce6eca7d72c41039a0322e5094e86135c075b639bcacb771d"
   },
   {
     "path": "개발 자료/5. 성능 및 검증/시험 코드/test_publication.py",
@@ -610,9 +835,19 @@
     "sha256": "d6af86ca8964809ce7c44a52258c9f21395f88eaf62cacfee26240c1bdfc16a0"
   },
   {
+    "path": "개발 자료/5. 성능 및 검증/시험 코드/test_setup_hardware.py",
+    "size": 3276,
+    "sha256": "86d8fafd28a5471120c683f8118951692d524e66030ea8325427f8233f7f46cc"
+  },
+  {
     "path": "개발 자료/5. 성능 및 검증/시험 코드/test_speaker_settings.py",
     "size": 665,
     "sha256": "26e8f29e77467131ea80f84adea621d90b38c7fda580952b9182331eb8e8c408"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/시험 코드/test_stage_devices.py",
+    "size": 4401,
+    "sha256": "8d9ba9433d45d336acaf68479e24949b466e57cc26f876c383c476f6ee575cb6"
   },
   {
     "path": "개발 자료/5. 성능 및 검증/시험 코드/test_stereo.py",
@@ -623,6 +858,11 @@
     "path": "개발 자료/5. 성능 및 검증/시험 코드/test_transcription_skill.py",
     "size": 2751,
     "sha256": "a9a6d0037194850afbb3b7963fd3d06e977bd4c61f5009a9efaecdb66d32d126"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/시험 코드/verify_amd_stages.py",
+    "size": 2722,
+    "sha256": "3378c8797c5cfebcc45c6d267e210e79f31850d0bced211b99b21063765b53bd"
   },
   {
     "path": "개발 자료/5. 성능 및 검증/시험 코드/verify_approved_design.py",
@@ -643,6 +883,11 @@
     "path": "개발 자료/5. 성능 및 검증/시험 코드/verify_budget_desktop.py",
     "size": 2824,
     "sha256": "7650057035c46868eaacd16ebdb519ab98cefe83311ca66498b40d78f40aef2e"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/시험 코드/verify_cuda.py",
+    "size": 10031,
+    "sha256": "9d0e7616ab9860b47832f5969f03042e1ec61d736f703280c29ccc90efe7448f"
   },
   {
     "path": "개발 자료/5. 성능 및 검증/시험 코드/verify_design_activity.py",
@@ -846,13 +1091,13 @@
   },
   {
     "path": "개발 자료/7. 유지보수 및 확장/GitHub 보관 범위.md",
-    "size": 2251,
-    "sha256": "8f986efc530e8bc470361bde61914af5d1a72343382afbb5132fb4bd7e91951b"
+    "size": 3066,
+    "sha256": "676cd5eaaf5ea9082419777485fbe1c95ce2b07c9aba55be787140bbc0c7a2eb"
   },
   {
     "path": "개발 자료/7. 유지보수 및 확장/안내.md",
-    "size": 1387,
-    "sha256": "007f4ba4b6477b6c573a32573f681a5efc50e2a31a1b6a17de506810412de208"
+    "size": 1860,
+    "sha256": "3adfe14ead3b7be3b5b606b41364ada50831c6dc7df50a951e2e45d433977038"
   },
   {
     "path": "개발 자료/8. 에이전트 스킬/CLI 사용 지침.md",
@@ -861,13 +1106,18 @@
   },
   {
     "path": "개발 자료/8. 에이전트 스킬/local-transcribe/SKILL.md",
-    "size": 2862,
-    "sha256": "1a7e44800045f5a32f979f2e276da5637b5a6abcd4d14d371831f0dd9b199475"
+    "size": 3326,
+    "sha256": "e35e7adb4de14c0d14afb17f49e1e01764e7bdfc5dc9ad8e87908084247830c9"
+  },
+  {
+    "path": "개발 자료/8. 에이전트 스킬/local-transcribe/references/compute.md",
+    "size": 4283,
+    "sha256": "6d8a5e6eb43cf768d087d589dcd4373dd07a08f44951e0f7fa37a2bf411b96f3"
   },
   {
     "path": "개발 자료/8. 에이전트 스킬/local-transcribe/references/jobs.md",
-    "size": 2573,
-    "sha256": "36cdd2ff452bb77fe1695852421f58fbb41cf83df2f39da488698c3842a9cc1f"
+    "size": 2775,
+    "sha256": "1d9e3591ed3f2047cf8a1353631a6eaf764fc0577b77f621a2ab315afb89b87a"
   },
   {
     "path": "개발 자료/8. 에이전트 스킬/local-transcribe/references/review.md",
@@ -876,8 +1126,8 @@
   },
   {
     "path": "개발 자료/8. 에이전트 스킬/local-transcribe/scripts/transcribe.py",
-    "size": 8711,
-    "sha256": "3c720804184e5f059c84634c5ba3857a7c7f79fae234bc2854722fd3377fa28e"
+    "size": 11238,
+    "sha256": "96442b00291c3d3f7a3cde6154e86f447f0f5462288fbeb6f36533a45fc9af29"
   },
   {
     "path": "완성품/.gitattributes",
@@ -895,14 +1145,29 @@
     "sha256": "230fdd05843dc68bd1e97a5d32aa56010cb68ed2700bfa0639dbade9935e7031"
   },
   {
+    "path": "완성품/사용 안내/연산 장치 CLI.md",
+    "size": 10503,
+    "sha256": "a48dbd95cb46cf27c1c6f5d8e2c155eea1ee091cf75c46792529d4a632cc675f"
+  },
+  {
     "path": "완성품/사용 안내/최종 기능 및 설정 목록.md",
-    "size": 5148,
-    "sha256": "48ca1cf4cca02b3c14bf0bbfe082ef95971c709c705a15e1cbcbf3de4b9f4ccb"
+    "size": 5497,
+    "sha256": "f9ce3a8b5a874f3ccf4ef0ccf978eda650664e02f0056a634b048845a0417a81"
   },
   {
     "path": "완성품/사용 안내/프로그램 최소 및 권장 사양.md",
-    "size": 4542,
-    "sha256": "2f0e803bb5b4fcbb63d684f16cdb3dc6b2dcb5f37b296f35c66ec753f813dfd0"
+    "size": 5039,
+    "sha256": "23b290e207b5c71dc926956a61791432a079310e2dfe9db7473eb82a973ffe40"
+  },
+  {
+    "path": "완성품/실행 화면/v1.1.0 기본 화면.png",
+    "size": 30035,
+    "sha256": "78649774d315478667c67270b4426db6dfe24c89f31c2e33c558dceebe8d3e81"
+  },
+  {
+    "path": "완성품/실행 화면/v1.1.0 실행 장치.png",
+    "size": 13263,
+    "sha256": "fad3f82ee4cbc219c16fa44093f12fd68cf0a569a2982b32d16f9b14e188df38"
   },
   {
     "path": "완성품/실행 화면/기본 화면.png",
@@ -911,8 +1176,23 @@
   },
   {
     "path": "완성품/프로그램/alignment_stage.py",
-    "size": 3803,
-    "sha256": "c85b36d2679f5bf6e13f7979a82f3e21d2ffd3d7de6790131bf124251f8e7bcd"
+    "size": 4154,
+    "sha256": "bf64c002faf7b9d013257d52406f8d9cf3874bdcdede00002d89dce543a3f9aa"
+  },
+  {
+    "path": "완성품/프로그램/amd_probe.py",
+    "size": 4355,
+    "sha256": "edf039b034ad92584c567d08013e7129dd4b6c7fa137027944d63aa88668546d"
+  },
+  {
+    "path": "완성품/프로그램/amd_runtime.py",
+    "size": 3551,
+    "sha256": "a6356d0549bf9d8bf8497ae55e445baf2ab354fc2a45bf5546db1d2c74d1176d"
+  },
+  {
+    "path": "완성품/프로그램/amd_stages.py",
+    "size": 2569,
+    "sha256": "b9b49e35f0230bc03954f72c7c19e97195a72957919ec56f7ddd05466e5cbd48"
   },
   {
     "path": "완성품/프로그램/asset-sha256.json",
@@ -936,13 +1216,38 @@
   },
   {
     "path": "완성품/프로그램/candidates.py",
-    "size": 8275,
-    "sha256": "64c3af1155264de8e1058f361d4e991b0afaa35436e9f9ae9f7fa81bc6651f20"
+    "size": 8745,
+    "sha256": "5757f07dee6c29618f5ba113e5ae8c6665bd968fb3908119b1e0ef1a61647b83"
   },
   {
     "path": "완성품/프로그램/cli.py",
-    "size": 5636,
-    "sha256": "c1cc9f5af0ab811e7bd5c1cf1eb71780b1bb8c378948529361012570adb3974f"
+    "size": 6122,
+    "sha256": "562cd08dca01f6652f4061b077f9df723a8e98c3cf44b3b1f82d8fadbdf4ace0"
+  },
+  {
+    "path": "완성품/프로그램/compute.py",
+    "size": 12987,
+    "sha256": "b59d80fec8ec39738ee8bcf6ed2231519ab650296a2abc502fc2e98e2ad999de"
+  },
+  {
+    "path": "완성품/프로그램/compute_fixture.py",
+    "size": 1762,
+    "sha256": "b9238c71aec6154e74fa1c06661ebaf8aed1cda4ac0560a645a6e8578f5ab66a"
+  },
+  {
+    "path": "완성품/프로그램/compute_summary.py",
+    "size": 1570,
+    "sha256": "61e18b6deb0be106a1f6db707c6016e5a1b41e18568a32faef8997257adbb863"
+  },
+  {
+    "path": "완성품/프로그램/compute_worker.py",
+    "size": 3817,
+    "sha256": "025ffc2d764464b177f15a1f6c55738c816155323305342ec6b0dfa335c6341b"
+  },
+  {
+    "path": "완성품/프로그램/cuda_runtime.py",
+    "size": 5550,
+    "sha256": "1fb58459cf362a940dae5306511c96274e79dae1d3a972663c6699888f13ca01"
   },
   {
     "path": "완성품/프로그램/desktop.pyw",
@@ -951,13 +1256,23 @@
   },
   {
     "path": "완성품/프로그램/desktop_app.py",
-    "size": 54490,
-    "sha256": "5b241cb7952d4b17288a2b7abfeea2292e4bcdaa3b49238b4f2f89af7750ba61"
+    "size": 60261,
+    "sha256": "e73cdfa2d08d8715ed01c78992da93075101cd183e7a8ac9621ed39d601d0f28"
+  },
+  {
+    "path": "완성품/프로그램/device_ui.py",
+    "size": 10684,
+    "sha256": "05956abfc46173acf84a20e62474ef9b69bce297d987ffca4a3524bac6e1dec8"
   },
   {
     "path": "완성품/프로그램/execution.py",
     "size": 2947,
     "sha256": "239557e6d367c28a00f3d736753e5257fe3b8faa6d9b9868641ba6e1245a1c31"
+  },
+  {
+    "path": "완성품/프로그램/gpu_process.py",
+    "size": 4345,
+    "sha256": "bb8fc30c86b64e55c9bd11ddb5248594fafe1d490d45aea133a74d03f57d589d"
   },
   {
     "path": "완성품/프로그램/home_art.png",
@@ -971,8 +1286,8 @@
   },
   {
     "path": "완성품/프로그램/home_screen.py",
-    "size": 24623,
-    "sha256": "2408267468c7a54587eb258de2676462fe92c73b306d3e9d5b68fe146a8d693d"
+    "size": 26147,
+    "sha256": "58218acda3b3312310208d38354583454592aef1659a9ea980d736e9fae8d538"
   },
   {
     "path": "완성품/프로그램/job_artifacts.py",
@@ -981,8 +1296,8 @@
   },
   {
     "path": "완성품/프로그램/jobs.py",
-    "size": 19490,
-    "sha256": "00980b3dd47703030ce8cfe7c24be8f8b753c73f1fbca9f3ae3a318ee536f0fd"
+    "size": 24844,
+    "sha256": "e482f8a1f6b48d3585a7098b099ccc609fa10d14efbe605d576dd715595c595b"
   },
   {
     "path": "완성품/프로그램/local-transcribe.ico",
@@ -1016,8 +1331,8 @@
   },
   {
     "path": "완성품/프로그램/presets.py",
-    "size": 1827,
-    "sha256": "f263a535888a3c54e57b58ba8af0052cd876659ef9866445f5e8c25b1cc3a737"
+    "size": 1949,
+    "sha256": "d3831687b741155ab6c2e4db74e657676bbbee6d8cd65aa893793ab73dffbe59"
   },
   {
     "path": "완성품/프로그램/quality.py",
@@ -1026,18 +1341,18 @@
   },
   {
     "path": "완성품/프로그램/result_screen.py",
-    "size": 18859,
-    "sha256": "910f4eab0aa6136c226cc1f5ea41a862c71d935c59fc161c649892cda4e38afb"
+    "size": 21418,
+    "sha256": "f458cca8c27fb393f4106047f10387b49c4cda02b3524698fa93ac872f678cf0"
   },
   {
     "path": "완성품/프로그램/retry_asr.py",
-    "size": 1199,
-    "sha256": "24e7def8a3e09bd9cdcd6d0023bdcbbbfbd440b981e0e3ae9c76613ac0843794"
+    "size": 1330,
+    "sha256": "933139bd8523c8daef2a4481b37666594e867680c8d26c44cfb0e94ef9e1f69b"
   },
   {
     "path": "완성품/프로그램/review_ui.py",
-    "size": 8590,
-    "sha256": "94a5ebf833f4413fe9dc22a322fcf742dffa7c3fe5830916fb74e6f4158cda30"
+    "size": 9015,
+    "sha256": "c3124f2f1a124e6865a2cc8aa73e051e1796d015e2a5cc1dd947acb07ffd0c78"
   },
   {
     "path": "완성품/프로그램/revisions.py",
@@ -1046,8 +1361,8 @@
   },
   {
     "path": "완성품/프로그램/runtime.py",
-    "size": 10032,
-    "sha256": "62595b2287e2b6a05aa7a0029eb609bed9a896912deb36c95b08bcfbf0b11c65"
+    "size": 11949,
+    "sha256": "0c15c954943872f49e129d3ecf78e7d8041fa405c36a98ae3cf89898cac2a5d8"
   },
   {
     "path": "완성품/프로그램/score.py",
@@ -1061,13 +1376,23 @@
   },
   {
     "path": "완성품/프로그램/speaker_stage.py",
-    "size": 2135,
-    "sha256": "33456980945fa6699c339643fb361236bacc7f868d8e6831cee2566cedfc67c2"
+    "size": 2666,
+    "sha256": "2053839cc5d98c4a722b66d48a4977606ee711f7fa6a0445a66f374cb28bc9fe"
+  },
+  {
+    "path": "완성품/프로그램/stage_device.py",
+    "size": 2328,
+    "sha256": "8eb4aa52fdf72c7bf5743ea145fbafce11be94fd38354836ea07c7d8730f9207"
   },
   {
     "path": "완성품/프로그램/wave_output.py",
     "size": 4647,
     "sha256": "3b6a611c217f49b5e9129aee02ee99edd86ec8c5bdac751eb57553c0c2b2441a"
+  },
+  {
+    "path": "완성품/프로그램/whisperx-stage-source.json",
+    "size": 794,
+    "sha256": "7fdb3e7d721628713d04695efbf064b1f38aa4fcb904aa346fa3c6c40fc996d4"
   },
   {
     "path": "완성품/프로그램/windows-cpu.lock",
@@ -1086,13 +1411,13 @@
   },
   {
     "path": "완성품/프로그램/worker.py",
-    "size": 5323,
-    "sha256": "d83666c569e83bb3c224bb44a88af7c2959579116b2e21fb87ba9b9124f00b9c"
+    "size": 6529,
+    "sha256": "d1893b84a9169dc2aae88ef82cefbf6d544ba63aec4d9a76409d763b8bfc0f11"
   },
   {
     "path": "완성품/프로그램/workspace_view.py",
-    "size": 4062,
-    "sha256": "28dace1562a1de9e919d7c4ef0ade5ed04c4c78cd5d01781c14091bf3c2ba795"
+    "size": 5215,
+    "sha256": "072379e754d1ab144e18edb1503681a71f910ddc747d931d87f0052728e14fb4"
   },
   {
     "path": "완성품/프로그램/로컬 전사.exe",
@@ -1100,9 +1425,19 @@
     "sha256": "b92ab50f53b2ab0059e59c3846c61be4cf815f7e5420bd53916634174f8a11db"
   },
   {
+    "path": "완성품/환경 구성/AMD 실행 환경 구성.md",
+    "size": 4350,
+    "sha256": "907e615b236a36dc6e25bc8ebc88e0d160ccc8fdfb5b62b2e31a5ae5189d33c7"
+  },
+  {
+    "path": "완성품/환경 구성/NVIDIA 실행 환경 구성.md",
+    "size": 7323,
+    "sha256": "b67ec3ac765aa9c0abefad1e5339c2af398c9b7d8a0dc55f36f438d1226682e4"
+  },
+  {
     "path": "완성품/환경 구성/configure.py",
-    "size": 10663,
-    "sha256": "da6263ba7add5c687df350dd631a4efa49c36bbac44e8c9f85f6f485743a8062"
+    "size": 12215,
+    "sha256": "632accdd449790284264d7ec11b352985caa9bd393f446845a2e6181c6e57de8"
   },
   {
     "path": "완성품/환경 구성/connect_skill.py",
@@ -1110,9 +1445,39 @@
     "sha256": "b68e810d2bdb4200532b72f39ed1bb04c5f780fec94c114b22ad02d6b82a5dbe"
   },
   {
+    "path": "완성품/환경 구성/hardware_status.py",
+    "size": 8611,
+    "sha256": "69a911039bbf36b897c1249e90024f492e8099bfa9eada6f7f9bafa7dee71d31"
+  },
+  {
     "path": "완성품/환경 구성/installed.py",
     "size": 442,
     "sha256": "d74c581ffea351ef79e050417c3c1fbde9a25e8e0956b74103a26619726a0648"
+  },
+  {
+    "path": "완성품/환경 구성/prepare_amd.py",
+    "size": 3229,
+    "sha256": "9b0aeef852c3457f53c28b2c1010d96f3b468f547daec16945951a75c186b596"
+  },
+  {
+    "path": "완성품/환경 구성/profile_assets.py",
+    "size": 8845,
+    "sha256": "b23aacaf5751ce55f777e279671fe93d92158211d38d6107254a0595ec19c14b"
+  },
+  {
+    "path": "완성품/환경 구성/profile_install.py",
+    "size": 8687,
+    "sha256": "31c569583eada6b5309f1bca2cd353f3c250909b82ac73ee9e2bb36af4e7f6e3"
+  },
+  {
+    "path": "완성품/환경 구성/profile_smoke.py",
+    "size": 4640,
+    "sha256": "a7714edba3060df9ce761d25e41757a371ae0b2a566db8493101c9322ae734f4"
+  },
+  {
+    "path": "완성품/환경 구성/profiles.py",
+    "size": 7719,
+    "sha256": "698546b744d546e51f234f86a66a08306172de01e575ff48f0f400edd6fcc18f"
   },
   {
     "path": "완성품/환경 구성/verify_installation.py",
@@ -1120,8 +1485,13 @@
     "sha256": "8193526c2b417b9b2a35d03d18d88972a7329196943103a9139572b0760053db"
   },
   {
+    "path": "완성품/환경 구성/선택 환경 구성 안내.md",
+    "size": 9903,
+    "sha256": "0c9c9b41dcf3d00cca8a76fdaccf13d9258d7d62f62c688aea3e003373feaf32"
+  },
+  {
     "path": "완성품/환경 구성/환경 구성 안내.md",
-    "size": 7760,
-    "sha256": "379cd141c63323c3fc71de4235b70144fc2e128218a46c4cdfd50dc9ea5cf830"
+    "size": 7920,
+    "sha256": "98b4ef50432e48dfa185394f90844a89698d72b3ee63b4a10633486b80423429"
   }
 ]

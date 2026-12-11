@@ -18,6 +18,7 @@ from review_ui import ReviewPane, clock
 from runtime import APP, RUNS
 from windows_drop import enable_drop
 from home_screen import Home
+from device_ui import DeviceUI
 from result_screen import ResultScreen, WARNINGS
 from windows_chrome import finish_dialog, set_window_chrome
 from home_art import PANEL, MUTED, LINE, WARNING
@@ -28,6 +29,7 @@ STAGE = {"validate":"입력 확인","media_clock":"영상 시각 확인","decode
 STATUS = {"completed":"완료","running":"실행 중","partial":"부분 완료","failed":"오류","cancelled":"취소됨","interrupted":"중단됨"}
 LANG = {"한국어":"ko","영어":"en","일본어":"ja"}
 MODELS = {"Turbo":"turbo","Large-v3":"large-v3"}
+RETRY_DEVICES = {"CPU":"cpu","AMD":"amd-rocm","NVIDIA":"nvidia-cuda"}
 SPEAKERS = {"끄기":"off","자동":"auto","2명":2}
 REASONS = {key:labels[0] for key,labels in WARNINGS.items()}
 
@@ -91,6 +93,7 @@ class Desktop:
         self.a=tk.StringVar(value="0")
         self.b=tk.StringVar(value="0")
         self.retry_model=tk.StringVar(value="Turbo")
+        self.retry_device=tk.StringVar(value="CPU")
         self.vad=tk.BooleanVar(value=True)
         self.current_view=None
         root.title("로컬 전사")
@@ -100,6 +103,7 @@ class Desktop:
         root.geometry(f"{width}x{height}")
         root.minsize(min(round(440*scale),width),min(round(400*scale),height))
         root.option_add("*Font",("맑은 고딕",10))
+        self.devices=DeviceUI(self)
         self.home=Home(self,MODELS,LANG,SPEAKERS)
         aux.configure(self.home)
         self.make_ui()
@@ -188,6 +192,7 @@ class Desktop:
         self.resume_button=aux.button(self.footer,text="이어서 실행",command=self.resume)
 
         self.log_button=aux.button(self.footer,"오류 로그 열기",self.open_error_log)
+        self.cpu_button=aux.button(self.footer,"CPU로 재시도…",self.cpu_recovery)
         self.cancel_button=aux.button(self.footer,text="작업 취소",command=self.cancel)
 
         self.control_state=None
@@ -269,6 +274,10 @@ class Desktop:
         log=bool(self.workspace.winfo_ismapped() and (self.retry_error_log or self.state.get("error")) and self.log_path())
         if log and not self.log_button.winfo_manager():self.log_button.pack(side="right",padx=3)
         elif not log:self.log_button.pack_forget()
+        if idle and self.cpu_recovery_stages() and not self.cpu_button.winfo_manager():
+            self.cpu_button.pack(side="right",padx=3)
+        elif not idle or not self.cpu_recovery_stages():
+            self.cpu_button.pack_forget()
         if states==self.control_state: return
         self.control_state=states
         for button,enabled in zip((self.start_button,self.cancel_button,self.resume_button),states):
@@ -310,10 +319,23 @@ class Desktop:
     def review_state(self):
         c=self.proposal
         playing=bool(self.preview_output or (getattr(self,"reader",None) and self.reader.player.mode=="playing"))
+        retry_device=RETRY_DEVICES[self.retry_device.get()]
+        inventory=(self.cap or {}).get("models",{})
+        options=tuple(label for label,model in MODELS.items() if inventory.get(model,{}).get("ready")
+                      and (retry_device!="amd-rocm" or model=="turbo"))
+        retry_problem=self.devices.validate(dict(device=retry_device,model=MODELS.get(self.retry_model.get()),
+                                                 align="off",speakers="off")) if self.result else None
         key=(self.a.get(),self.b.get(),self.result.get("duration_ms"),self.current_view,self.state.get("revision_id"),
+             options,self.retry_model.get(),retry_device,retry_problem,
              c["candidate_id"] if c else None,self.candidate_key.get(),self.block_detail,self.busy,self.processing,playing)
         if key==getattr(self,"review_control_state",None):return
         self.review_control_state=key
+        self.retry_box.configure(values=options)
+        hint=self.review_ui.device_hint
+        if retry_problem:
+            hint.configure(text=retry_problem)
+            if not hint.winfo_manager():hint.pack(fill="x",before=self.review_ui.candidate_row,pady=(0,4))
+        else:hint.pack_forget()
         why=""
         if c:
             req=c["request"]
@@ -334,7 +356,8 @@ class Desktop:
         elif not malformed and hint.winfo_manager():hint.pack_forget()
         enabled=span and not (self.busy or self.processing)
         self.review_ui.listen_button.state(["!disabled" if enabled else "disabled"])
-        self.review_ui.retry_button.state(["!disabled" if enabled and self.current_view==self.state.get("revision_id") else "disabled"])
+        self.review_ui.retry_button.state(["!disabled" if enabled and not retry_problem and self.retry_model.get() in options
+                                          and self.current_view==self.state.get("revision_id") else "disabled"])
         if malformed:
             why="음원 안에서 30초 이하의 구간을 분:초.밀리초로 입력하세요." + ("  "+why if c and why else "")
         if not why and (self.busy or self.processing): why="현재 작업이 끝난 뒤 반영할 수 있습니다."
@@ -353,7 +376,7 @@ class Desktop:
             try:
                 cmd=[str(Path(sys.executable).with_name("python.exe")),str(APP/"cli.py"),command,"-"]
                 options=dict(input=json.dumps(args).encode(),creationflags=subprocess.CREATE_NO_WINDOW)
-                if command in ("transcribe","resume","retry-segment"):
+                if command in ("transcribe","resume","retry-cpu","retry-segment"):
                     # The CLI can finish writing even if the desktop closes while a worker runs.
                     with tempfile.TemporaryFile() as out,tempfile.TemporaryFile() as err:
                         proc=subprocess.run(cmd,stdout=out,stderr=err,**options)
@@ -414,6 +437,7 @@ class Desktop:
 
     def ready(self,reply):
         available=self.update_inventory(reply)
+        self.devices.refresh()
         self.message.set("파일을 선택하세요." if available else "실행 가능한 모델이 없습니다. 작업책상의 검증 환경을 확인하세요.")
 
     def blocked(self):
@@ -460,7 +484,8 @@ class Desktop:
 
     def settings(self):
         return dict(model=MODELS[self.model.get()],language=LANG[self.language.get()],align="word" if self.align.get() else "off",
-                    speakers=SPEAKERS[self.speakers.get()],export=[k for k,v in self.formats.items() if v.get()])
+                    speakers=SPEAKERS[self.speakers.get()],export=[k for k,v in self.formats.items() if v.get()],
+                    **{k:v for k,v in self.devices.settings().items() if v!="cpu"})
 
     def settings_dialog(self):
         if self.blocked(): return
@@ -498,9 +523,9 @@ class Desktop:
         fmt=tk.Frame(f,bg=PANEL); fmt.grid(row=5,columnspan=2,sticky="w")
         for k,v in self.formats.items():
             ttk.Checkbutton(fmt,text=k.upper(),style="Home.TCheckbutton",variable=v).pack(side="left")
-        spec=self.cap["settings"]
-        fixed=f"CPU · {spec['compute_type']['default']} · 스레드 {spec['threads']['default']}개"
-        self.home.label(f,fixed,13,color=MUTED).grid(row=6,columnspan=2,sticky="w",pady=(6,12))
+        device_options=aux.frame(f)
+        device_options.grid(row=6,columnspan=2,sticky="ew",pady=(6,12))
+        self.devices.advanced(device_options)
         tk.Frame(f,bg=LINE,height=1).grid(row=7,columnspan=2,sticky="ew")
         self.home.label(f,"저장한 프리셋",14,True).grid(row=8,columnspan=2,sticky="w",pady=(10,0))
         presets={f"{p['name']} · {p['version']}판":p for p in reply["presets"]}
@@ -523,12 +548,16 @@ class Desktop:
             if (s.get("speakers")!="off" and not speaker_ok) or not set(s.get("export",[])).issubset(self.formats):
                 messagebox.showerror("프리셋","저장한 화자 분리 또는 출력 설정을 확인하세요.",parent=win)
                 return
+            if any(s.get(key,"cpu") not in RETRY_DEVICES.values() for key in ("device","align_device","speakers_device")):
+                messagebox.showerror("프리셋","저장한 연산 장치 값을 확인하세요.",parent=win)
+                return
             # The server validates saved values again on use.
             for var,options,field in [(self.model,MODELS,"model"),(self.language,LANG,"language"),(self.speakers,SPEAKERS,"speakers")]:
                 if s[field] not in options.values():
                     messagebox.showerror("프리셋",f"현재 지원하지 않는 값: {field} = {s[field]}",parent=win)
                     return
                 var.set(next(label for label,value in options.items() if value==s[field]))
+            self.load_devices(s)
             self.align.set(s["align"]=="word")
             for k,v in self.formats.items(): v.set(k in s["export"])
             self.preset={k:p[k] for k in ("name","version")}
@@ -559,6 +588,13 @@ class Desktop:
             self.message.set("파일과 사용할 오디오 트랙을 먼저 선택하세요.")
             return
         settings=self.settings()
+        if self.preset:
+            # Explicit CPU choices must also override saved GPU settings.
+            settings.update(self.devices.settings())
+        problem=self.devices.validate(settings)
+        if problem:
+            self.message.set(problem)
+            return
         if len(self.media["tracks"])>1: settings["audio_track"]=self.tracks[self.track.get()]
         req=dict(input=self.media["path"],settings=settings,job_id=str(uuid4()))
         if self.preset: req["preset"]=self.preset
@@ -572,6 +608,10 @@ class Desktop:
         from time import monotonic
         self.started_at=monotonic()
         self.monitor_only=False
+        self.monitored_job=self.job
+        if cmd=="retry-cpu" and req["stage"]=="transcribe":
+            from jobs import cpu_retry_job_id
+            self.monitored_job=cpu_retry_job_id(self.state["attempt_id"])
         self.message.set("실행 준비 중")
         self.async_call(cmd,req,self.finished)
 
@@ -597,10 +637,11 @@ class Desktop:
     def poll(self):
         if self.processing and not self.polling and self.job:
             self.polling=True
-            job=self.job
+            job=self.monitored_job
             def update(reply):
                 self.polling=False
-                if self.processing and self.job==job and reply.get("effective_settings"):
+                if self.processing and self.monitored_job==job and reply.get("effective_settings"):
+                    self.job=job
                     self.state=reply
                     if reply["status"]=="running":
                         self.message.set("취소 요청 처리 중" if reply.get("cancel_requested") else STAGE.get(reply["stage"],reply["stage"])+" 중")
@@ -626,6 +667,54 @@ class Desktop:
             if self.processing and self.state.get("attempt_id")==attempt:
                 self.message.set(reply["error"]["message"] if reply.get("error") else "취소 요청 전달")
         self.async_call("cancel",dict(job_id=self.job,attempt_id=attempt),ack)
+
+    def load_devices(self,settings):
+        for key in ("device","align_device","speakers_device"):
+            getattr(self,key).set(settings.get(key,"cpu"))
+
+    def cpu_recovery_stages(self):
+        state=self.state
+        status=state.get("status")
+        if status not in ("partial","failed","interrupted","cancelled"):
+            return []
+        settings=state.get("effective_settings",{})
+        if (status in ("failed","interrupted") and state.get("stage")=="transcribe"
+                and settings.get("device") in ("amd-rocm","nvidia-cuda")):
+            return ["transcribe"]
+        if not state.get("revision_id") or state.get("edit_requests"):
+            return []
+        return [stage for stage in ("align","speakers")
+                if settings.get(stage+"_device") in ("amd-rocm","nvidia-cuda")
+                and stage not in state.get("checkpoints",{})
+                and (state.get("optional_stages",{}).get(stage,{}).get("status")=="failed"
+                     or (status in ("interrupted","cancelled") and state.get("stage")==stage))]
+
+    def cpu_recovery(self):
+        if self.blocked(): return
+        stages=self.cpu_recovery_stages()
+        if not stages: return
+        job=self.job
+        win,body=aux.dialog(self.home,"CPU로 재시도")
+        def choose(stage):
+            if self.job!=job or self.blocked() or stage not in self.cpu_recovery_stages(): return
+            req=dict(job_id=job,stage=stage)
+            if not Path(self.state["source"]["path"]).is_file():
+                path=filedialog.askopenfilename(parent=win,title="이동한 원음 선택")
+                if not path: return
+                req["input"]=path
+            win.destroy()
+            self.show_home()
+            self.process("retry-cpu",req)
+        for stage in stages:
+            err=(self.state.get("optional_stages",{}).get(stage,{}).get("error") or self.state.get("error") or {})
+            text=("원래 작업과 오류를 보존하고 같은 모델로 새 CPU 전사 작업을 만듭니다." if stage=="transcribe"
+                  else "완료한 전사판을 보존하고 선택한 단계만 CPU에서 실행합니다.")
+            self.home.label(body,STAGE[stage],15,True).pack(anchor="w")
+            self.home.label(body,err.get("message") or STATUS[self.state["status"]],13,color=WARNING,wraplength=self.home.px(420),justify="left").pack(anchor="w")
+            self.home.label(body,text,13,wraplength=self.home.px(420),justify="left").pack(anchor="w",pady=(4,8))
+            aux.button(body,STAGE[stage]+" CPU 재시도",lambda s=stage:choose(s)).pack(anchor="e",pady=(0,8))
+        aux.button(body,"닫기",win.destroy).pack(anchor="e")
+        finish_dialog(win,self.root)
 
     def resume(self):
         if self.blocked(): return
@@ -675,6 +764,8 @@ class Desktop:
         settings={"language":"ko","align":"off","speakers":"off"} | state["effective_settings"]
         for var,options,field in [(self.model,MODELS,"model"),(self.language,LANG,"language"),(self.speakers,SPEAKERS,"speakers")]:
             var.set(next(k for k,v in options.items() if v==settings[field]))
+        self.load_devices(settings)
+        self.retry_device.set(next((k for k,v in RETRY_DEVICES.items() if v==settings.get("device","cpu")),"CPU"))
         self.retry_model.set(self.model.get())
         self.align.set(settings["align"]=="word")
         for name,var in self.formats.items(): var.set(name in settings["export"])
@@ -693,6 +784,7 @@ class Desktop:
         self.describe()
         if state["status"]=="running":
             self.monitor_only=True
+            self.monitored_job=self.job
             self.processing=True
         elif state.get("revision_id"):
             self.view(state["revision_id"])
@@ -899,10 +991,15 @@ class Desktop:
             if not (self.cap or {}).get("models",{}).get(MODELS.get(self.retry_model.get()),{}).get("ready"):
                 self.message.set("선택한 재전사 모델을 사용할 수 없습니다.")
                 return
+            device=RETRY_DEVICES[self.retry_device.get()]
+            problem=self.devices.validate(dict(device=device,model=MODELS[self.retry_model.get()],align="off",speakers="off"))
+            if problem:
+                self.message.set(problem)
+                return
             self.retry_error_log=None
             self.retry_attempt=str(uuid4())
             req=dict(job_id=self.job,expected_revision_id=self.current_view,candidate_id=str(uuid4()),attempt_id=self.retry_attempt,
-                     model=MODELS[self.retry_model.get()],vad="on" if self.vad.get() else "off",**span)
+                     model=MODELS[self.retry_model.get()],device=device,vad="on" if self.vad.get() else "off",**span)
             self.busy=True
             self.message.set("선택 구간 재전사 중")
             def finish(reply):
@@ -963,7 +1060,9 @@ class Desktop:
             label.configure(text=heading)
             put_text(text,content)
         put_text(self.review_ui.context,"앞  "+(before or "없음")+"\n뒤  "+(after or "없음"))
-        self.review_ui.conditions.configure(text=f"{req['model']}  ·  음성 감지 "+("켬" if req["vad"]=="on" else "끔"))
+        execution=c.get("execution",{})
+        device=(execution.get("physical_device") or {}).get("name") or execution.get("actual_device") or "장치 기록 없음"
+        self.review_ui.conditions.configure(text=f"{req['model']}  ·  {device}  ·  음성 감지 "+("켬" if req["vad"]=="on" else "끔"))
         self.compare.configure(state="normal")
         self.compare.delete("1.0","end")
         for heading,body in [rows[2],*rows[5:]]:

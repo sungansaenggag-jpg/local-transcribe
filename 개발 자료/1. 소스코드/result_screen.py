@@ -127,7 +127,9 @@ class ResultScreen(tk.Frame):
             right.grid(row=int(narrow),column=0 if narrow else 1,sticky="e",pady=(self.px(4) if narrow else 0,0))
         actions.columnconfigure(0,weight=1)
         actions.bind("<Configure>",actions_width)
+        self.btn(header,"실행 장치",self.execution_dialog).pack(side="right",before=self.filename,padx=(0,self.px(4)))
         self.btn(left,"품질 검토",lambda:self.advanced(1)).pack(side="left",padx=self.px(5))
+        self.cpu_button=self.btn(left,"CPU로 재시도…",app.cpu_recovery)
         self.log_button=self.btn(left,"오류 로그 열기",app.open_error_log)
         self.resume_button = self.btn(left,"이어서 실행",app.resume)
         ttk.Button(right,text="결과 저장",command=self.save_dialog,style="Aux.Primary.TButton").pack(side="right")
@@ -157,10 +159,48 @@ class ResultScreen(tk.Frame):
             self.resume_button.pack(side="left")
         else:
             self.resume_button.pack_forget()
+        if a.cpu_recovery_stages():self.cpu_button.pack(side="left")
+        else:self.cpu_button.pack_forget()
         if a.state.get("error") and a.log_path():self.log_button.pack(side="left")
         else:self.log_button.pack_forget()
         self.entries = timeline(segments,a.issues if self.warnings.get() else [])
         self.render_page(0)
+
+    def execution_dialog(self):
+        # Read evidence from the open, verified revision including historical views.
+        records=self.app.result.get("stage_execution",{})
+        labels={"transcribe":"전사","align":"시간 정렬","speakers":"화자 분리"}
+        devices={"cpu":"CPU","amd-rocm":"AMD","nvidia-cuda":"NVIDIA"}
+        win,body=aux.dialog(self.ui,"이 판의 실제 실행 장치")
+        for stage,title in labels.items():
+            record=records.get(stage)
+            if not record: continue
+            self.ui.label(body,title,15,True).pack(anchor="w",pady=(6,2))
+            card=record.get("physical_device") or {}
+            actual=record.get("actual_device")
+            text=card.get("name") or devices.get(actual,actual) or "기록 없음"
+            if card.get("index") is not None:
+                text+=f"  ·  장치 {card['index']}"
+            self.ui.label(body,text,14).pack(anchor="w")
+            backend=record.get("backend")
+            backend={"amd-rocm":"AMD ROCm","torch-rocm":"AMD ROCm",
+                     "nvidia-cuda":"NVIDIA CUDA","torch-cuda":"NVIDIA CUDA",
+                     "cpu":"CPU","torch-cpu":"CPU"}.get(backend,backend)
+            precision=record.get("actual_precision")
+            precision={"float16":"FP16","torch.float16":"FP16","float32":"FP32",
+                       "torch.float32":"FP32","int8_float32":"INT8/FP32"}.get(precision,precision)
+            detail="  ·  ".join(x for x in (backend,precision) if x)
+            requested=record.get("requested_device")
+            if requested:
+                detail+="  ·  요청 "+devices.get(requested,requested)
+            if record.get("cpu_fallback"):
+                why=(record.get("fallback_from") or {}).get("reason")
+                detail+="  ·  CPU 재시도"+(f" ({why})" if why else "")
+            self.ui.label(body,detail,13,color=MUTED,wraplength=self.px(420),justify="left").pack(anchor="w")
+        if not any(records.get(stage) for stage in labels):
+            self.ui.label(body,"이 결과판에는 실제 실행 장치 기록이 없습니다.",14).pack(anchor="w")
+        aux.button(body,"닫기",win.destroy).pack(anchor="e",pady=(10,0))
+        finish_dialog(win,self.app.root)
 
     def filter_warnings(self):
         self.player.draw_markers()

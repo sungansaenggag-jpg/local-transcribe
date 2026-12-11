@@ -28,13 +28,16 @@ def label_segments(frame, segments):
     return labeled
 
 
-def diarize_audio(samples, base, settings):
+def diarize_audio(samples, base, settings, gpu=None):
     import torch
     from whisperx.diarize import DiarizationPipeline
 
     require_files(speaker_assets())
     torch.set_num_threads(settings["threads"])
-    model = DiarizationPipeline(model_name=str(SPEAKER_FOLDER), device="cpu")
+    model = DiarizationPipeline(model_name=str(SPEAKER_FOLDER), device=gpu.device if gpu else "cpu")
+    if gpu:
+        gpu.observe(model.model._segmentation.model, "segmentation")
+        gpu.observe(model.model._embedding.model_, "embedding")
     count = 2 if settings["speakers"] == 2 else None
     frame = model(samples, min_speakers=count, max_speakers=count)
     turns = []
@@ -44,6 +47,10 @@ def diarize_audio(samples, base, settings):
         if start < end:
             turns.append(dict(start_ms=start, end_ms=end, speaker=row.speaker))
     versions = json.loads((BASE / "결과/검증 부품 기록.json").read_bytes())
-    return dict(segments=label_segments(frame, base["segments"]), speaker_turns=turns,
+    from compute_worker import torch_info
+    model_ref = SPEAKER_FOLDER.name, versions[SPEAKER_FOLDER.name]["revision"]
+    execution = gpu.record(*model_ref) if gpu else torch_info(next(model.model._segmentation.model.parameters()), *model_ref)
+    execution["precision_source"] = "segmentation_model_parameter"
+    return dict(stage_execution={"speakers":execution},segments=label_segments(frame, base["segments"]), speaker_turns=turns,
                 speaker_model=SPEAKER_FOLDER.name, speaker_revision=versions[SPEAKER_FOLDER.name]["revision"],
                 speaker_assignment="largest_total_overlap")

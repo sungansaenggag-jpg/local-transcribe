@@ -1,0 +1,145 @@
+{
+  "product": "a50741c",
+  "approved": "47857d3",
+  "target": "Windows x64",
+  "physical_nvidia_inference_runs": 0,
+  "automatic_tests": 61,
+  "installed_parts": {
+    "fresh_env": {
+      "files": 31077,
+      "bytes": 8103593290
+    },
+    "versions": {
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "ctranslate2": "4.6.0",
+      "faster-whisper": "1.2.0",
+      "whisperx": "3.8.7rc1",
+      "pyannote.audio": "4.0.4",
+      "torchcodec": "0.7.0",
+      "transformers": "4.57.6"
+    },
+    "product_prepare": true,
+    "torch_cudnn_numeric": 91002,
+    "cuda_build": "12.8",
+    "hip_build": null,
+    "torch_cuda_available": false,
+    "torch_cuda_devices": 0,
+    "loaded_native": {
+      "cudart64_12.dll": "Lib/site-packages/torch/lib/cudart64_12.dll",
+      "cublasLt64_12.dll": "Lib/site-packages/torch/lib/cublasLt64_12.dll",
+      "cublas64_12.dll": "Lib/site-packages/torch/lib/cublas64_12.dll",
+      "cudnn64_9.dll": "Lib/site-packages/torch/lib/cudnn64_9.dll",
+      "cudnn_ops64_9.dll": "Lib/site-packages/torch/lib/cudnn_ops64_9.dll",
+      "cudnn_graph64_9.dll": "Lib/site-packages/torch/lib/cudnn_graph64_9.dll",
+      "cudnn_cnn64_9.dll": "Lib/site-packages/torch/lib/cudnn_cnn64_9.dll",
+      "cudnn_adv64_9.dll": "Lib/site-packages/torch/lib/cudnn_adv64_9.dll",
+      "cudnn_engines_precompiled64_9.dll": "Lib/site-packages/torch/lib/cudnn_engines_precompiled64_9.dll",
+      "cudnn_engines_runtime_compiled64_9.dll": "Lib/site-packages/torch/lib/cudnn_engines_runtime_compiled64_9.dll",
+      "cudnn_heuristic64_9.dll": "Lib/site-packages/torch/lib/cudnn_heuristic64_9.dll"
+    },
+    "cudnn_runtime_numeric": 91002,
+    "cublas_runtime_version": "12.8.4",
+    "cuda_runtime_call_status": 0,
+    "cuda_runtime_numeric": 12080,
+    "ct2_cuda_devices": 0,
+    "ct2_bound_cudnn": "Lib/site-packages/torch/lib/cudnn64_9.dll",
+    "python": "3.13.13",
+    "asr_alignment_diarization_imports": true
+  },
+  "worker_probe": {
+    "packages": {
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "ctranslate2": "4.6.0",
+      "faster-whisper": "1.2.0",
+      "whisperx": "3.8.7rc1",
+      "pyannote.audio": "4.0.4",
+      "transformers": "4.57.6",
+      "torchcodec": "0.7.0",
+      "cuda": "12.8",
+      "cudnn": "91002",
+      "cuda_runtime": "12080",
+      "cuda_driver_api": "0"
+    },
+    "cards": [],
+    "ct2_cuda_count": 0,
+    "torch_cuda_is_available": false,
+    "verified_native_files": 15
+  },
+  "hardware_gate": {
+    "completed": false,
+    "reason": "GPU_DEVICE_INVALID"
+  },
+  "tested_models": {
+    "turbo": {
+      "ready": false,
+      "code": "GPU_DEVICE_INVALID",
+      "reason": "Windows에서 NVIDIA 드라이버를 찾지 못했습니다."
+    },
+    "large-v3": {
+      "ready": false,
+      "code": "GPU_DEVICE_INVALID",
+      "reason": "Windows에서 NVIDIA 드라이버를 찾지 못했습니다."
+    }
+  },
+  "cpu_recovery": {
+    "asr_model": "large-v3",
+    "original_failure": "GPU_COMPONENT_MISSING",
+    "stage_record": {
+      "requested_device": "nvidia-cuda",
+      "actual_device": "cpu",
+      "backend": "cpu",
+      "physical_device": null,
+      "requested_precision": "float16",
+      "actual_precision": "int8_float32",
+      "model": "large-v3",
+      "model_revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+      "versions": {
+        "whisperx": "3.8.7rc1",
+        "faster-whisper": "1.2.0",
+        "ctranslate2": "4.6.0",
+        "torch": "2.8.0+cpu"
+      },
+      "cpu_fallback": true,
+      "fallback_from": {
+        "job_id": "003dc51d-a389-447a-b78d-cfba44d7fb42",
+        "attempt_id": "78f7e437-7d2f-4b88-a371-6e2b9791641e",
+        "input_sha256": "7835bd6ffb54ce38a2a9bcde3905ba424faed94d50a474f21a9cbe9209b869df",
+        "requested_device": "nvidia-cuda",
+        "reason": "GPU_COMPONENT_MISSING"
+      }
+    },
+    "retained_source_job": true,
+    "new_job": true,
+    "align": "cpu"
+  },
+  "regression": {
+    "old_cpu_revision_reopened": true,
+    "amd_full_segments_and_speaker_turns_equal": true,
+    "amd_partial_precision": "float16"
+  },
+  "local_evidence_sha256": {
+    "installed-stack.json": "f1f481e1744a2136b409f83182d269898ab327e36dff4b79e64c3a764aba188c",
+    "cuda-linkage.json": "5149e5e576e020650bd3fdd968e8cd3733c89e360cd4795a05225c97f54d3b22",
+    "cuda-install.log": "7cc910e78a06405427045c30807dcfeff1c519200ba7cbda3fd7d653151a6939",
+    "final-regression.log": "9f1c41585ef6677f71e07e5c0defdaa14ad56f55980fddd346cea1ed5759edee",
+    "failed-large.json": "08013ef0e1259165caa99937682274c13c4f58f117c44f487d8a582f7d55cebd",
+    "cpu-large.json": "b939776ae406b4ed66034e0c0966bea5f8ec981ca5d1f92bfd0080c87ae2fd99",
+    "old-view.json": "f92c9133aa3ea1094f6df9bd3c19ccc788cdca94fef2a04f8b1b0dbdd88c07f8",
+    "amd-partial.json": "78c999accd4fbd0a87d39205d6bae77540f70f5b3bdc6e5c2f1e1b837ae1b79a",
+    "final-amd-probe.json": "f75d70313687437ae221a620e318a8683f227a3f8799d19eff5351d0d6fb6d9b",
+    "hardware-gate-no-card/cuda-verification.json": "b6dd09f3de2a3abb87e810fd268e7320f539424edf5c82002d4d0810c023302b",
+    "검증/CPU 복구/cuda-verification.json": "7d0ce18aedbdbf8a741c1cc79c0fc897119021bab0b92a38e686f13a59140bae",
+    "cuda-native-negative.json": "bfa8460fd85be4846e6557c495f551eeed0a98db66b4a4642f6ecbaf4ddbdae8"
+  },
+  "native_diagnostic": {
+    "ready": false,
+    "step": "device",
+    "devices": [],
+    "verified_model_files": 9,
+    "verified_native_files": 15
+  }
+}

@@ -7,16 +7,17 @@ import subprocess
 import sys
 
 APP = Path(__file__).resolve().parent
-BASE = APP.parent / "검증"
+BASE = Path(os.environ.get("LOCAL_TRANSCRIBE_COMPONENTS", APP.parent / "검증")).resolve()
 MODELS = BASE / "검증용 부품" / "2. 음성 인식 모델"
 FOLDERS = {"turbo": "faster-whisper-large-v3-turbo", "large-v3": "faster-whisper-large-v3"}
-RUNS = APP / "runs"
+RUNS = Path(os.environ.get("LOCAL_TRANSCRIBE_RUNS", APP / "runs")).resolve()
 FORMATS = ["txt", "md", "srt"]
-THREADS = min(4, os.process_cpu_count() or 1)
+THREADS = min(4, getattr(os, "process_cpu_count", os.cpu_count)() or 1)
 DEFAULTS = dict(model="turbo", export=FORMATS, language="ko", device="cpu",
                 compute_type="int8", threads=THREADS, batch_size=1, beam_size=5,
                 vad_method="pyannote", vad_onset=0.5, vad_offset=0.363,
-                chunk_size=30, audio_track="auto", align="off", speakers="off")
+                chunk_size=30, audio_track="auto", align="off", speakers="off",
+                align_device="cpu", speakers_device="cpu")
 PINS = {"whisperx": "3.8.7rc1", "torch": "2.8.0+cpu", "torchaudio": "2.8.0+cpu",
         "ctranslate2": "4.6.0", "faster-whisper": "1.2.0", "pyannote.audio": "4.0.4",
         "torchcodec": "0.7.0", "transformers": "4.57.6"}
@@ -124,7 +125,12 @@ def schema():
                            else "requires local alignment model for requested language and punkt_tab" if key == "align"
                            else "requires local Community-1; independent of alignment" if key == "speakers"
                            else "installed local model" if key == "model" else "fixed")
+    for stage in ("align", "speakers"):
+        result[stage+"_device"].update(allowed=["cpu", "amd-rocm", "nvidia-cuda"], editable=True, stage=stage,
+            verification="CPU and RX7900XTX validated; NVIDIA physical-stage trial pending", constraint="Used when the stage is enabled; independent ROCm or CUDA PyTorch environment")
     result["audio_track"].update(type=["string","integer"],editable=True,allowed_from="probe.tracks",verification="stage4_cpu")
+    result["device"].update(allowed=["cpu","amd-rocm","nvidia-cuda"], editable=True, constraint="AMD Turbo FP16; NVIDIA Turbo or Large-v3 FP16 after per-model inference diagnostic")
+    result["compute_type"].update(allowed=["int8","float16"], constraint="cpu: int8, GPU: float16")
     return result
 
 
@@ -144,7 +150,12 @@ def resolve(request):
         if not valid:
             raise Problem("UNSUPPORTED_OPTION", "허용 설정과 값을 확인하세요.",
                           field=key, rejected=value, allowed=rule["allowed"] if rule else [])
-    return DEFAULTS | request
+    settings = DEFAULTS | request
+    expected = "float16" if settings["device"] != "cpu" else "int8"
+    if request.get("compute_type", expected) != expected or (
+            settings["device"] == "amd-rocm" and settings["model"] != "turbo"):
+        raise Problem("UNSUPPORTED_OPTION", "CPU는 INT8, GPU는 FP16이며 AMD 전사는 Turbo만 지원합니다.")
+    return settings | {"compute_type": expected}
 
 
 def capabilities(args):
@@ -154,16 +165,27 @@ def capabilities(args):
     env = environment()
     nonbatched = args.get("engine_id") == "faster-whisper" or args.get("execution_path") == "nonbatched"
     engine, path = ("faster-whisper","nonbatched") if nonbatched else ("whisperx","batch")
-    for key, supported in (("engine_id", engine), ("execution_path", path), ("device", "cpu")):
+    selected = args.get("device","cpu")
+    if selected not in ("cpu","amd-rocm","nvidia-cuda"):
+        raise Problem("UNSUPPORTED_OPTION","등록된 연산 장치를 선택하세요.",field="device",allowed=["cpu","amd-rocm","nvidia-cuda"])
+    for key, supported in (("engine_id", engine), ("execution_path", path)):
         if key in args and args[key] != supported:
             raise Problem("UNSUPPORTED_OPTION", "등록된 실행 경로를 선택하세요.", field=key,
                           rejected=args[key], allowed=[supported])
     models = [resolve({"model": args["model"]})["model"]] if "model" in args else list(FOLDERS)
+    gpu = None
+    if selected != "cpu":
+        from compute import backend_status
+        if "model" in args:
+            resolve({"device":selected,"model":args["model"]})
+        if selected == "amd-rocm":
+            models = ["turbo"]
     available = {}
     for key in models:
         try:
             ensure_ready(env, key)
-            available[key] = {"ready": True}
+            gpu = backend_status(selected, key) if selected != "cpu" else None
+            available[key] = {"ready": True} if gpu is None else {"ready":gpu["ready"],"diagnostic":gpu}
         except Problem as exc:
             available[key] = {"ready": False, "reason": exc.info}
     settings = schema() if not nonbatched else dict(
@@ -174,8 +196,11 @@ def capabilities(args):
         compute_type=dict(default="int8", editable=False), threads=dict(default_from="job.threads", editable=False),
         beam_size=dict(default=5, editable=False), temperature=dict(default=0, editable=False),
         condition_on_previous_text=dict(default=False, editable=False), word_timestamps=dict(default=True, editable=False))
+    if selected != "cpu":
+        settings["model"].update(allowed=["turbo"] if selected == "amd-rocm" else list(FOLDERS))
+        settings["compute_type"].update(default="float16",allowed=["float16"],editable=False)
     return dict(schema_version="4", settings_schema_version="1" if nonbatched else "3",
-                engine_id=engine, execution_path=path, device="cpu",
+                engine_id=engine, execution_path=path, device=selected, compute_tools=["compute-status","devices","execution-info","retry-cpu"],
                 settings=settings, models=available, optional_features=optional_inventory(), environment=env,
                 desktop_tools=["probe","list-jobs","view","preview","reconnect-source","presets","save-preset","cancel","resume"],
                 quality_tools=dict(commands=["review","retry-segment","apply-candidate","restore-revision"],

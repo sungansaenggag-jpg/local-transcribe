@@ -11,6 +11,10 @@
 # Local credentials, runtime, model caches and generated jobs at any depth
 .env
 .env.*
+.envrc
+.netrc
+_netrc
+.pypirc
 *.pem
 *.key
 *.pfx
@@ -18,6 +22,20 @@
 *.log
 .venv/
 venv/
+.venv-*/
+gpu-wheels/
+cuda-wheels/
+*.nupkg
+*.whl.part
+공급 원본/
+*.tar.gz
+*.zip
+*.dll
+*.pyd
+python.exe
+pythonw.exe
+job.json
+presets.json
 __pycache__/
 *.pyc
 models/
@@ -38,6 +56,7 @@ checks/
 /완성품/프로그램/*.txt
 /완성품/프로그램/*.json
 !/완성품/프로그램/asset-sha256.json
+!/완성품/프로그램/whisperx-stage-source.json
 
 # Recordings and video; allow the six archived, provenance-checked fixtures by name.
 *.[wW][aA][vV]

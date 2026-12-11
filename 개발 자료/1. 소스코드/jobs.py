@@ -2,14 +2,13 @@ from contextlib import ExitStack
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 import time
 from uuid import UUID, uuid4
 
 from audio_input import decode, inspect_audio, media_offset
-from execution import Cancelled, attempt_marker, check_cancel, contain_process_tree, run_child
+from execution import Cancelled, attempt_marker, check_cancel, contain_process_tree
 from locking import locked
 from job_artifacts import conflict, job_entry, ordinary, paths, read_record, verified, verified_json
 from outputs import checksum, export_revision, json_bytes, publish
@@ -110,18 +109,20 @@ def checkpoint(folder, state, result, stage):
          notice=notice)
 
 
-def run_worker(folder, state, stage, audio, raw):
+def run_worker(folder, state, stage, audio, raw, fallback=None):
     check_cancel()
     save(folder, state, stage=stage)
     print(f"{state['job_id']}  {stage}", file=sys.stderr, flush=True)
+    settings = state["effective_settings"]
+    if fallback:
+        settings = settings | {stage+"_device": "cpu"}
     command = [sys.executable, str(APP / "worker.py"), str(audio), str(raw),
-               json.dumps(state["effective_settings"])]
+               json.dumps(settings)]
     if stage != "transcribe":
         command += [stage, state["files"]["json"]]
     with job_entry(folder / "engine.log").open("ab") as log:
-        proc = run_child(command, stdout=log, stderr=subprocess.STDOUT)
-    if proc.returncode:
-        raise Problem("WORKER_FAILED", f"{stage} 실행 실패. 작업의 engine.log를 확인하세요.", 3)
+        from compute import launch
+        launch(folder, command, settings, stage, raw, log)
     try:
         payload = read_json(raw)
         if not isinstance(payload["segments"], list) or not all(
@@ -129,10 +130,19 @@ def run_worker(folder, state, stage, audio, raw):
             raise ValueError("invalid worker output")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise Problem("WORKER_FAILED", f"{stage} 결과 파일을 읽지 못했습니다.", 3) from exc
+    if fallback:
+        record = payload["stage_execution"][stage]
+        record.update(requested_device=fallback["requested_device"], requested_precision="float32",
+                      cpu_fallback=True, fallback_from=fallback)
+    if state.get("fallback_from"):
+        for record in payload.get("stage_execution",{}).values():
+            if stage == "transcribe":
+                record.update(requested_device=state["fallback_from"]["requested_device"], requested_precision="float16",
+                              cpu_fallback=True, fallback_from=state["fallback_from"])
     return payload
 
 
-def optional_stages(folder, state, audio, result, tmp):
+def optional_stages(folder, state, audio, result, tmp, fallback=None):
     from local_models import stage_assets, require_files
 
     settings = state["effective_settings"]
@@ -148,13 +158,18 @@ def optional_stages(folder, state, audio, result, tmp):
             stages[stage] = dict(status="off")
         elif stage == "align" and not result["segments"]:
             stages[stage] = dict(status="skipped", reason="NO_TRANSCRIPT")
+        elif fallback and fallback["stage"] != stage:
+            previous = stages.get(stage, {})
+            errors.append(previous.get("error") or dict(stage=stage, code="STAGE_PENDING",
+                          message="남은 단계는 resume으로 이어서 실행하세요.", retryable=True))
         else:
             try:
                 require_files(stage_assets(stage, settings["language"]))
-                changes = run_worker(folder, state, stage, audio, tmp / f"{stage}.json")
+                changes = run_worker(folder, state, stage, audio, tmp / f"{stage}.json", fallback)
                 stages[stage] = dict(status="completed", seconds=changes.pop("worker_seconds"),
                                      peak_bytes=changes.pop("worker_peak_bytes"))
-                next_result = result | changes
+                execution = result.get("stage_execution",{}) | changes.pop("stage_execution",{})
+                next_result = result | changes | {"stage_execution":execution}
                 if stage=="align" and "speaker_turns" in result:
                     from selection import speaker_for
                     for seg in next_result["segments"]:
@@ -168,11 +183,14 @@ def optional_stages(folder, state, audio, result, tmp):
                 error = dict(stage=stage, **exc.info)
                 errors.append(error)
                 stages[stage] = dict(status="failed", error=error)
+                if exc.info["code"] == "GPU_CLEANUP_PENDING":
+                    save(folder, state, optional_stages=stages)
+                    raise
         save(folder, state, optional_stages=stages)
     return result, errors
 
 
-def run_stages(folder, state):
+def run_stages(folder, state, fallback=None):
     started = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="work-", dir=folder) as tmp:
         tmp = Path(tmp)
@@ -211,7 +229,7 @@ def run_stages(folder, state):
             if result["duration_ms"] != duration:
                 raise Problem("WORKER_FAILED", "작업 음성과 전사 결과의 길이가 다릅니다.", 3)
             checkpoint(folder, state, result, "transcribe")
-        result, errors = optional_stages(folder, state, audio, result, tmp)
+        result, errors = optional_stages(folder, state, audio, result, tmp, fallback)
     save(folder, state, stage="export")
     check_cancel()
     formats = state["effective_settings"]["export"]
@@ -228,7 +246,7 @@ def run_stages(folder, state):
     return state
 
 
-def transcribe(args):
+def transcribe(args, *, origin=None):
     explicit = args.get("settings", {})
     resolve(explicit)
     from presets import select
@@ -242,13 +260,26 @@ def transcribe(args):
         if "srt" in settings["export"] and source.get("media_offset_ms",0) is None:
             raise Problem("INVALID_INPUT","영상 시각 대응이 불명확합니다. SRT 선택을 해제하세요.")
         ensure_ready(environment(), settings["model"])
+        if settings["device"] != "cpu":
+            from compute import required_card
+            required_card(settings["device"], settings["model"])
         from local_models import stage_assets, require_files
         for stage in ("align", "speakers"):
             if settings[stage] != "off":
                 require_files(stage_assets(stage, settings["language"]))
+                if settings.get(stage+"_device") == "amd-rocm":
+                    from compute import stage_environment
+                    stage_environment()
+                elif settings.get(stage+"_device") == "nvidia-cuda":
+                    from compute import required_card
+                    required_card("nvidia-cuda", settings["model"])
         return dict(source=source, effective_settings=settings)
     digest = checksum(source["path"])
     signature = dict(source_path=source["path"], sha256=digest, track=source["track"], settings=settings)
+    if origin:
+        if digest != origin["input_sha256"]:
+            raise Problem("REQUEST_CONFLICT","GPU 작업과 원음 해시가 다릅니다.",5)
+        signature["fallback_from"] = origin
     folder = RUNS / job_id
     ordinary(RUNS)
     RUNS.mkdir(parents=True, exist_ok=True)
@@ -282,15 +313,17 @@ def register_and_run(folder, args, settings, source, signature, lifetime):
                      requested_settings=args.get("settings", {}), effective_settings=settings,
                      model_revision=model_info["revision"], environment=env, revision_id=None,
                      files={}, error=None)
+        if "fallback_from" in signature:
+            state["fallback_from"] = signature["fallback_from"]
         save(folder, state)
     return execute(folder,state)
 
 
-def execute(folder,state):
+def execute(folder,state,fallback=None):
     token = attempt_marker.set(folder/("cancel-"+state["attempt_id"]))
     try:
         contain_process_tree()
-        return run_stages(folder, state)
+        return run_stages(folder, state, fallback)
     except Cancelled:
         save(folder,state,status="cancelled",error=None)
         return state
@@ -326,15 +359,30 @@ def cancel(args):
         return state | {"cancel_requested":state["status"]=="running"}
 
 
-def resume(args):
+def resume(args, *, cpu_stage=None):
     folder = RUNS/job_uuid(args.get("job_id"))
     if not job_entry(folder).is_dir():
         raise Problem("INVALID_INPUT","작업을 찾을 수 없습니다.")
     with ExitStack() as lifetime:
         with locked(folder/".lock"):
             state = existing(folder)
+            fallback = None
+            if cpu_stage is not None:
+                previous = state.get("optional_stages", {}).get(cpu_stage, {})
+                outstanding = cpu_stage not in state.get("checkpoints", {})
+                interrupted = state["status"] in ("interrupted","cancelled") and state["stage"] == cpu_stage
+                if (state["status"] == "running" or not state.get("revision_id") or not outstanding
+                        or state["effective_settings"].get(cpu_stage+"_device") not in ("amd-rocm","nvidia-cuda")
+                        or not (previous.get("status") == "failed" or interrupted)):
+                    raise Problem("REQUEST_CONFLICT","완료되지 않은 GPU 선택 단계의 실패·중단 기록을 확인하세요.",5)
+                fallback = dict(stage=cpu_stage, attempt_id=state["attempt_id"], requested_device=state["effective_settings"][cpu_stage+"_device"],
+                                reason=(previous.get("error") or state.get("error") or {}).get("code",state["status"]),
+                                previous_error=previous.get("error") or state.get("error"))
             if state["status"] in ("running","completed"):
                 return state
+            if any(state["effective_settings"].get(k) in ("amd-rocm","nvidia-cuda") for k in ("device","align_device","speakers_device")):
+                from gpu_process import require_idle
+                require_idle(folder)
             settings = resolve(state["request"]["settings"])
             if settings!=resolve(state["effective_settings"]) or state.get("edit_requests"):
                 raise Problem("REQUEST_CONFLICT","변경된 설정이나 편집판 위에서 재개할 수 없습니다.",5)
@@ -365,5 +413,40 @@ def resume(args):
                     if versions[SPEAKER_FOLDER.name]["revision"]!=data["speaker_revision"]:
                         raise Problem("REVISION_CONFLICT","기록된 화자 모델 버전과 다릅니다.",5)
             lifetime.enter_context(locked(folder/".owner"))
-            save(folder,state,status="running",stage="decode",attempt_id=str(uuid4()),owner_pid=os.getpid(),error=None,source=source)
-        return execute(folder,state)
+            extra = {"stage_retries": [*state.get("stage_retries", []), fallback]} if fallback else {}
+            save(folder,state,**extra,status="running",stage="decode",attempt_id=str(uuid4()),owner_pid=os.getpid(),error=None,source=source)
+        return execute(folder,state,fallback)
+
+
+def cpu_retry_job_id(attempt_id):
+    from uuid import uuid5
+    return str(uuid5(UUID(attempt_id), "retry-cpu"))
+
+
+def retry_cpu(args):
+    if "stage" in args:
+        if args["stage"] not in ("align", "speakers", "transcribe"):
+            raise Problem("INVALID_INPUT", "CPU 재시도 단계를 확인하세요.")
+        if args["stage"] != "transcribe":
+            return resume(args, cpu_stage=args["stage"])
+    from gpu_process import require_idle
+    folder = RUNS/job_uuid(args.get("job_id"))
+    if not job_entry(folder).is_dir():
+        raise Problem("INVALID_INPUT","원래 GPU 작업을 확인하세요.")
+    with locked(folder/".lock"):
+        existing(folder)
+    with locked(folder/".owner",wait=False) as free:
+        if not free:
+            raise Problem("REQUEST_CONFLICT","원래 작업이 아직 실행 중입니다.",5)
+        require_idle(folder)
+        with locked(folder/".lock"):
+            state = read_record(folder)
+            error = state.get("error") or {}
+            if state["effective_settings"]["device"] not in ("amd-rocm","nvidia-cuda") or state["status"] not in ("failed","interrupted") or state["stage"] != "transcribe":
+                raise Problem("REQUEST_CONFLICT","실패한 GPU 전사 작업만 CPU로 다시 실행할 수 있습니다.",5)
+            origin = dict(job_id=folder.name, attempt_id=state["attempt_id"],input_sha256=state["input_sha256"],
+                          requested_device=state["effective_settings"]["device"], reason=error.get("code"))
+            settings = state["effective_settings"] | {"device":"cpu","compute_type":"int8"}
+            target = cpu_retry_job_id(state["attempt_id"])
+            path = args.get("input",state["source"]["path"])
+        return transcribe(dict(input=path,settings=settings,job_id=target),origin=origin)

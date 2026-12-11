@@ -109,6 +109,8 @@ def prepare(args, assets, groups, archives, wheels):
         if key in checked:
             return checked[key]
         target = cache / entry["name"]
+        if not target.resolve().is_relative_to(BASE.resolve()):
+            raise ValueError("공급 원본 경로를 확인하세요.")
         if not verified(target, entry):
             local = args.seed / "공급 원본" / entry["name"] if args.seed else None
             if local and verified(local, entry):
@@ -123,14 +125,20 @@ def prepare(args, assets, groups, archives, wheels):
     for entry in [*assets, *wheels]:
         rel = entry["path"]
         dest = BASE / rel
+        if not dest.resolve().is_relative_to(BASE.resolve()):
+            raise ValueError("공유 부품 경로가 저장소 밖을 가리킵니다: " + rel)
         if verified(dest, entry):
             counts["existing"] += 1
             continue
         local = args.seed / rel if args.seed else None
         gated = groups.get(entry.get("group"), {}).get("auth", False)
-        if gated and args.community and not (local and local.is_file()):
-            local = args.community / rel.split("pyannote-speaker-diarization-community-1/")[1]
-        if local and local.is_file():
+        if local and not verified(local, entry):
+            local = None
+        if gated and args.community and not local:
+            candidate = args.community / rel.split("pyannote-speaker-diarization-community-1/")[1]
+            if verified(candidate, entry):
+                local = candidate
+        if local:
             writer = lambda p: shutil.copyfile(local, p)
             counts["seed"] += 1
         elif "template" in entry:
@@ -176,7 +184,8 @@ def installation(assets):
         if not verified(BASE / entry["path"], entry):
             raise ValueError("누락·손상: " + entry["path"])
     process = subprocess.run([PY, "-B", "-X", "utf8", APP / "cli.py", "doctor", "-"], cwd=APP,
-                             input=b"{}", capture_output=True)
+                             input=b"{}", capture_output=True,
+                             env=os.environ | {"LOCAL_TRANSCRIBE_COMPONENTS": str(BASE), "PYTHONDONTWRITEBYTECODE":"1"})
     if process.returncode or not json.loads(process.stdout).get("ready"):
         raise ValueError("실행 진단 실패. cli.py doctor에서 모델·도구·CPU int8 지원을 확인하세요.")
     print(f"무결성 및 실행 준비 확인: 자산 {len(assets)}개, 고정 패키지 107종.")
@@ -196,13 +205,25 @@ def install(wheels):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["prepare", "install", "check", "all"])
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from profile_install import PROFILES
+    parser.add_argument("action", choices=["plan", "status", "smoke", "prepare", "install", "check", "all"])
+    parser.add_argument("--profile", choices=PROFILES, help="기본 cpu, status는 생략 시 네 환경 조회")
+    parser.add_argument("--source", type=Path, action="append", help="고정 공급 파일 또는 기존 부품 폴더. GPU는 반복 가능")
+    parser.add_argument("--target", type=Path, help="선택 GPU 환경 경로. 설치는 새 경로 또는 정상 환경만 허용")
+    parser.add_argument("--python312", type=Path, help="amd-stages용 기존 CPython 3.12.10 x64")
+    parser.add_argument("--runs", type=Path, help="status에서 이전 모델별 정밀 진단 증거를 읽을 작업 폴더")
+    parser.add_argument("--deep", action="store_true", help="status/plan에서 설치 파일 RECORD와 pip 의존성 검사")
     parser.add_argument("--seed", type=Path, help="부품 장부 상대경로와 wheels를 담은 개인 보관 폴더")
     parser.add_argument("--community", type=Path, help="승인 받아 받은 Community-1 루트")
     parser.add_argument("--offline", action="store_true", help="온라인 취득 차단")
     parser.add_argument("--hf-login", action="store_true", help="제공자 접근 승인 후 읽기 토큰을 대화식 입력")
     parser.add_argument("--archives", action="store_true", help="실행에 쓰지 않는 과거 VAD 자료도 검사/확보")
+    parser.add_argument("--pci", help="amd-asr 또는 nvidia-cuda smoke의 PCI 주소")
     args = parser.parse_args()
+    from profiles import run
+    if run(args):
+        return
     if sys.platform != "win32" or platform.machine().lower() not in ("amd64","x86_64") or sys.maxsize < 2**32 or sys.version_info[:3] != (3, 13, 13):
         raise ValueError("공식 CPython 3.13.13 Windows x64 (Tcl/Tk, pip, venv 포함)가 필요합니다.")
     manifest = load(SPEC / "assets.json")

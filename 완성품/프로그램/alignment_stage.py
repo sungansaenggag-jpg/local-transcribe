@@ -51,7 +51,7 @@ def align_segment(segment, rows, language, duration):
     return [segment | dict(asr_segment_id=segment["id"], units=matching_units(text, words, language, duration))]
 
 
-def align_audio(samples, base, settings):
+def align_audio(samples, base, settings, gpu=None):
     import nltk
     import torch
     from whisperx.alignment import align, load_align_model
@@ -63,12 +63,18 @@ def align_audio(samples, base, settings):
     torch.set_num_threads(settings["threads"])
     folder = alignment_folder(language)
     name = ALIGN_MODELS[language] if language == "en" else str(folder)
-    model, metadata = load_align_model(language, "cpu", model_name=name, model_dir=str(folder),
+    device = gpu.device if gpu else "cpu"
+    model, metadata = load_align_model(language, device, model_name=name, model_dir=str(folder),
                                        model_cache_only=True)
+    if gpu:
+        gpu.observe(model, "acoustic")
     segments = []
     for segment in base["segments"]:
         source = dict(text=segment["text"], start=segment["start_ms"]/1000, end=segment["end_ms"]/1000)
-        aligned = align([source], model, metadata, samples, "cpu", interpolate_method="nearest")
+        aligned = align([source], model, metadata, samples, device, interpolate_method="nearest")
         segments.extend(align_segment(segment, aligned["segments"], language, base["duration_ms"]))
-    return dict(segments=segments, alignment_language=language, alignment_model=ALIGN_MODELS[language],
+    from compute_worker import torch_info
+    model_ref = ALIGN_MODELS[language], alignment_version(language)
+    execution = gpu.record(*model_ref) if gpu else torch_info(next(model.parameters()), *model_ref)
+    return dict(stage_execution={"align":execution},segments=segments, alignment_language=language, alignment_model=ALIGN_MODELS[language],
                 alignment_revision=alignment_version(language), unit_type="character" if language == "ja" else "word")

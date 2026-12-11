@@ -65,6 +65,27 @@ def view(args):
     return dict(result=result,quality=review_result(result))
 
 
+def execution_info(args):
+    folder = job_folder(args.get("job_id"))
+    with locked(folder/".lock"):
+        state = existing(folder)
+        rev = args.get("revision_id", state.get("revision_id"))
+        result = revision(state, rev)
+    fields = ("requested_device", "actual_device", "physical_device", "backend",
+              "requested_precision", "actual_precision", "model", "model_revision",
+              "cpu_fallback", "fallback_reason", "gpu_forwards")
+    stages = {stage: {key: record[key] for key in fields if key in record}
+              for stage, record in result.get("stage_execution", {}).items()
+              if isinstance(record, dict)}
+    for stage, values in stages.items():
+        origin = result["stage_execution"][stage].get("fallback_from")
+        if isinstance(origin, dict):
+            values["fallback_reason"] = origin.get("reason")
+            values["fallback_from"] = {key: origin[key] for key in
+                                       ("job_id","attempt_id","requested_device","reason") if key in origin}
+    return dict(job_id=state["job_id"], revision_id=rev, stage_execution=stages)
+
+
 def preview(args):
     folder=job_folder(args.get("job_id"))
     with locked(folder/".lock"):

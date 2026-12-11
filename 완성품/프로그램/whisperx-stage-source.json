@@ -1,0 +1,14 @@
+{
+  "version": "3.8.7rc1",
+  "origin": "https://github.com/m-bain/whisperX",
+  "license": "BSD-2-Clause",
+  "modifications": "Unmodified modules from the installed CPU wheel. The isolated worker supplies the package namespace without running its initializer.",
+  "files": {
+    "audio.py": "b37154608b33369e7ca516862ef2fa0d0bd1e095fa5dd63a2a9014bf5f96ed36",
+    "utils.py": "991409c66f31c30cc5d309f4e8ce39c9415825429c1277d65d62c045caa0e5d9",
+    "schema.py": "fb6a124b00eb28a1d77c164753a80c60b66b82acc2c780d1ee988f9d2d9baf82",
+    "log_utils.py": "ee79c8cd2ed7171a13100962841ce0a27457ea7bfb4b357aa03ee8b49d899042",
+    "alignment.py": "df1e565ebe9e039c9c32f2fafff427ee1b7107bdb45699f0fe636163a62957f2",
+    "diarize.py": "489d4f9ad7419cb2aed26409c5fd8c49ae2d57cb5647c621c8d4613bed1e7f85"
+  }
+}

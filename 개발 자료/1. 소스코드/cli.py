@@ -7,7 +7,7 @@ from runtime import Problem, capabilities
 
 
 def dispatch(command, args):
-    fields = {"doctor": (), "capabilities": ("engine_id", "execution_path", "device", "model"),
+    fields = {"compute-status": ("deep",), "execution-info": ("job_id","revision_id"), "retry-cpu": ("job_id","input","stage"), "devices": ("test","pci","backend","model"), "doctor": (), "capabilities": ("engine_id", "execution_path", "device", "model"),
               "probe": ("input",), "transcribe": ("input", "settings", "job_id", "validate_only","preset"),
               "presets": (), "save-preset": ("name","settings"), "cancel": ("job_id","attempt_id"),
               "resume": ("job_id","input"), "reconnect-source": ("job_id","input","expected_path"),
@@ -15,7 +15,7 @@ def dispatch(command, args):
               "preview": ("job_id","revision_id","start_ms","end_ms"),
               "status": ("job_id",), "export": ("job_id", "revision_id", "formats"),
               "review": ("job_id", "revision_id", "candidate_id"),
-              "retry-segment": ("job_id", "expected_revision_id", "candidate_id", "start_ms", "end_ms", "model", "vad","attempt_id"),
+              "retry-segment": ("job_id", "expected_revision_id", "candidate_id", "start_ms", "end_ms", "model", "vad","attempt_id","device"),
               "apply-candidate": ("job_id", "expected_revision_id", "candidate_id"),
               "restore-revision": ("job_id", "expected_revision_id", "revision_id")}
     if command not in fields:
@@ -24,6 +24,18 @@ def dispatch(command, args):
         if key not in fields[command]:
             raise Problem("UNSUPPORTED_OPTION", "등록되지 않은 요청 필드입니다.", field=key,
                           rejected=args[key], allowed=list(fields[command]))
+    if command == "compute-status":
+        from compute_summary import summary
+        return summary(args)
+    if command == "execution-info":
+        from workspace_view import execution_info
+        return execution_info(args)
+    if command == "retry-cpu":
+        from jobs import retry_cpu
+        return retry_cpu(args)
+    if command == "devices":
+        from compute import devices
+        return devices(args)
     if command=="reconnect-source":
         from workspace_view import reconnect
         return reconnect(args)
@@ -93,7 +105,7 @@ def main():
             raise Problem("INVALID_INPUT", "요청에는 JSON 객체를 사용하세요.")
         reply["job_id"] = args.get("job_id")
         reply.update(dispatch(stage, args))
-        if stage in ("transcribe","resume") and reply["status"] in ("partial", "failed", "interrupted"):
+        if stage in ("transcribe","resume","retry-cpu") and reply["status"] in ("partial", "failed", "interrupted"):
             code = reply.get("failure_exit_code", 3)
     except Problem as exc:
         code = exc.exit_code

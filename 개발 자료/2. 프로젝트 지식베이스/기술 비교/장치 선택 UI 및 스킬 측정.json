@@ -1,0 +1,726 @@
+{
+  "gui": {
+    "method": "Actual Windows Tk widgets and product JSON CLI in an isolated installation. GPU package absence is simulated by overriding optional package paths; hardware remains present.",
+    "host": "AMD RX 7900 XTX / Windows desktop",
+    "tests": {
+      "baseline": {
+        "ready_ms": 3515.5,
+        "memory": {
+          "working_set_mib": 43.44,
+          "private_mib": 23.9
+        },
+        "heartbeat_median_ms": 20.66,
+        "heartbeat_p95_ms": 21.28,
+        "heartbeat_max_ms": 21.88,
+        "profile_installed": {},
+        "local_measurement_sha256": "5931fccacccacd1514f934c9a9a08ee2d3dd360c4285cfbecdfab2f32ee5ecb8"
+      },
+      "cpu": {
+        "ready_ms": 3984.8,
+        "memory": {
+          "working_set_mib": 43.67,
+          "private_mib": 24.19
+        },
+        "heartbeat_median_ms": 21.77,
+        "heartbeat_p95_ms": 22.12,
+        "heartbeat_max_ms": 22.14,
+        "stages": {
+          "transcribe": {
+            "actual_device": "cpu",
+            "backend": "cpu",
+            "actual_precision": "int8_float32",
+            "model": "turbo",
+            "cpu_fallback": false
+          }
+        },
+        "profile_installed": {
+          "cpu": true,
+          "amd-asr": false,
+          "amd-stages": false,
+          "nvidia-cuda": false
+        },
+        "local_measurement_sha256": "1ba68eb695a4fdf5e9d1b54d213289875ab4e85e4078bc6c7d42d04c2929cffb"
+      },
+      "asr": {
+        "ready_ms": 4081.5,
+        "memory": {
+          "working_set_mib": 43.75,
+          "private_mib": 24.38
+        },
+        "heartbeat_median_ms": 21.79,
+        "heartbeat_p95_ms": 22.14,
+        "heartbeat_max_ms": 22.17,
+        "stages": {
+          "transcribe": {
+            "actual_device": "cuda",
+            "backend": "amd-rocm",
+            "actual_precision": "float16",
+            "model": "turbo",
+            "cpu_fallback": false
+          }
+        },
+        "profile_installed": {
+          "cpu": true,
+          "amd-asr": true,
+          "amd-stages": false,
+          "nvidia-cuda": false
+        },
+        "local_measurement_sha256": "95e61ab90ec628d54b7ac32e34e8fe5a504d6e205768087dc074ebd55c6a89e0",
+        "final_status": "completed",
+        "revision_sha256": "f67680891d854ed5340dd99735d86008326c240b20d11afcf6fa8c7598dc184d",
+        "exports": [
+          "json",
+          "md",
+          "srt",
+          "txt"
+        ]
+      },
+      "stages": {
+        "ready_ms": 3915.0,
+        "memory": {
+          "working_set_mib": 43.86,
+          "private_mib": 24.43
+        },
+        "heartbeat_median_ms": 21.36,
+        "heartbeat_p95_ms": 22.01,
+        "heartbeat_max_ms": 22.1,
+        "stages": {
+          "transcribe": {
+            "actual_device": "cpu",
+            "backend": "cpu",
+            "actual_precision": "int8_float32",
+            "model": "turbo",
+            "cpu_fallback": false
+          },
+          "align": {
+            "actual_device": "cuda:0",
+            "backend": "torch-rocm",
+            "actual_precision": "torch.float32",
+            "model": "wav2vec2-large-xlsr-korean",
+            "cpu_fallback": false,
+            "gpu_forwards": {
+              "acoustic": 3
+            }
+          },
+          "speakers": {
+            "actual_device": "cuda:0",
+            "backend": "torch-rocm",
+            "actual_precision": "torch.float32",
+            "model": "pyannote-speaker-diarization-community-1",
+            "cpu_fallback": false,
+            "gpu_forwards": {
+              "segmentation": 3,
+              "embedding": 15
+            }
+          }
+        },
+        "profile_installed": {
+          "cpu": true,
+          "amd-asr": false,
+          "amd-stages": true,
+          "nvidia-cuda": false
+        },
+        "local_measurement_sha256": "a8ac50cb87240eacd946f5f89f28c7f92c85446b418eb20c709e112df5f35946",
+        "final_status": "completed",
+        "revision_sha256": "0ade8795fe44f257a2b03b9df2e175f0a968bdaa849aba1a8d340dafd58182b8",
+        "exports": [
+          "json",
+          "md",
+          "srt",
+          "txt"
+        ]
+      },
+      "full": {
+        "ready_ms": 4301.8,
+        "memory": {
+          "working_set_mib": 43.62,
+          "private_mib": 24.03
+        },
+        "heartbeat_median_ms": 20.73,
+        "heartbeat_p95_ms": 21.45,
+        "heartbeat_max_ms": 21.95,
+        "explicit_diagnostic": "실제 추론 성공",
+        "requested": {
+          "model": "turbo",
+          "language": "ko",
+          "align": "word",
+          "speakers": 2,
+          "export": [
+            "txt",
+            "md",
+            "srt"
+          ],
+          "device": "amd-rocm",
+          "align_device": "amd-rocm",
+          "speakers_device": "amd-rocm"
+        },
+        "stages": {
+          "transcribe": {
+            "actual_device": "cuda",
+            "backend": "amd-rocm",
+            "actual_precision": "float16",
+            "model": "turbo",
+            "cpu_fallback": false
+          },
+          "align": {
+            "actual_device": "cuda:0",
+            "backend": "torch-rocm",
+            "actual_precision": "torch.float32",
+            "model": "wav2vec2-large-xlsr-korean",
+            "cpu_fallback": false,
+            "gpu_forwards": {
+              "acoustic": 3
+            }
+          },
+          "speakers": {
+            "actual_device": "cuda:0",
+            "backend": "torch-rocm",
+            "actual_precision": "torch.float32",
+            "model": "pyannote-speaker-diarization-community-1",
+            "cpu_fallback": false,
+            "gpu_forwards": {
+              "segmentation": 3,
+              "embedding": 15
+            }
+          }
+        },
+        "profile_installed": {
+          "cpu": true,
+          "amd-asr": true,
+          "amd-stages": true,
+          "nvidia-cuda": true
+        },
+        "local_measurement_sha256": "9ceabe9edffb8570bc67feb89680adf3a0ddfe587ebaf0cf1a6ab41d8d07d5c3",
+        "final_status": "completed",
+        "revision_sha256": "36a838c28bae1567293d90ff25be89b2776ed0d3a9312279c57050b6ec7e28cc",
+        "exports": [
+          "json",
+          "md",
+          "srt",
+          "txt"
+        ]
+      },
+      "cancel": {
+        "ready_ms": 4205.0,
+        "memory": {
+          "working_set_mib": 44.06,
+          "private_mib": 24.68
+        },
+        "heartbeat_median_ms": 21.15,
+        "heartbeat_p95_ms": 22.26,
+        "heartbeat_max_ms": 22.85,
+        "explicit_diagnostic": "실제 추론 성공",
+        "requested": {
+          "model": "turbo",
+          "language": "ko",
+          "align": "word",
+          "speakers": 2,
+          "export": [
+            "txt",
+            "md",
+            "srt"
+          ],
+          "device": "amd-rocm",
+          "align_device": "amd-rocm",
+          "speakers_device": "amd-rocm"
+        },
+        "checkpoint_same": true,
+        "stages": {
+          "transcribe": {
+            "actual_device": "cuda",
+            "backend": "amd-rocm",
+            "actual_precision": "float16",
+            "model": "turbo",
+            "cpu_fallback": false
+          },
+          "align": {
+            "actual_device": "cuda:0",
+            "backend": "torch-rocm",
+            "actual_precision": "torch.float32",
+            "model": "wav2vec2-large-xlsr-korean",
+            "cpu_fallback": false,
+            "gpu_forwards": {
+              "acoustic": 3
+            }
+          },
+          "speakers": {
+            "actual_device": "cuda:0",
+            "backend": "torch-rocm",
+            "actual_precision": "torch.float32",
+            "model": "pyannote-speaker-diarization-community-1",
+            "cpu_fallback": false,
+            "gpu_forwards": {
+              "segmentation": 3,
+              "embedding": 15
+            }
+          }
+        },
+        "profile_installed": {
+          "cpu": true,
+          "amd-asr": true,
+          "amd-stages": true,
+          "nvidia-cuda": true
+        },
+        "local_measurement_sha256": "5044ae0d19884ecae882c313b08cf8ee0a3cccd53ceca523a18f8c5cc0c7a831",
+        "final_status": "completed",
+        "revision_sha256": "dfbfe7449411668a0c5bc8ca8c18c1c401941bc6c741c062de7a6cc649c9ab1e",
+        "exports": [
+          "json",
+          "md",
+          "srt",
+          "txt"
+        ]
+      },
+      "capture": {
+        "ready_ms": 4309.9,
+        "memory": {
+          "working_set_mib": 44.11,
+          "private_mib": 24.48
+        },
+        "heartbeat_median_ms": 21.72,
+        "heartbeat_p95_ms": 22.09,
+        "heartbeat_max_ms": 22.14,
+        "footer": " 전사 · AMD Radeon RX 7900 XTX",
+        "profile_installed": {
+          "cpu": true,
+          "amd-asr": true,
+          "amd-stages": true,
+          "nvidia-cuda": true
+        },
+        "local_measurement_sha256": "83d0d906c1d7dfed0c337724778c11708fb54a7f9769e4d09ce442c9ef1376bf"
+      },
+      "details": {
+        "ready_ms": 4314.4,
+        "memory": {
+          "working_set_mib": 43.92,
+          "private_mib": 24.54
+        },
+        "heartbeat_median_ms": 21.65,
+        "heartbeat_p95_ms": 22.1,
+        "heartbeat_max_ms": 23.25,
+        "detail_text": [
+          "전사",
+          "AMD Radeon RX 7900 XTX  ·  장치 0",
+          "AMD ROCm  ·  FP16  ·  요청 AMD",
+          "시간 정렬",
+          "AMD Radeon RX 7900 XTX  ·  장치 0",
+          "AMD ROCm  ·  FP32  ·  요청 AMD",
+          "화자 분리",
+          "AMD Radeon RX 7900 XTX  ·  장치 0",
+          "AMD ROCm  ·  FP32  ·  요청 AMD",
+          "닫기"
+        ],
+        "profile_installed": {
+          "cpu": true,
+          "amd-asr": true,
+          "amd-stages": true,
+          "nvidia-cuda": true
+        },
+        "local_measurement_sha256": "b6b3c91d19b4857910f97a643bec32ea3d9736830c1406f88f2fca8ec149042a"
+      }
+    },
+    "captures": {
+      "AMD 전체 가속 결과.png": {
+        "bytes": 36389,
+        "sha256": "8c41b58d247a317b9e35f13c52bd29cb3294e3d41130d65d68b927174fd5e5be"
+      },
+      "AMD 전체 가속 기본 화면.png": {
+        "bytes": 30035,
+        "sha256": "78649774d315478667c67270b4426db6dfe24c89f31c2e33c558dceebe8d3e81"
+      },
+      "단계별 장치 설정.png": {
+        "bytes": 24537,
+        "sha256": "84fd9e7185fb74d52bda2572d2060fe08130d6b650f19ecb2f1f1f45133758f3"
+      },
+      "실제 사용 연산 장치.png": {
+        "bytes": 13263,
+        "sha256": "fad3f82ee4cbc219c16fa44093f12fd68cf0a569a2982b32d16f9b14e188df38"
+      },
+      "연산 환경 준비 상태.png": {
+        "bytes": 35759,
+        "sha256": "b3ff82ceb378f9b19bc0bd6d1cd33eeea0fecfebd2ad8c2354603f1f71f229e7"
+      }
+    }
+  },
+  "skill": {
+    "gpu_execution": {
+      "transcribe": {
+        "requested_device": "amd-rocm",
+        "actual_device": "cuda",
+        "backend": "amd-rocm",
+        "actual_precision": "float16",
+        "requested_precision": "float16",
+        "model": "turbo",
+        "cpu_fallback": false,
+        "physical_device": {
+          "index": 0,
+          "name": "AMD Radeon RX 7900 XTX",
+          "pci": "0000:03:00.0"
+        }
+      },
+      "align": {
+        "requested_device": "amd-rocm",
+        "actual_device": "cuda:0",
+        "backend": "torch-rocm",
+        "actual_precision": "torch.float32",
+        "requested_precision": "float32",
+        "model": "wav2vec2-large-xlsr-korean",
+        "cpu_fallback": false,
+        "gpu_forwards": {
+          "acoustic": 3
+        },
+        "physical_device": {
+          "index": 0,
+          "name": "AMD Radeon RX 7900 XTX",
+          "pci": "0000:03:00.0"
+        }
+      },
+      "speakers": {
+        "requested_device": "amd-rocm",
+        "actual_device": "cuda:0",
+        "backend": "torch-rocm",
+        "actual_precision": "torch.float32",
+        "requested_precision": "float32",
+        "model": "pyannote-speaker-diarization-community-1",
+        "cpu_fallback": false,
+        "gpu_forwards": {
+          "segmentation": 3,
+          "embedding": 15
+        },
+        "physical_device": {
+          "index": 0,
+          "name": "AMD Radeon RX 7900 XTX",
+          "pci": "0000:03:00.0"
+        }
+      }
+    },
+    "candidate_execution": {
+      "requested_device": "amd-rocm",
+      "actual_device": "cuda",
+      "backend": "amd-rocm",
+      "actual_precision": "float16",
+      "requested_precision": "float16",
+      "model": "turbo",
+      "cpu_fallback": false,
+      "physical_device": {
+        "index": 0,
+        "name": "AMD Radeon RX 7900 XTX",
+        "pci": "0000:03:00.0"
+      }
+    },
+    "candidate_held_reason": [
+      "candidate_crosses_boundary"
+    ],
+    "source_revision_preserved": true,
+    "cpu_recovery": {
+      "new_job": true,
+      "stage_only_same_job": true,
+      "preserved_sha256": "072f10024570aa7eb99f0d51bbcdabc6f16db059e81a7fcc84409888b5723a28",
+      "actual_alignment": "cpu"
+    },
+    "cancel_resume": {
+      "same_job": true,
+      "new_attempt": true,
+      "actual_asr": "amd-rocm"
+    },
+    "nvidia_hardware_verified": false,
+    "fixture_quality_scored": false
+  },
+  "skill_trials": [
+    {
+      "label": "amd-test",
+      "command": "devices",
+      "rc": 0,
+      "bytes": 1085,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "cpu-doctor",
+      "command": "doctor",
+      "rc": 0,
+      "bytes": 620,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "cpu-only",
+      "command": "compute-status",
+      "rc": 0,
+      "bytes": 1918,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "amd-asr-only",
+      "command": "compute-status",
+      "rc": 0,
+      "bytes": 2034,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "amd-stages-only",
+      "command": "compute-status",
+      "rc": 0,
+      "bytes": 1876,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "all-config",
+      "command": "compute-status",
+      "rc": 0,
+      "bytes": 2014,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "denied-apply",
+      "command": "apply-candidate",
+      "rc": 2,
+      "bytes": 163,
+      "status": "failed",
+      "code": "SKILL_REQUEST_FAILED"
+    },
+    {
+      "label": "cpu",
+      "command": "transcribe",
+      "rc": 0,
+      "bytes": 996,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "cpu-export",
+      "command": "export",
+      "rc": 0,
+      "bytes": 1167,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "cap",
+      "command": "capabilities",
+      "rc": 0,
+      "bytes": 1332,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "invalid",
+      "command": "transcribe",
+      "rc": 2,
+      "bytes": 234,
+      "status": "failed",
+      "code": "UNSUPPORTED_OPTION"
+    },
+    {
+      "label": "missing-asr",
+      "command": "transcribe",
+      "rc": 3,
+      "bytes": 702,
+      "status": "failed",
+      "code": "GPU_COMPONENT_MISSING"
+    },
+    {
+      "label": "recover-asr",
+      "command": "retry-cpu",
+      "rc": 0,
+      "bytes": 1531,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "recover-asr-proof",
+      "command": "execution-info",
+      "rc": 0,
+      "bytes": 373,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "missing-align",
+      "command": "transcribe",
+      "rc": 3,
+      "bytes": 1786,
+      "status": "partial",
+      "code": "GPU_COMPONENT_MISSING"
+    },
+    {
+      "label": "amd-all",
+      "command": "transcribe",
+      "rc": 0,
+      "bytes": 1104,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "amd-retry",
+      "command": "retry-segment",
+      "rc": 3,
+      "bytes": 298,
+      "status": "failed",
+      "code": "GPU_DIAGNOSTIC_REQUIRED"
+    },
+    {
+      "label": "recover-align",
+      "command": "retry-cpu",
+      "rc": 0,
+      "bytes": 1403,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "recover-align-proof",
+      "command": "execution-info",
+      "rc": 0,
+      "bytes": 745,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "amd-execution",
+      "command": "execution-info",
+      "rc": 0,
+      "bytes": 1146,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "repeat-device-status",
+      "command": "devices",
+      "rc": 0,
+      "bytes": 714,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "repeat-device-test",
+      "command": "devices",
+      "rc": 0,
+      "bytes": 1085,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "amd-retry-success",
+      "command": "retry-segment",
+      "rc": 0,
+      "bytes": 662,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "amd-status",
+      "command": "status",
+      "rc": 0,
+      "bytes": 1129,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "cancel-observe",
+      "command": "status",
+      "rc": 0,
+      "bytes": 546,
+      "status": "running",
+      "code": null
+    },
+    {
+      "label": "cancel",
+      "command": "cancel",
+      "rc": 0,
+      "bytes": 545,
+      "status": "running",
+      "code": null
+    },
+    {
+      "label": "cancelled-gpu",
+      "command": "transcribe",
+      "rc": 0,
+      "bytes": 523,
+      "status": "cancelled",
+      "code": null
+    },
+    {
+      "label": "resumed-gpu",
+      "command": "resume",
+      "rc": 0,
+      "bytes": 1358,
+      "status": "completed",
+      "code": null
+    },
+    {
+      "label": "resumed-gpu-proof",
+      "command": "execution-info",
+      "rc": 0,
+      "bytes": 458,
+      "status": "completed",
+      "code": null
+    }
+  ],
+  "cross_interface": {
+    "job_id": "ec0d8ff8-f922-4f4f-8aed-0525a35869d7",
+    "revision_id": "5b8366b5-2b44-4bb8-9eef-eaf982e91a5d",
+    "backends": {
+      "transcribe": "amd-rocm",
+      "align": "torch-rocm",
+      "speakers": "torch-rocm"
+    },
+    "reply_bytes": 1146,
+    "user_skill_cpu_doctor": "passed"
+  },
+  "legacy_gui": {
+    "mode": "legacy",
+    "errors": [],
+    "opened_approved_job": true,
+    "exports": [
+      "json",
+      "md",
+      "srt",
+      "txt"
+    ],
+    "candidate_backend": "amd-rocm",
+    "candidate_precision": "float16",
+    "current_revision_unchanged": true,
+    "preset_roundtrip": {
+      "model": "turbo",
+      "language": "en",
+      "align": "word",
+      "speakers": "off",
+      "export": [
+        "txt",
+        "md",
+        "srt"
+      ],
+      "device": "amd-rocm",
+      "align_device": "amd-rocm"
+    },
+    "passed": true
+  },
+  "partial_gui": {
+    "mode": "partial",
+    "errors": [],
+    "checkpoint_preserved": true,
+    "fallback_backend": "torch-cpu",
+    "precision": "torch.float32",
+    "cause": "GPU_COMPONENT_MISSING",
+    "passed": true
+  },
+  "local_evidence_sha256": {
+    "GUI 독립 실측.json": "093ba2ee07a4a0bfbbd75ccd0b44e337dc5dc048714dc814bae9207570335fff",
+    "스킬 검증 요약.json": "8e56da8d34f0d1d6ae2a41c37eae28cf6cb8e4dee6ea1623d76d25676900a9f3",
+    "사용자 스킬 교차 조회.json": "a56d0b56233760a141d7998f07b5d2e81d22679d211e01f97a2fd2becc7c0f1e",
+    "legacy-controls.json": "3968c0fa2e6ef1fe0fb1851b8196ffc14fcf391fef87841469cd95bdd53d2e6c",
+    "partial-controls.json": "67fe5ecfeab96c4d26c5a5d315041ccbd603014cc2892b61dbcdc7999352341e",
+    "회귀.log": "bb50d67ab65f19e7bf6104b96b25ac81295ebc2cf6074e0394a11bf9f97a2510",
+    "최종 회귀.log": "8c3283da648b304014969bec3f77c48b6df3f17445fbd55a319d1a4f917aea79"
+  },
+  "regression": {
+    "tests": 74,
+    "seconds": 8.504,
+    "errors": 0,
+    "failures": 0
+  }
+}

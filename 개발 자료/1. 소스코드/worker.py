@@ -8,6 +8,7 @@ import sys
 import time
 import wave
 
+from compute_worker import bind, ct_info
 from locking import locked
 from runtime import BASE, FOLDERS, MODELS, RUNS, ffbin, resolve
 
@@ -36,6 +37,7 @@ def read_samples(audio):
 
 
 def transcribe(samples, settings):
+    target = bind(settings)
     import torch
     import whisperx
     from whisperx.vads.pyannote import Pyannote
@@ -48,10 +50,10 @@ def transcribe(samples, settings):
     torch.set_num_threads(settings["threads"])
     detector = RecordingVad(torch.device("cpu"), vad_onset=settings["vad_onset"])
     model = whisperx.load_model(
-        "./" + FOLDERS[settings["model"]], device=settings["device"], language=settings["language"],
-        compute_type=settings["compute_type"], local_files_only=True, threads=settings["threads"],
+        "./" + FOLDERS[settings["model"]], language=settings["language"], **target, local_files_only=True, threads=settings["threads"],
         vad_model=detector, asr_options={"beam_size": settings["beam_size"]},
         vad_options={k: settings[k] for k in ("chunk_size", "vad_onset", "vad_offset")})
+    execution = ct_info(model.model.model, settings)
     result = model.transcribe(samples, language=settings["language"], task="transcribe",
                               batch_size=settings["batch_size"], chunk_size=settings["chunk_size"])
     if result["language"] != settings["language"]:
@@ -71,7 +73,7 @@ def transcribe(samples, settings):
             raise ValueError("전사 시간이 작업 음성 범위를 벗어났습니다.")
         segments.append(dict(id=f"s{idx+1}", text=entry["text"].strip(), start_ms=start,
                              end_ms=end, time_source="asr_segment"))
-    return dict(segments=segments, vad_evidence={"source": "whisperx_pyannote_merge", "groups": groups},
+    return dict(stage_execution={"transcribe":execution}, segments=segments, vad_evidence={"source": "whisperx_pyannote_merge", "groups": groups},
                 duration_ms=duration, applied_language=result["language"],
                 requested_language=settings["language"], detected_language=None, alignment_language=None)
 
@@ -105,11 +107,38 @@ def main():
             from alignment_stage import align_audio
             from speaker_stage import diarize_audio
             process = {"align": align_audio, "speakers": diarize_audio}[sys.argv[4]]
-            result = process(samples, json.loads(Path(sys.argv[5]).read_bytes()), settings)
+            gpu = None
+            if settings.get(sys.argv[4]+"_device", "cpu") == "amd-rocm":
+                from amd_stages import bind as bind_stages
+                gpu = bind_stages()
+            elif settings.get(sys.argv[4]+"_device") == "nvidia-cuda":
+                from cuda_runtime import bind_stage
+                gpu = bind_stage()
+            result = process(samples, json.loads(Path(sys.argv[5]).read_bytes()), settings, gpu)
     result["worker_seconds"] = round(time.perf_counter() - started, 3)
     result["worker_peak_bytes"] = peak_memory()
     output.write_text(json.dumps(result, ensure_ascii=False), "utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    if os.getenv("LT_GPU_GATE") == "1":
+        if sys.stdin.buffer.read(1) != b"G":
+            sys.exit(3)
+        try:
+            sys.addaudithook(offline)
+            main()
+        except Exception as exc:
+            from compute_worker import gpu_error
+            Path(sys.argv[2]+".error").write_text(json.dumps(gpu_error(exc, optional=os.getenv("LT_OPTIONAL_STAGE") == "1")), "utf-8")
+            if os.getenv("LT_OPTIONAL_STAGE") == "1":
+                import traceback
+                traceback.print_exc()
+                sys.stderr.flush()
+                os._exit(3)
+            raise
+        if os.getenv("LT_OPTIONAL_STAGE") == "1":
+            sys.stdout.flush()
+            sys.stderr.flush()
+            os._exit(0)
+    else:
+        main()

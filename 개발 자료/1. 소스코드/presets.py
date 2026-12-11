@@ -3,10 +3,11 @@ import json
 
 from locking import locked
 from outputs import json_bytes, publish
-from runtime import APP, PINS, Problem, resolve
+from runtime import RUNS, PINS, Problem, resolve
 
-STORE = APP / "runs" / "presets.json"
+STORE = RUNS / "presets.json"
 KEYS = ("model","language","align","speakers","export")
+DEVICE_KEYS = ("device","align_device","speakers_device")
 
 
 def records():
@@ -27,8 +28,8 @@ def save_preset(args):
     name, settings = args.get("name"),args.get("settings")
     if not isinstance(name,str) or not name.strip() or len(name)>80:
         raise Problem("INVALID_INPUT","프리셋 이름은 1~80자입니다.")
-    if not isinstance(settings,dict) or set(settings)-set(KEYS):
-        raise Problem("UNSUPPORTED_OPTION","프리셋에 저장할 설정을 확인하세요.",allowed=list(KEYS))
+    if not isinstance(settings,dict) or set(settings)-set(KEYS+DEVICE_KEYS):
+        raise Problem("UNSUPPORTED_OPTION","프리셋에 저장할 설정을 확인하세요.",allowed=list(KEYS+DEVICE_KEYS))
     resolved = resolve(settings)
     name = name.strip()
     STORE.parent.mkdir(parents=True,exist_ok=True)
@@ -36,6 +37,6 @@ def save_preset(args):
         items = records()
         version = 1+max((v["version"] for v in items if v["name"]==name),default=0)
         item = dict(name=name,version=version,engine="whisperx",engine_version=PINS["whisperx"],
-                    execution_path="batch",settings_schema_version="3",settings={k:resolved[k] for k in KEYS})
+                    execution_path="batch",settings_schema_version="3",settings={k:resolved[k] for k in (*KEYS, *(k for k in DEVICE_KEYS if k in settings))})
         publish(STORE,json_bytes(items+[item]),replace=True)
     return item

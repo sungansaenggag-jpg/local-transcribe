@@ -10,12 +10,31 @@ import sys
 import tempfile
 
 DEFAULT_APP = Path(__file__).resolve().parents[4] / "완성품/프로그램"
-COMMANDS = ("doctor", "capabilities", "probe", "transcribe", "status", "export", "cancel", "resume",
+COMMANDS = ("doctor", "capabilities", "compute-status", "devices", "execution-info", "retry-cpu",
+            "probe", "transcribe", "status", "export", "cancel", "resume",
             "review", "retry-segment", "preview", "apply-candidate", "restore-revision")
 
 
 def pick(record, *keys):
     return {k: record[k] for k in keys if k in record}
+
+
+def device_info(row):
+    info = pick(row, "ready", "code", "step", "reason", "backend", "vendor", "actual", "model_folder",
+                "tested_at", "device_index", "segments", "compute_types")
+    if "devices" in row:
+        info["devices"] = [pick(card, "index", "pci", "name", "bytes") for card in row["devices"]]
+    return info
+
+
+def stage_info(row):
+    info = pick(row, "requested_device", "actual_device", "backend", "actual_precision",
+                "requested_precision", "model", "cpu_fallback", "gpu_forwards", "fallback_reason")
+    if isinstance(row.get("physical_device"), dict):
+        info["physical_device"] = pick(row["physical_device"], "index", "name", "pci")
+    if isinstance(row.get("fallback_from"), dict):
+        info["fallback_from"] = pick(row["fallback_from"], "job_id", "attempt_id", "reason", "requested_device")
+    return info
 
 
 def compact(command, reply, args):
@@ -24,10 +43,22 @@ def compact(command, reply, args):
     if reply.get("error"):
         result["error"] = pick(reply["error"], "code", "message", "stage", "retryable", "field",
                                "missing", "allowed", "reason", "reasons", "tracks")
-    if command in ("doctor", "capabilities"):
+    if command == "compute-status":
+        result.update(pick(reply, "hardware", "profiles", "setup_guide"))
+    elif command == "devices":
+        result["devices"] = {key: device_info(value) for key, value in reply.get("devices", {}).items()}
+        result.update(pick(reply, "optional_rocm", "optional_cuda"))
+    elif command == "execution-info":
+        if "stage_execution" in reply:
+            result["stage_execution"] = {k: stage_info(v) for k, v in reply["stage_execution"].items()}
+    elif command in ("doctor", "capabilities"):
         info = (reply.get("error") or {}).get("checks", reply)
         result.update(pick(info, "ready", "models", "schema_version", "settings_schema_version",
                            "engine_id", "execution_path", "device", "optional_features"))
+        if "models" in info:
+            result["models"] = {k: pick(v, "ready", "reason") |
+                                ({"diagnostic": device_info(v["diagnostic"])} if "diagnostic" in v else {})
+                                for k, v in info["models"].items()}
         if command == "capabilities" and "settings" in info:
             result["settings"] = {k:pick(v, "type", "allowed", "default", "default_from", "editable",
                                         "constraint", "missing_for_on", "unit", "allowed_from")
@@ -53,6 +84,8 @@ def compact(command, reply, args):
             result.update(candidate_id=candidate["candidate_id"], request=candidate["request"],
                           apply_blocks=comparison["apply_blocks"],
                           candidate_region_count=len(reply["candidate_quality"]["regions"]))
+            if candidate.get("execution"):
+                result["execution"] = stage_info(candidate["execution"])
             if args.compare:
                 for key in ("before", "after"):
                     value = comparison[key]
@@ -60,6 +93,8 @@ def compact(command, reply, args):
                 result["before_includes_context"] = comparison["before_includes_context"]
     else:
         result.update(pick(reply, "effective_settings", "optional_stages", "replayed"))
+        if reply.get("fallback_from"):
+            result["fallback_from"] = pick(reply["fallback_from"], "job_id", "attempt_id", "requested_device", "reason")
     if not result.get("files"):
         result.pop("files", None)
     return result
@@ -117,9 +152,18 @@ def main():
             raise ValueError("이 PC에서 열 수 있는 파일 경로를 지정하세요.")
         request["input"] = str(Path(request["input"]).resolve())
     app = Path(os.environ.get("LOCAL_TRANSCRIBE_APP", DEFAULT_APP))
-    interpreter = app.parent / "검증/.venv/Scripts/python.exe"
-    if not app.is_absolute() or not (app/"cli.py").is_file() or not interpreter.is_file():
+    components = Path(os.environ.get("LOCAL_TRANSCRIBE_COMPONENTS", app.parent / "검증"))
+    if not components.is_absolute():
+        raise ValueError("LOCAL_TRANSCRIBE_COMPONENTS에는 신뢰하는 부품 폴더의 절대 경로를 지정하세요.")
+    interpreter = components / ".venv/Scripts/python.exe"
+    if not app.is_absolute() or not (app/"cli.py").is_file():
         raise ValueError("설치 경로를 확인하세요. LOCAL_TRANSCRIBE_APP에는 신뢰하는 프로그램 폴더의 절대 경로를 지정합니다.")
+    if not interpreter.is_file():
+        if args.command == "compute-status":
+            interpreter = Path(sys.executable)
+        else:
+            guide = app.parent / "환경 구성/선택 환경 구성 안내.md"
+            raise ValueError(f"CPU 기본 환경을 먼저 구성하세요. 설치 안내: {guide}")
     env = os.environ | {"PYTHONDONTWRITEBYTECODE":"1", "HF_HUB_OFFLINE":"1", "TRANSFORMERS_OFFLINE":"1",
                         "HF_HUB_DISABLE_TELEMETRY":"1", "PYANNOTE_METRICS_ENABLED":"0"}
     env.pop("PYTHONPATH", None)

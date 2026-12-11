@@ -41,6 +41,9 @@ class Home(tk.Frame):
         app.root.bind("<FocusIn>", self.reveal_focus, add="+")
         app.file.trace_add("write", self.file_changed)
         self.last_state = None
+        # Tk virtual selection and preset loads update their labels in the same event cycle.
+        for var in (app.device,app.align_device,app.speakers_device,app.model):
+            var.trace_add("write",lambda *_: self.after_idle(self.sync))
 
     def px(self, value):
         return max(1, round(value*self.scale))
@@ -191,6 +194,8 @@ class Home(tk.Frame):
             control.pack(side="left",expand=True,fill="x")
             self.pairs.append((pair,control))
         self.model,self.language,self.align,self.speaker=[v for _,v in self.pairs]
+        self.device_row=tk.Frame(form,bg=SURFACE)
+        self.device_box=a.devices.home(self,self.device_row)
         self.narrow=None
         form.bind("<Configure>",self.arrange_form)
         self.track=self.labeled_combo(5,"원본 트랙",a.track,[])
@@ -233,6 +238,7 @@ class Home(tk.Frame):
         cols=1 if narrow else 2
         for i,(pair,_) in enumerate(self.pairs):
             pair.grid(row=i//cols,column=i%cols,sticky="ew",padx=self.px(5),pady=self.px(5))
+        self.device_row.grid(row=(len(self.pairs)+cols-1)//cols,column=0,columnspan=cols,sticky="ew",padx=self.px(5),pady=self.px(5))
         for i in range(2):
             self.form.columnconfigure(i,weight=int(i<cols),uniform="options" if i<cols else "")
 
@@ -379,9 +385,13 @@ class Home(tk.Frame):
         speakers = opt.get("speakers",{}).get("ready",False)
         idle = not a.busy and not a.processing
         models = tuple(label for label,key in self.models.items() if cap.get("models",{}).get(key,{}).get("ready"))
+        if a.device.get()=="amd-rocm":
+            models=tuple(name for name in models if self.models[name]=="turbo")
+        reason = a.devices.validate(dict(model=model,align="word" if a.align.get() else "off",
+                                         speakers=self.speakers.get(a.speakers.get(),"off"),**a.devices.settings()))
         multiple = bool(a.media and len(a.media["tracks"])>1)
         tracks = tuple(a.tracks) if multiple else ()
-        enabled = bool(idle and ready and a.media and a.track.get())
+        enabled = bool(idle and ready and not reason and a.media and a.track.get())
         cancellable = bool(a.processing and a.state.get("attempt_id") and a.state.get("status")=="running")
         state = (idle, models, tracks, multiple, enabled, ready, can_align, speakers, bool(cap), a.busy,cancellable)
         if cancellable and a.started_at is not None:
@@ -390,6 +400,11 @@ class Home(tk.Frame):
             value=f"{seconds//60:02}:{seconds%60:02}"
             if self.elapsed.cget("text")!=value:self.elapsed.configure(text=value)
         state += (a.track.get(), a.file.get(),bool(a.media),a.state.get("cancel_requested"),a.processing)
+        from device_ui import ASR, NAMES
+        backend=a.device.get()
+        proof=a.devices.profile(ASR.get(backend,"")).get("models",{}).get(model,{})
+        card=proof.get("card") if proof.get("state")=="passed_cached_inference" else None
+        state += (reason,backend,card,a.align_device.get(),a.speakers_device.get())
         if state==self.last_state:
             return
         self.last_state = state
@@ -417,11 +432,17 @@ class Home(tk.Frame):
         else:
             self.track.master.grid_remove()
         self.speaker.configure(values=list(self.speakers) if speakers else ["끄기"])
-        for widget,active in ((self.model,idle and models),(self.language,idle),
+        for widget,active in ((self.device_box,idle),(self.model,idle and models),(self.language,idle),
                               (self.track,idle),(self.speaker,idle and speakers)):
             widget.configure(state="readonly" if active else "disabled")
         for widget,active in [(self.pick,idle),(self.align,idle and can_align),(self.start,enabled),
                               *((check,idle) for check in self.checks)]:
             widget.state(["!disabled" if active else "disabled"])
-        message = " 로컬 실행 · CPU" if ready else " 로컬 환경 확인 중" if a.busy and not cap else " 실행 환경 확인 필요"
-        self.environment.configure(text=message,image=self.images["ready" if ready else "pending"])
+        selected=card or NAMES.get(backend,backend)
+        message = (" "+NAMES.get(backend,backend)+" · 확인 필요" if reason else
+                   " 전사 · "+selected if ready else
+                   " 로컬 환경 확인 중" if a.busy and not cap else " 실행 환경 확인 필요")
+        self.foot_note.configure(textvariable="" if reason and idle else a.message)
+        if reason and idle:
+            self.foot_note.configure(text=reason)
+        self.environment.configure(text=message,image=self.images["ready" if ready and not reason else "pending"])

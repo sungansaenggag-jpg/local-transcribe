@@ -1,0 +1,288 @@
+{
+  "base_commit": "4a5569e",
+  "fresh_checkout": true,
+  "network": {
+    "windows_appcontainer": true,
+    "internet_capabilities": false,
+    "external_tcp_winerror": 10013,
+    "udp_delivery": "unverified"
+  },
+  "cpu_assets": {
+    "files": 63,
+    "bytes": 7836049267
+  },
+  "environments": {
+    "cpu": {
+      "files": 30948,
+      "bytes": 3836317015,
+      "create_seconds": 157.033,
+      "installed_packages": 107
+    },
+    "amd-asr": {
+      "files": 33389,
+      "bytes": 7484413583,
+      "create_seconds": 172.621,
+      "reuse_seconds": 16.981,
+      "source": "local archives only",
+      "network_download_bytes": 0,
+      "packages": 109,
+      "record_files": 32870
+    },
+    "amd-stages": {
+      "files": 36372,
+      "bytes": 6502150945,
+      "create_seconds": 185.609,
+      "reuse_seconds": 17.054,
+      "source": "local archives only",
+      "network_download_bytes": 0,
+      "packages": 99,
+      "record_files": 35412
+    },
+    "nvidia-cuda": {
+      "files": 31077,
+      "bytes": 8103618380,
+      "create_seconds": 169.961,
+      "reuse_seconds": 15.974,
+      "source": "local archives only",
+      "network_download_bytes": 0,
+      "packages": 107,
+      "record_files": 30560
+    }
+  },
+  "preservation": {
+    "canary_hash_unchanged": true,
+    "prior_test_job_sha_unchanged": true,
+    "source_model_sha_unchanged": true
+  },
+  "unverified": [
+    "NVIDIA physical inference",
+    "other physical Windows computer"
+  ],
+  "cpu_first": {
+    "cli_seconds": 21.99,
+    "quality_evaluated": false,
+    "actual_device": "cpu",
+    "exports": [
+      "json",
+      "md",
+      "srt",
+      "txt"
+    ],
+    "confirmed_hash": true,
+    "gpu_envs_present": false
+  },
+  "cpu_config_repair": {
+    "detected": true,
+    "restored": true
+  },
+  "cuda_env_repair": {
+    "damaged_env_refused": true,
+    "new_env_committed": true,
+    "original_damaged_bytes_preserved": true,
+    "relocated_env_installed": true,
+    "no_nvidia_device_code": "GPU_DEVICE_INVALID"
+  },
+  "implementation": "4e63916",
+  "hardware": {
+    "cpu": {
+      "name": "AMD Ryzen 7 9800X3D 8-Core Processor",
+      "architecture": "AMD64",
+      "logical_processors": 8
+    },
+    "adapters": [
+      {
+        "vendor": "AMD",
+        "name": "AMD Radeon RX 7900 XTX",
+        "vendor_id": "1002",
+        "device_id": "744c",
+        "dedicated_vram_bytes": 25707741184,
+        "shared_system_bytes": 48977780736,
+        "driver_version": "32.0.32029.2010"
+      },
+      {
+        "vendor": "AMD",
+        "name": "AMD Radeon(TM) Graphics",
+        "vendor_id": "1002",
+        "device_id": "13c0",
+        "dedicated_vram_bytes": 2119966720,
+        "shared_system_bytes": 48977780736,
+        "driver_version": "32.0.21045.29003"
+      }
+    ],
+    "enumeration": "completed",
+    "source": "DXGI"
+  },
+  "new_network_download_trials": [
+    {
+      "file": "idna-3.10-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/76/c6/c88e154df9c4e1a2a66ccf0005a88dfb2650c1dffb6f5ce603dfbd452ce3/idna-3.10-py3-none-any.whl",
+      "sha256": "946d195a0d259cbba61165e88e65941f16e9b36ea6ddb97f00452bae8b1287d3",
+      "bytes": 70442,
+      "network_requests": 1,
+      "second_prepare_requests": 0
+    },
+    {
+      "file": "rocm-7.2.1.tar.gz",
+      "url": "https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm-7.2.1.tar.gz",
+      "sha256": "9084902eaa69213a00a90784ad89e6e5fe73c702df0cc6cc3a70d777c7a6142b",
+      "bytes": 15940,
+      "network_requests": 1,
+      "second_prepare_requests": 0
+    }
+  ],
+  "profiles_empty_cache_upstream_bytes": {
+    "cpu": 8580931054,
+    "amd-asr": 2148303462,
+    "amd-stages": 2342880755,
+    "nvidia-cuda": 3694674528
+  },
+  "acquisition_trials": {
+    "amd-asr": {
+      "files": 109,
+      "packages": 1975891600,
+      "empty_upstream_bytes": 2148303462,
+      "downloads_with_seeds": 0,
+      "actual_new_download_bytes": 0,
+      "source_copy_bytes": 0,
+      "archive_dirs": 2
+    },
+    "amd-stages": {
+      "files": 100,
+      "packages": 2328327699,
+      "empty_upstream_bytes": 2342880755,
+      "downloads_with_seeds": 0,
+      "actual_new_download_bytes": 0,
+      "source_copy_bytes": 0,
+      "archive_dirs": 3
+    },
+    "nvidia-cuda": {
+      "files": 107,
+      "packages": 3694350015,
+      "empty_upstream_bytes": 3694674528,
+      "downloads_with_seeds": 0,
+      "actual_new_download_bytes": 0,
+      "source_copy_bytes": 0,
+      "archive_dirs": 2
+    },
+    "offline_python": {
+      "version": "3.12.10",
+      "reused": true
+    },
+    "repair_from_seed": true
+  },
+  "smoke": {
+    "cpu": {
+      "inference": "passed",
+      "quality": "unverified",
+      "tested": [
+        "transcribe"
+      ],
+      "stages": {
+        "transcribe": {
+          "actual_device": "cpu",
+          "backend": "cpu",
+          "actual_precision": "int8_float32",
+          "model_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+          "cpu_fallback": false
+        }
+      }
+    },
+    "amd-asr": {
+      "inference": "passed",
+      "quality": "unverified",
+      "tested": "Turbo FP16 ASR",
+      "segments": 1
+    },
+    "amd-stages": {
+      "inference": "passed",
+      "quality": "unverified",
+      "tested": [
+        "transcribe",
+        "align",
+        "speakers"
+      ],
+      "stages": {
+        "transcribe": {
+          "actual_device": "cpu",
+          "backend": "cpu",
+          "actual_precision": "int8_float32",
+          "model_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+          "cpu_fallback": false
+        },
+        "align": {
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "actual_precision": "torch.float32",
+          "model_revision": "629c9a3501c10ba128bf3fa1eebb12af3be03f61",
+          "cpu_fallback": false,
+          "gpu_forwards": {
+            "acoustic": 3
+          }
+        },
+        "speakers": {
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "actual_precision": "torch.float32",
+          "model_revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+          "cpu_fallback": false,
+          "gpu_forwards": {
+            "segmentation": 3,
+            "embedding": 15
+          }
+        }
+      }
+    },
+    "nvidia-cuda": {
+      "inference": "failed",
+      "quality": "unverified",
+      "error": "GPU_DEVICE_INVALID"
+    }
+  },
+  "regression": {
+    "total": 70,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 8.622
+  },
+  "local_evidence_sha256": {
+    "제품 설치 독립 검증.json": "a4d09f7365f4a723e25fd81312b913814a169cb615eb602f8dffef71d7aa0f90",
+    "사본 회귀.log": "66b56b52e9bb8b230a264945930a60baa009d02b6cb70743053c3a2d5b7a3e98",
+    "hardware-evidence.json": "9edaa0eb71b738f482f7bc34af3bf104dde93f03d44906789c8b8867f9fca326",
+    "network.local.json": "ad78f1da5675bf70d2ec26d2c7975079eb5dd7828cdedb12fcb34b54edd98ee3",
+    "cpu-smoke.stdout": "ec9eb426fba251beb126a53ffdd4159f08658bd9b3785fa795e7fefad2532ed9",
+    "amd-asr-smoke.stdout": "c73365c8e950b24646f9e4861544b0dbd6cd4dce7d88b213ab52d4bd91c6f33b",
+    "amd-stages-smoke.stdout": "2f7262119e8020063b0b426929ec7cd3765305c51f291801c35afb02ac14ca2f",
+    "nvidia-cuda-smoke.stdout": "f79011fb1d92f7063591dda2b08582856b5e305d92c64bf3d5daf0da69a65db8",
+    "network-result.json": "74bd91ebdd09e8ef63fbe095eeead14fecf0d36545094494c8f797f8c2207d63",
+    "network-rocm.json": "5596495ac4906c7a385072a5b4a60d5672c2a09b0a85fb17f8a9f91cd3b805e0",
+    "audit-result.json": "60ac0f85c4d31b942ef7bda9183fd69662ea110b559dc3c3825ab6ed0990db2b",
+    "최종 사본 회귀.log": "819562faf58cb48adbc04df531e153318390fce12fa06da7bbef61c405aa84f5",
+    "final-deep-status.json": "a0c7ef69e44cd86fd86c93c2829fe48870615b78d5853885825a7b2a08b1250f"
+  },
+  "final_deep_check": {
+    "cpu": {
+      "configured": true,
+      "expected_packages": 107,
+      "checked_files": 30417,
+      "issues": []
+    },
+    "amd-asr": {
+      "configured": true,
+      "expected_packages": 109,
+      "checked_files": 32870,
+      "issues": []
+    },
+    "amd-stages": {
+      "configured": true,
+      "expected_packages": 99,
+      "checked_files": 35412,
+      "issues": []
+    },
+    "nvidia-cuda": {
+      "configured": true,
+      "expected_packages": 107,
+      "checked_files": 30560,
+      "issues": []
+    }
+  }
+}

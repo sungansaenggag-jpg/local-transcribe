@@ -1,0 +1,353 @@
+{
+  "commit": "47857d3",
+  "study_commit": "73fe87f",
+  "historical": {
+    "combo-1-E": {
+      "wall_s": 37.12800099999731,
+      "align_s": 7.005341399999452,
+      "speakers_s": 9.376670199999353,
+      "outside_workers_s": 20.745989399998507,
+      "audio_sha256": "f572f7eb7de226077da1f5b2c62598d2605ca41616953a39549ed73a24f5cca8"
+    },
+    "combo-2-E": {
+      "wall_s": 37.23233840000103,
+      "align_s": 6.806207699999504,
+      "speakers_s": 9.225597900000139,
+      "outside_workers_s": 21.200532800001383,
+      "audio_sha256": "f572f7eb7de226077da1f5b2c62598d2605ca41616953a39549ed73a24f5cca8"
+    },
+    "combo-3-E": {
+      "wall_s": 36.95970119999765,
+      "align_s": 6.903114900000219,
+      "speakers_s": 9.1528862999985,
+      "outside_workers_s": 20.903699999998935,
+      "audio_sha256": "f572f7eb7de226077da1f5b2c62598d2605ca41616953a39549ed73a24f5cca8"
+    },
+    "product-E": {
+      "wall_s": 61.89697940000042,
+      "align_s": 20.26,
+      "speakers_s": 20.553,
+      "outside_workers_s": 21.083979400000416,
+      "audio_sha256": "f572f7eb7de226077da1f5b2c62598d2605ca41616953a39549ed73a24f5cca8"
+    }
+  },
+  "measured": {
+    "wall_s": 166.18920710000384,
+    "wall_partition_s": {
+      "cpu_environment": 3.4780345000035595,
+      "checkpoint": 0.02911810000659898,
+      "export": 0.00830359999963548,
+      "worker_launch_all": 162.22422010000446,
+      "other": 0.44953079998958856
+    },
+    "worker_intervals_s": {
+      "asr": {
+        "asr_bind": 0.043134,
+        "asr_execution": 0.00501,
+        "asr_import_vad": 8.946131,
+        "asr_import_whisperx": 0.000853,
+        "asr_inference": 1.403743,
+        "asr_load_model": 16.685279,
+        "asr_load_vad": 0.280177,
+        "ctl_assign": 2.1e-05,
+        "ctl_exitwait": 1.2e-05,
+        "ctl_spawn": 0.005309,
+        "ctl_supervisor": 30.136907,
+        "gpu_process.py.stop": 1.7e-05,
+        "worker.py.main": 29.484226,
+        "worker.py.read_samples": 0.14803,
+        "worker.py.transcribe": 29.333436,
+        "write_worker_result": 0.000324,
+        "process_lifetime_to_main": 0.118592,
+        "after_worker_main_until_reaped": 0.534089
+      },
+      "align": {
+        "align_model_load": 1.365478,
+        "alignment_compute": 1.389164,
+        "amd_stages.py.bind": 45.696655,
+        "amd_stages.py.record": 0.000407,
+        "before_os_exit": 0.0,
+        "ctl_assign": 1.9e-05,
+        "ctl_exitwait": 9e-06,
+        "ctl_spawn": 0.006149,
+        "ctl_supervisor": 53.636918,
+        "gpu_process.py.stop": 1.8e-05,
+        "stage_bind": 45.69686,
+        "stage_filecheck": 0.001013,
+        "stage_hip": 0.018969,
+        "stage_import_alignment": 3.30331,
+        "stage_import_torch": 45.661173,
+        "stage_metadata": 0.011078,
+        "stage_process": 7.449214,
+        "stage_set_device": 0.000594,
+        "worker.py.main": 53.246391,
+        "worker.py.read_samples": 0.075536,
+        "write_worker_result": 0.000436,
+        "process_lifetime_to_main": 0.14301,
+        "after_worker_main_until_reaped": 0.247517
+      },
+      "speakers": {
+        "amd_stages.py.bind": 65.183702,
+        "amd_stages.py.record": 0.00035,
+        "before_os_exit": 0.0,
+        "ctl_assign": 3.1e-05,
+        "ctl_exitwait": 9e-06,
+        "ctl_spawn": 0.005684,
+        "ctl_supervisor": 78.432974,
+        "diarization_compute": 6.004548,
+        "gpu_process.py.stop": 1.5e-05,
+        "speakers_model_load": 1.831113,
+        "stage_bind": 65.183909,
+        "stage_filecheck": 0.000632,
+        "stage_hip": 0.013369,
+        "stage_import_diarize": 4.881884,
+        "stage_import_torch": 65.151682,
+        "stage_metadata": 0.012707,
+        "stage_process": 12.722484,
+        "stage_set_device": 0.000561,
+        "worker.py.main": 78.012759,
+        "worker.py.read_samples": 0.092393,
+        "write_worker_result": 0.000517,
+        "process_lifetime_to_main": 0.15808,
+        "after_worker_main_until_reaped": 0.262136
+      }
+    },
+    "result_status": "completed"
+  },
+  "desktop-product": {
+    "wall_s": 54.86994129999948,
+    "wall_partition_s": {
+      "cpu_environment": 2.8677329999991343,
+      "checkpoint": 0.02497869999933755,
+      "export": 0.0059522000010474585,
+      "worker_launch_all": 51.48052230000758,
+      "other": 0.4907550999923842
+    },
+    "worker_intervals_s": {
+      "asr": {
+        "asr_bind": 0.029847,
+        "asr_execution": 0.003205,
+        "asr_import_vad": 7.648795,
+        "asr_import_whisperx": 0.000564,
+        "asr_inference": 1.30443,
+        "asr_load_model": 5.644854,
+        "asr_load_vad": 0.197238,
+        "ctl_assign": 2.1e-05,
+        "ctl_exitwait": 1e-05,
+        "ctl_spawn": 0.005392,
+        "ctl_supervisor": 17.241718,
+        "gpu_process.py.stop": 1.7e-05,
+        "worker.py.main": 16.602674,
+        "worker.py.read_samples": 0.134181,
+        "worker.py.transcribe": 16.466327,
+        "write_worker_result": 0.000307,
+        "process_lifetime_to_main": 0.110858,
+        "after_worker_main_until_reaped": 0.528186
+      },
+      "align": {
+        "align_model_load": 0.767528,
+        "alignment_compute": 1.249446,
+        "amd_stages.py.bind": 10.563703,
+        "amd_stages.py.record": 0.000297,
+        "before_os_exit": 0.0,
+        "ctl_assign": 2.1e-05,
+        "ctl_exitwait": 1e-05,
+        "ctl_spawn": 0.008179,
+        "ctl_supervisor": 16.203716,
+        "gpu_process.py.stop": 1.5e-05,
+        "stage_bind": 10.563875,
+        "stage_filecheck": 0.000506,
+        "stage_hip": 0.010859,
+        "stage_import_alignment": 2.135858,
+        "stage_import_torch": 10.542047,
+        "stage_metadata": 0.007235,
+        "stage_process": 5.203333,
+        "stage_set_device": 0.000378,
+        "worker.py.main": 15.840626,
+        "worker.py.read_samples": 0.062248,
+        "write_worker_result": 0.000385,
+        "process_lifetime_to_main": 0.134554,
+        "after_worker_main_until_reaped": 0.228536
+      },
+      "speakers": {
+        "amd_stages.py.bind": 10.397065,
+        "amd_stages.py.record": 0.00031,
+        "before_os_exit": 0.0,
+        "ctl_assign": 2.1e-05,
+        "ctl_exitwait": 9e-06,
+        "ctl_spawn": 0.005912,
+        "ctl_supervisor": 18.024804,
+        "diarization_compute": 2.904974,
+        "gpu_process.py.stop": 1.4e-05,
+        "speakers_model_load": 0.815327,
+        "stage_bind": 10.397243,
+        "stage_filecheck": 0.000279,
+        "stage_hip": 0.018849,
+        "stage_import_diarize": 3.466204,
+        "stage_import_torch": 10.367564,
+        "stage_metadata": 0.007037,
+        "stage_process": 7.190628,
+        "stage_set_device": 0.000374,
+        "worker.py.main": 17.659321,
+        "worker.py.read_samples": 0.059821,
+        "write_worker_result": 0.000877,
+        "process_lifetime_to_main": 0.110353,
+        "after_worker_main_until_reaped": 0.25513
+      }
+    },
+    "result_status": "completed"
+  },
+  "desktop-study": {
+    "align": {
+      "stage": "align",
+      "device": "cuda:0",
+      "kernels": {
+        "acoustic": {
+          "forwards": 3,
+          "parameter": "cuda:0",
+          "output": "cuda:0",
+          "unfinished_hook_calls": 0,
+          "device_ms": 1073.3621520996094
+        }
+      },
+      "torch_import": 1.309530000005907,
+      "engine_import": 3.0269887000031304,
+      "load_s": 0.7754449999993085,
+      "process_after_load_s": 1.356733800006623,
+      "worker_s": 6.52410830000008
+    },
+    "speakers": {
+      "stage": "speakers",
+      "device": "cuda:0",
+      "kernels": {
+        "segmentation": {
+          "forwards": 3,
+          "parameter": "cuda:0",
+          "output": "cuda:0",
+          "unfinished_hook_calls": 0,
+          "device_ms": 695.5861008167267
+        },
+        "embedding": {
+          "forwards": 15,
+          "parameter": "cuda:0",
+          "output": "cuda:0",
+          "unfinished_hook_calls": 4,
+          "device_ms": 2049.6692938804626
+        }
+      },
+      "torch_import": 1.2968829000019468,
+      "engine_import": 3.453321799999685,
+      "load_s": 0.8190638999949442,
+      "process_after_load_s": 3.2488618999996106,
+      "worker_s": 8.855956299994432
+    }
+  },
+  "desktop-order.json": {
+    "0-hip-first": {
+      "hip": 0.018071799997414928,
+      "torch": 10.359643200004939,
+      "set": 0.00037650000012945384
+    },
+    "1-torch-first": {
+      "torch": 1.2958990000042832,
+      "hip": 0.019367599998076912,
+      "set": 0.0006227999983821064
+    },
+    "2-torch-first": {
+      "torch": 1.2623040000034962,
+      "hip": 0.019564800000807736,
+      "set": 0.0006372999996528961
+    },
+    "3-hip-first": {
+      "hip": 0.016998099999909755,
+      "torch": 10.365241899999091,
+      "set": 0.0003899000003002584
+    }
+  },
+  "live_product": {
+    "wall_s": 37.28587870000047,
+    "stages": {
+      "align": {
+        "status": "completed",
+        "seconds": 6.863,
+        "peak_bytes": 1885192192
+      },
+      "speakers": {
+        "status": "completed",
+        "seconds": 9.185,
+        "peak_bytes": 1137078272
+      }
+    },
+    "status": "completed",
+    "exact_segments": true,
+    "exact_turns": true,
+    "unit_count": 81,
+    "turn_count": 16,
+    "execution": {
+      "transcribe": {
+        "backend": "amd-rocm",
+        "actual_device": "cuda",
+        "actual_precision": "float16",
+        "gpu_forwards": null,
+        "cpu_fallback": false
+      },
+      "align": {
+        "backend": "torch-rocm",
+        "actual_device": "cuda:0",
+        "actual_precision": "torch.float32",
+        "gpu_forwards": {
+          "acoustic": 3
+        },
+        "cpu_fallback": false
+      },
+      "speakers": {
+        "backend": "torch-rocm",
+        "actual_device": "cuda:0",
+        "actual_precision": "torch.float32",
+        "gpu_forwards": {
+          "segmentation": 3,
+          "embedding": 15
+        },
+        "cpu_fallback": false
+      }
+    },
+    "product_hashes": {
+      "amd_stages.py": "b9b49e35f0230bc03954f72c7c19e97195a72957919ec56f7ddd05466e5cbd48",
+      "amd_runtime.py": "a6356d0549bf9d8bf8497ae55e445baf2ab354fc2a45bf5546db1d2c74d1176d"
+    }
+  },
+  "raw_sha256": {
+    "desktop-order.json": "7dcf762265a759dcb1a8b3de790a04336bdf7b40d0911ce2a9f71623fb7035f5",
+    "desktop-product/13144.jsonl": "93783b19bb36404ae49c11eb4b2b15099d54bba1483e33ba576b7ba627c352a3",
+    "desktop-product/16504.jsonl": "3045c48b9619ac57b66ed52272842adb4f146eba0b3805c0412ea866a53efde3",
+    "desktop-product/9584.jsonl": "a9205a7b9bd74e0338e1e33f10c12501b13a3c502f8dc080971bec34151bc9e6",
+    "desktop-product/9708.jsonl": "695111fae17dd74b7c7792af31b0461e5d2230f96cb20bca3e22c30b0bc0578d",
+    "desktop-product/reply.json": "ca62b8540e741f1f1416793f7a6a84e8cbfab68bff43b154674487b522aa5a75",
+    "desktop-product/wall.json": "bd945454ddcaf88ad3c05739d2b42ebccf8486d2cd6b24a029df7761e3e523a8",
+    "live-diagnostic/reply.json": "e61df547b26f1241313395f5459b1fa400f1f5a44d2be4670c4eab19558a6fa7",
+    "live-diagnostic/wall.json": "ddabbd9cd3c4e56d81cec1bf5766af2635982bfbc3f6b59ca637bc8aaa47ff67",
+    "live-product/reply.json": "8ec0ea042630878f50684ceb1ff3fa82df41a3c0b2855a4051527001b5c233d6",
+    "live-product/wall.json": "508b9e737d6ea380398b956d5ed275de7e32d6f67932614f2b9adc1025ef3d11",
+    "measured/15228.jsonl": "391e7ec38e684581b1b73cebc87edbc0809d671980c88d39ab7d73b2137f063c",
+    "measured/17228.jsonl": "ab6d3391cc1c07f7475e2863163c607da4ae926d05e4c199052d3bdceb612a1f",
+    "measured/20980.jsonl": "ae13716780ad64e62a0b257a1a696393caf6effa7d8fb876225d28077322ae70",
+    "measured/7244.jsonl": "897455295c6959718f59faa314c8684973fd265470429c176b1e692afb191e05",
+    "measured/reply.json": "860476e3ec7b8bd5d75701204cf737aa0065eed3c407e0a3d2476a0a28248a22",
+    "measured/wall.json": "60940d353e4c65bc3749bd2ff9b2f60fd8df0859bee58dfa9ca0406b251f4ecd",
+    "order_driver.py": "ccadd6822a6610b8f303e69e5ff490d5d7540ea081c29ca8f7c8acce60634767",
+    "pair_desktop.py": "4856ec285be340cd40f8d166c3e7f87a8bf549eaeadfb1a74045f78002ffa2db",
+    "research-pair/align.json": "94592ada718282d0506fb30082b14ff2f6b42f5bc758041b23d539396bd532dc",
+    "research-pair/layout.py": "78b537a4580d772dba06658a1968ac372b15c711aba7a1db7d6cc1ccce3ede95",
+    "research-pair/pair-align.stats.json": "6d4d89d48ed12caa0462901347af2e8b8635c28ef44fb89f2eec79e48c7699eb",
+    "research-pair/pair-speakers.stats.json": "276d7c8bf6537b141b41affe1052291230d3ef48d5cd144c5ba639cff2062cdc",
+    "research-pair/speakers.json": "7942e07efc32ee1ccda02387a6bf904aeecd1c29a157047ccae1a45d5f81d10b",
+    "research-pair/stage.py": "d0c612765f3988ee3667e8bf2585e935c025d6a737e9ec3862f482afe695a309",
+    "research_pair.py": "0a9671ba77560185124af27a8939b35dafa1049a284d6a0d7b7581883d80d0c1",
+    "run_product.py": "6a4b802c533f62e1d0e44d138bdd4fdd4f578c143415eb73ac4a6ebc190b70ec",
+    "run_sample.py": "f19016f8b1a817453425208a34ac50af2308c856c1d341d7c44b45df45d1f383",
+    "set_up.py": "2c44fe5b1cd13fd21a0c8facba0dd232965d90eef9af594d08a2203d50655ff5",
+    "summarize.py": "33d73dfe173ad8b322a465a99f73830616e4fee4d168ffbed68ae0f35a462986",
+    "torch_order.py": "19920cccc292dc4271bd30502e1e07ffd69e447beb04d88e137151e464792ca1",
+    "write_report.py": "fe1e24fcc731c658bbd6d8ac478383747f060d1fa1332a4d6ba284b43d89a639"
+  }
+}

@@ -1,0 +1,1872 @@
+{
+  "base_commit": "3897c32",
+  "product_parent": "73fe87f",
+  "cpu_release": "v1.0.0",
+  "hardware": "RX 7900 XTX 24 GB, Windows x64",
+  "sizes": {
+    "cpu": 3836110994,
+    "amd_asr": 7484335127,
+    "amd_stages": 6807070029,
+    "python312": 43537373,
+    "cpu_packages": 844199567,
+    "amd_asr_packages": 1975891600,
+    "amd_asr_upstream_extra": 1323249614,
+    "amd_stages_packages": 2328327699,
+    "stages_shared_bytes": 37632846,
+    "cpu_python_download": 29143512,
+    "optional_python_download": 14515433,
+    "fresh_stages": 6503595202,
+    "cpu_upstream_with_python": 873667592,
+    "amd_asr_upstream_with_python": 2177446974,
+    "amd_stages_upstream_with_python": 2342880755
+  },
+  "measurements": {
+    "combo-cli-A": {
+      "after_vram": 0,
+      "after_ram": 32768,
+      "status": "completed",
+      "wall_s": 65.77055699999619,
+      "ram": 4021411840,
+      "vram": 0,
+      "compute": 0,
+      "input_sha256": "f572f7eb7de226077da1f5b2c62598d2605ca41616953a39549ed73a24f5cca8",
+      "error": null,
+      "optional_stages": {
+        "align": {
+          "status": "completed",
+          "seconds": 16.049,
+          "peak_bytes": 3796688896
+        },
+        "speakers": {
+          "status": "completed",
+          "seconds": 23.042,
+          "peak_bytes": 3192803328
+        }
+      },
+      "execution": {
+        "transcribe": {
+          "requested_device": "cpu",
+          "actual_device": "cpu",
+          "backend": "cpu",
+          "physical_device": null,
+          "requested_precision": "int8",
+          "actual_precision": "int8_float32",
+          "model": "turbo",
+          "model_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+          "versions": {
+            "whisperx": "3.8.7rc1",
+            "faster-whisper": "1.2.0",
+            "ctranslate2": "4.6.0",
+            "torch": "2.8.0+cpu"
+          },
+          "cpu_fallback": false
+        },
+        "align": {
+          "requested_device": "cpu",
+          "actual_device": "cpu",
+          "backend": "torch-cpu",
+          "requested_precision": "model-default",
+          "actual_precision": "torch.float32",
+          "precision_source": "model_parameter",
+          "model": "wav2vec2-large-xlsr-korean",
+          "model_revision": "629c9a3501c10ba128bf3fa1eebb12af3be03f61",
+          "cpu_fallback": false,
+          "versions": {
+            "whisperx": "3.8.7rc1",
+            "torch": "2.8.0+cpu",
+            "pyannote.audio": "4.0.4",
+            "transformers": "4.57.6",
+            "torchaudio": "2.8.0+cpu"
+          }
+        },
+        "speakers": {
+          "requested_device": "cpu",
+          "actual_device": "cpu",
+          "backend": "torch-cpu",
+          "requested_precision": "model-default",
+          "actual_precision": "torch.float32",
+          "precision_source": "segmentation_model_parameter",
+          "model": "pyannote-speaker-diarization-community-1",
+          "model_revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+          "cpu_fallback": false,
+          "versions": {
+            "whisperx": "3.8.7rc1",
+            "torch": "2.8.0+cpu",
+            "pyannote.audio": "4.0.4",
+            "transformers": "4.57.6",
+            "torchaudio": "2.8.0+cpu"
+          }
+        }
+      },
+      "outputs": [
+        "json",
+        "md",
+        "srt",
+        "txt"
+      ],
+      "compared_to_research": {
+        "asr_text_equal": true,
+        "joined_text_exact": true,
+        "asr_checkpoint_equal": true,
+        "unit_text_equal": true,
+        "units": [
+          82,
+          82
+        ],
+        "unknown_time": [
+          0,
+          0
+        ],
+        "unit_times": {
+          "n": 164,
+          "different": 0,
+          "median_ms": 0.0,
+          "max_ms": 0
+        },
+        "unit_speaker_mismatch": 0,
+        "unknown_speaker": [
+          0,
+          0
+        ],
+        "turn_count": [
+          16,
+          16
+        ],
+        "speaker_count": [
+          2,
+          2
+        ],
+        "turn_label_order_equal": true,
+        "turn_times": {
+          "n": 32,
+          "different": 0,
+          "median_ms": 0.0,
+          "max_ms": 0
+        },
+        "exported": [
+          "json",
+          "md",
+          "srt",
+          "txt"
+        ],
+        "duration_ms": 71734
+      },
+      "cer": {
+        "reference_chars": 288,
+        "substitutions": 0,
+        "deletions": 72,
+        "insertions": 0,
+        "errors": 72,
+        "cer_percent": 25.0
+      },
+      "speaker_score": {
+        "speaker_count": 2,
+        "direct": 8,
+        "joined": 7,
+        "switches": [
+          [
+            "B",
+            11219
+          ],
+          [
+            "A",
+            18880
+          ],
+          [
+            "B",
+            29039
+          ],
+          [
+            "A",
+            36717
+          ],
+          [
+            "B",
+            46893
+          ],
+          [
+            "A",
+            54554
+          ],
+          [
+            "B",
+            64696
+          ]
+        ]
+      }
+    },
+    "combo-cli-B": {
+      "after_vram": 0,
+      "after_ram": 32768,
+      "status": "completed",
+      "wall_s": 61.106501299997035,
+      "ram": 4028964864,
+      "vram": 2972614656,
+      "compute": 75.775,
+      "input_sha256": "f572f7eb7de226077da1f5b2c62598d2605ca41616953a39549ed73a24f5cca8",
+      "error": null,
+      "optional_stages": {
+        "align": {
+          "status": "completed",
+          "seconds": 15.949,
+          "peak_bytes": 3796430848
+        },
+        "speakers": {
+          "status": "completed",
+          "seconds": 23.262,
+          "peak_bytes": 3190870016
+        }
+      },
+      "execution": {
+        "transcribe": {
+          "requested_device": "amd-rocm",
+          "actual_device": "cuda",
+          "backend": "amd-rocm",
+          "physical_device": {
+            "index": 0,
+            "name": "AMD Radeon RX 7900 XTX",
+            "pci": "0000:03:00.0",
+            "bytes": 25753026560
+          },
+          "requested_precision": "float16",
+          "actual_precision": "float16",
+          "model": "turbo",
+          "model_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+          "versions": {
+            "whisperx": "3.8.7rc1",
+            "faster-whisper": "1.2.0",
+            "ctranslate2": "4.9.2",
+            "torch": "2.8.0+cpu"
+          },
+          "cpu_fallback": false
+        },
+        "align": {
+          "requested_device": "cpu",
+          "actual_device": "cpu",
+          "backend": "torch-cpu",
+          "requested_precision": "model-default",
+          "actual_precision": "torch.float32",
+          "precision_source": "model_parameter",
+          "model": "wav2vec2-large-xlsr-korean",
+          "model_revision": "629c9a3501c10ba128bf3fa1eebb12af3be03f61",
+          "cpu_fallback": false,
+          "versions": {
+            "whisperx": "3.8.7rc1",
+            "torch": "2.8.0+cpu",
+            "pyannote.audio": "4.0.4",
+            "transformers": "4.57.6",
+            "torchaudio": "2.8.0+cpu"
+          }
+        },
+        "speakers": {
+          "requested_device": "cpu",
+          "actual_device": "cpu",
+          "backend": "torch-cpu",
+          "requested_precision": "model-default",
+          "actual_precision": "torch.float32",
+          "precision_source": "segmentation_model_parameter",
+          "model": "pyannote-speaker-diarization-community-1",
+          "model_revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+          "cpu_fallback": false,
+          "versions": {
+            "whisperx": "3.8.7rc1",
+            "torch": "2.8.0+cpu",
+            "pyannote.audio": "4.0.4",
+            "transformers": "4.57.6",
+            "torchaudio": "2.8.0+cpu"
+          }
+        }
+      },
+      "outputs": [
+        "json",
+        "md",
+        "srt",
+        "txt"
+      ],
+      "compared_to_research": {
+        "asr_text_equal": true,
+        "joined_text_exact": true,
+        "asr_checkpoint_equal": true,
+        "unit_text_equal": true,
+        "units": [
+          81,
+          81
+        ],
+        "unknown_time": [
+          0,
+          0
+        ],
+        "unit_times": {
+          "n": 162,
+          "different": 0,
+          "median_ms": 0.0,
+          "max_ms": 0
+        },
+        "unit_speaker_mismatch": 0,
+        "unknown_speaker": [
+          0,
+          0
+        ],
+        "turn_count": [
+          16,
+          16
+        ],
+        "speaker_count": [
+          2,
+          2
+        ],
+        "turn_label_order_equal": true,
+        "turn_times": {
+          "n": 32,
+          "different": 0,
+          "median_ms": 0.0,
+          "max_ms": 0
+        },
+        "exported": [
+          "json",
+          "md",
+          "srt",
+          "txt"
+        ],
+        "duration_ms": 71734
+      },
+      "cer": {
+        "reference_chars": 288,
+        "substitutions": 0,
+        "deletions": 72,
+        "insertions": 0,
+        "errors": 72,
+        "cer_percent": 25.0
+      },
+      "speaker_score": {
+        "speaker_count": 2,
+        "direct": 8,
+        "joined": 8,
+        "switches": [
+          [
+            "B",
+            11219
+          ],
+          [
+            "A",
+            18880
+          ],
+          [
+            "B",
+            29039
+          ],
+          [
+            "A",
+            36717
+          ],
+          [
+            "B",
+            46893
+          ],
+          [
+            "A",
+            54554
+          ],
+          [
+            "B",
+            64696
+          ]
+        ]
+      }
+    },
+    "combo-cli-C": {
+      "after_vram": 0,
+      "after_ram": 32768,
+      "status": "completed",
+      "wall_s": 61.03890300000057,
+      "ram": 3425538048,
+      "vram": 3132469248,
+      "compute": 99.49,
+      "input_sha256": "f572f7eb7de226077da1f5b2c62598d2605ca41616953a39549ed73a24f5cca8",
+      "error": null,
+      "optional_stages": {
+        "align": {
+          "status": "completed",
+          "seconds": 16.541,
+          "peak_bytes": 3063185408
+        },
+        "speakers": {
+          "status": "completed",
+          "seconds": 23.185,
+          "peak_bytes": 3191242752
+        }
+      },
+      "execution": {
+        "transcribe": {
+          "requested_device": "amd-rocm",
+          "actual_device": "cuda",
+          "backend": "amd-rocm",
+          "physical_device": {
+            "index": 0,
+            "name": "AMD Radeon RX 7900 XTX",
+            "pci": "0000:03:00.0",
+            "bytes": 25753026560
+          },
+          "requested_precision": "float16",
+          "actual_precision": "float16",
+          "model": "turbo",
+          "model_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+          "versions": {
+            "whisperx": "3.8.7rc1",
+            "faster-whisper": "1.2.0",
+            "ctranslate2": "4.9.2",
+            "torch": "2.8.0+cpu"
+          },
+          "cpu_fallback": false
+        },
+        "align": {
+          "requested_device": "amd-rocm",
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "physical_device": {
+            "index": 0,
+            "name": "AMD Radeon RX 7900 XTX",
+            "pci": "0000:03:00.0",
+            "bytes": 25753026560
+          },
+          "requested_precision": "float32",
+          "actual_precision": "torch.float32",
+          "precision_source": "model_parameter",
+          "model": "wav2vec2-large-xlsr-korean",
+          "model_revision": "629c9a3501c10ba128bf3fa1eebb12af3be03f61",
+          "cpu_fallback": false,
+          "versions": {
+            "torch": "2.9.1+rocm7.2.1",
+            "torchaudio": "2.9.1+rocm7.2.1",
+            "pyannote.audio": "4.0.4",
+            "transformers": "4.57.6",
+            "torchcodec": "0.8.1",
+            "rocm-sdk-core": "7.2.1",
+            "rocm-sdk-libraries-custom": "7.2.1",
+            "rocm": "7.2.1",
+            "rocm-sdk-devel": "7.2.1",
+            "torchvision": "0.24.1+rocm7.2.1",
+            "nltk": "3.9.4",
+            "whisperx": "3.8.7rc1",
+            "hip": "7.2.53211-158bd99533"
+          },
+          "gpu_forwards": {
+            "acoustic": 3
+          },
+          "miopen_convolution": false,
+          "decoder": "ffmpeg-pcm",
+          "gpu_reserved_peak_bytes": 2711617536
+        },
+        "speakers": {
+          "requested_device": "cpu",
+          "actual_device": "cpu",
+          "backend": "torch-cpu",
+          "requested_precision": "model-default",
+          "actual_precision": "torch.float32",
+          "precision_source": "segmentation_model_parameter",
+          "model": "pyannote-speaker-diarization-community-1",
+          "model_revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+          "cpu_fallback": false,
+          "versions": {
+            "whisperx": "3.8.7rc1",
+            "torch": "2.8.0+cpu",
+            "pyannote.audio": "4.0.4",
+            "transformers": "4.57.6",
+            "torchaudio": "2.8.0+cpu"
+          }
+        }
+      },
+      "outputs": [
+        "json",
+        "md",
+        "srt",
+        "txt"
+      ],
+      "compared_to_research": {
+        "asr_text_equal": true,
+        "joined_text_exact": true,
+        "asr_checkpoint_equal": true,
+        "unit_text_equal": true,
+        "units": [
+          81,
+          81
+        ],
+        "unknown_time": [
+          0,
+          0
+        ],
+        "unit_times": {
+          "n": 162,
+          "different": 0,
+          "median_ms": 0.0,
+          "max_ms": 0
+        },
+        "unit_speaker_mismatch": 0,
+        "unknown_speaker": [
+          0,
+          0
+        ],
+        "turn_count": [
+          16,
+          16
+        ],
+        "speaker_count": [
+          2,
+          2
+        ],
+        "turn_label_order_equal": true,
+        "turn_times": {
+          "n": 32,
+          "different": 0,
+          "median_ms": 0.0,
+          "max_ms": 0
+        },
+        "exported": [
+          "json",
+          "md",
+          "srt",
+          "txt"
+        ],
+        "duration_ms": 71734
+      },
+      "cer": {
+        "reference_chars": 288,
+        "substitutions": 0,
+        "deletions": 72,
+        "insertions": 0,
+        "errors": 72,
+        "cer_percent": 25.0
+      },
+      "speaker_score": {
+        "speaker_count": 2,
+        "direct": 8,
+        "joined": 8,
+        "switches": [
+          [
+            "B",
+            11219
+          ],
+          [
+            "A",
+            18880
+          ],
+          [
+            "B",
+            29039
+          ],
+          [
+            "A",
+            36717
+          ],
+          [
+            "B",
+            46893
+          ],
+          [
+            "A",
+            54554
+          ],
+          [
+            "B",
+            64696
+          ]
+        ]
+      }
+    },
+    "combo-cli-D": {
+      "after_vram": 0,
+      "after_ram": 32768,
+      "status": "completed",
+      "wall_s": 55.734588799998164,
+      "ram": 4004073472,
+      "vram": 2972614656,
+      "compute": 100.0,
+      "input_sha256": "f572f7eb7de226077da1f5b2c62598d2605ca41616953a39549ed73a24f5cca8",
+      "error": null,
+      "optional_stages": {
+        "align": {
+          "status": "completed",
+          "seconds": 15.908,
+          "peak_bytes": 3794100224
+        },
+        "speakers": {
+          "status": "completed",
+          "seconds": 18.446,
+          "peak_bytes": 2233393152
+        }
+      },
+      "execution": {
+        "transcribe": {
+          "requested_device": "amd-rocm",
+          "actual_device": "cuda",
+          "backend": "amd-rocm",
+          "physical_device": {
+            "index": 0,
+            "name": "AMD Radeon RX 7900 XTX",
+            "pci": "0000:03:00.0",
+            "bytes": 25753026560
+          },
+          "requested_precision": "float16",
+          "actual_precision": "float16",
+          "model": "turbo",
+          "model_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+          "versions": {
+            "whisperx": "3.8.7rc1",
+            "faster-whisper": "1.2.0",
+            "ctranslate2": "4.9.2",
+            "torch": "2.8.0+cpu"
+          },
+          "cpu_fallback": false
+        },
+        "align": {
+          "requested_device": "cpu",
+          "actual_device": "cpu",
+          "backend": "torch-cpu",
+          "requested_precision": "model-default",
+          "actual_precision": "torch.float32",
+          "precision_source": "model_parameter",
+          "model": "wav2vec2-large-xlsr-korean",
+          "model_revision": "629c9a3501c10ba128bf3fa1eebb12af3be03f61",
+          "cpu_fallback": false,
+          "versions": {
+            "whisperx": "3.8.7rc1",
+            "torch": "2.8.0+cpu",
+            "pyannote.audio": "4.0.4",
+            "transformers": "4.57.6",
+            "torchaudio": "2.8.0+cpu"
+          }
+        },
+        "speakers": {
+          "requested_device": "amd-rocm",
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "physical_device": {
+            "index": 0,
+            "name": "AMD Radeon RX 7900 XTX",
+            "pci": "0000:03:00.0",
+            "bytes": 25753026560
+          },
+          "requested_precision": "float32",
+          "actual_precision": "torch.float32",
+          "precision_source": "segmentation_model_parameter",
+          "model": "pyannote-speaker-diarization-community-1",
+          "model_revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+          "cpu_fallback": false,
+          "versions": {
+            "torch": "2.9.1+rocm7.2.1",
+            "torchaudio": "2.9.1+rocm7.2.1",
+            "pyannote.audio": "4.0.4",
+            "transformers": "4.57.6",
+            "torchcodec": "0.8.1",
+            "rocm-sdk-core": "7.2.1",
+            "rocm-sdk-libraries-custom": "7.2.1",
+            "rocm": "7.2.1",
+            "rocm-sdk-devel": "7.2.1",
+            "torchvision": "0.24.1+rocm7.2.1",
+            "nltk": "3.9.4",
+            "whisperx": "3.8.7rc1",
+            "hip": "7.2.53211-158bd99533"
+          },
+          "gpu_forwards": {
+            "segmentation": 3,
+            "embedding": 15
+          },
+          "miopen_convolution": false,
+          "decoder": "ffmpeg-pcm",
+          "gpu_reserved_peak_bytes": 2271215616
+        }
+      },
+      "outputs": [
+        "json",
+        "md",
+        "srt",
+        "txt"
+      ],
+      "compared_to_research": {
+        "asr_text_equal": true,
+        "joined_text_exact": true,
+        "asr_checkpoint_equal": true,
+        "unit_text_equal": true,
+        "units": [
+          81,
+          81
+        ],
+        "unknown_time": [
+          0,
+          0
+        ],
+        "unit_times": {
+          "n": 162,
+          "different": 0,
+          "median_ms": 0.0,
+          "max_ms": 0
+        },
+        "unit_speaker_mismatch": 0,
+        "unknown_speaker": [
+          0,
+          0
+        ],
+        "turn_count": [
+          16,
+          16
+        ],
+        "speaker_count": [
+          2,
+          2
+        ],
+        "turn_label_order_equal": true,
+        "turn_times": {
+          "n": 32,
+          "different": 0,
+          "median_ms": 0.0,
+          "max_ms": 0
+        },
+        "exported": [
+          "json",
+          "md",
+          "srt",
+          "txt"
+        ],
+        "duration_ms": 71734
+      },
+      "cer": {
+        "reference_chars": 288,
+        "substitutions": 0,
+        "deletions": 72,
+        "insertions": 0,
+        "errors": 72,
+        "cer_percent": 25.0
+      },
+      "speaker_score": {
+        "speaker_count": 2,
+        "direct": 8,
+        "joined": 8,
+        "switches": [
+          [
+            "B",
+            11219
+          ],
+          [
+            "A",
+            18880
+          ],
+          [
+            "B",
+            29039
+          ],
+          [
+            "A",
+            36717
+          ],
+          [
+            "B",
+            46893
+          ],
+          [
+            "A",
+            54554
+          ],
+          [
+            "B",
+            64696
+          ]
+        ]
+      }
+    },
+    "combo-dev-E": {
+      "status": "completed",
+      "wall_s": 61.89697940000042,
+      "ram": 3278635008,
+      "vram": 3132469248,
+      "compute": 100.0,
+      "input_sha256": "f572f7eb7de226077da1f5b2c62598d2605ca41616953a39549ed73a24f5cca8",
+      "error": null,
+      "optional_stages": {
+        "align": {
+          "status": "completed",
+          "seconds": 20.26,
+          "peak_bytes": 3062902784
+        },
+        "speakers": {
+          "status": "completed",
+          "seconds": 20.553,
+          "peak_bytes": 2233348096
+        }
+      },
+      "execution": {
+        "transcribe": {
+          "requested_device": "amd-rocm",
+          "actual_device": "cuda",
+          "backend": "amd-rocm",
+          "physical_device": {
+            "index": 0,
+            "name": "AMD Radeon RX 7900 XTX",
+            "pci": "0000:03:00.0",
+            "bytes": 25753026560
+          },
+          "requested_precision": "float16",
+          "actual_precision": "float16",
+          "model": "turbo",
+          "model_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+          "versions": {
+            "whisperx": "3.8.7rc1",
+            "faster-whisper": "1.2.0",
+            "ctranslate2": "4.9.2",
+            "torch": "2.8.0+cpu"
+          },
+          "cpu_fallback": false
+        },
+        "align": {
+          "requested_device": "amd-rocm",
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "physical_device": {
+            "index": 0,
+            "name": "AMD Radeon RX 7900 XTX",
+            "pci": "0000:03:00.0",
+            "bytes": 25753026560
+          },
+          "requested_precision": "float32",
+          "actual_precision": "torch.float32",
+          "precision_source": "model_parameter",
+          "model": "wav2vec2-large-xlsr-korean",
+          "model_revision": "629c9a3501c10ba128bf3fa1eebb12af3be03f61",
+          "cpu_fallback": false,
+          "versions": {
+            "torch": "2.9.1+rocm7.2.1",
+            "torchaudio": "2.9.1+rocm7.2.1",
+            "pyannote.audio": "4.0.4",
+            "transformers": "4.57.6",
+            "torchcodec": "0.8.1",
+            "rocm-sdk-core": "7.2.1",
+            "rocm-sdk-libraries-custom": "7.2.1",
+            "whisperx": "3.8.7rc1",
+            "hip": "7.2.53211-158bd99533"
+          },
+          "gpu_forwards": {
+            "acoustic": 3
+          },
+          "miopen_convolution": false,
+          "decoder": "ffmpeg-pcm",
+          "gpu_reserved_peak_bytes": 2711617536
+        },
+        "speakers": {
+          "requested_device": "amd-rocm",
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "physical_device": {
+            "index": 0,
+            "name": "AMD Radeon RX 7900 XTX",
+            "pci": "0000:03:00.0",
+            "bytes": 25753026560
+          },
+          "requested_precision": "float32",
+          "actual_precision": "torch.float32",
+          "precision_source": "segmentation_model_parameter",
+          "model": "pyannote-speaker-diarization-community-1",
+          "model_revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+          "cpu_fallback": false,
+          "versions": {
+            "torch": "2.9.1+rocm7.2.1",
+            "torchaudio": "2.9.1+rocm7.2.1",
+            "pyannote.audio": "4.0.4",
+            "transformers": "4.57.6",
+            "torchcodec": "0.8.1",
+            "rocm-sdk-core": "7.2.1",
+            "rocm-sdk-libraries-custom": "7.2.1",
+            "whisperx": "3.8.7rc1",
+            "hip": "7.2.53211-158bd99533"
+          },
+          "gpu_forwards": {
+            "segmentation": 3,
+            "embedding": 15
+          },
+          "miopen_convolution": false,
+          "decoder": "ffmpeg-pcm",
+          "gpu_reserved_peak_bytes": 2271215616
+        }
+      },
+      "outputs": [
+        "json",
+        "md",
+        "srt",
+        "txt"
+      ],
+      "compared_to_research": {
+        "asr_text_equal": true,
+        "joined_text_exact": true,
+        "asr_checkpoint_equal": true,
+        "unit_text_equal": true,
+        "units": [
+          81,
+          81
+        ],
+        "unknown_time": [
+          0,
+          0
+        ],
+        "unit_times": {
+          "n": 162,
+          "different": 0,
+          "median_ms": 0.0,
+          "max_ms": 0
+        },
+        "unit_speaker_mismatch": 0,
+        "unknown_speaker": [
+          0,
+          0
+        ],
+        "turn_count": [
+          16,
+          16
+        ],
+        "speaker_count": [
+          2,
+          2
+        ],
+        "turn_label_order_equal": true,
+        "turn_times": {
+          "n": 32,
+          "different": 0,
+          "median_ms": 0.0,
+          "max_ms": 0
+        },
+        "exported": [
+          "json",
+          "md",
+          "srt",
+          "txt"
+        ],
+        "duration_ms": 71734
+      },
+      "cer": {
+        "reference_chars": 288,
+        "substitutions": 0,
+        "deletions": 72,
+        "insertions": 0,
+        "errors": 72,
+        "cer_percent": 25.0
+      },
+      "speaker_score": {
+        "speaker_count": 2,
+        "direct": 8,
+        "joined": 8,
+        "switches": [
+          [
+            "B",
+            11219
+          ],
+          [
+            "A",
+            18880
+          ],
+          [
+            "B",
+            29039
+          ],
+          [
+            "A",
+            36717
+          ],
+          [
+            "B",
+            46893
+          ],
+          [
+            "A",
+            54554
+          ],
+          [
+            "B",
+            64696
+          ]
+        ]
+      }
+    },
+    "long-ko-30m-combo-cli-E": {
+      "after_vram": 0,
+      "after_ram": 32768,
+      "status": "completed",
+      "wall_s": 150.5329128000012,
+      "ram": 3338059776,
+      "vram": 3767406592,
+      "compute": 100.0,
+      "input_sha256": "28082194f66bf8b2963a505f5bfdb24f84a3ac9e8b5a97433df9bbe45b95fd14",
+      "error": null,
+      "optional_stages": {
+        "align": {
+          "status": "completed",
+          "seconds": 41.367,
+          "peak_bytes": 3173269504
+        },
+        "speakers": {
+          "status": "completed",
+          "seconds": 61.365,
+          "peak_bytes": 2400456704
+        }
+      },
+      "execution": {
+        "transcribe": {
+          "requested_device": "amd-rocm",
+          "actual_device": "cuda",
+          "backend": "amd-rocm",
+          "physical_device": {
+            "index": 0,
+            "name": "AMD Radeon RX 7900 XTX",
+            "pci": "0000:03:00.0",
+            "bytes": 25753026560
+          },
+          "requested_precision": "float16",
+          "actual_precision": "float16",
+          "model": "turbo",
+          "model_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+          "versions": {
+            "whisperx": "3.8.7rc1",
+            "faster-whisper": "1.2.0",
+            "ctranslate2": "4.9.2",
+            "torch": "2.8.0+cpu"
+          },
+          "cpu_fallback": false
+        },
+        "align": {
+          "requested_device": "amd-rocm",
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "physical_device": {
+            "index": 0,
+            "name": "AMD Radeon RX 7900 XTX",
+            "pci": "0000:03:00.0",
+            "bytes": 25753026560
+          },
+          "requested_precision": "float32",
+          "actual_precision": "torch.float32",
+          "precision_source": "model_parameter",
+          "model": "wav2vec2-large-xlsr-korean",
+          "model_revision": "629c9a3501c10ba128bf3fa1eebb12af3be03f61",
+          "cpu_fallback": false,
+          "versions": {
+            "torch": "2.9.1+rocm7.2.1",
+            "torchaudio": "2.9.1+rocm7.2.1",
+            "pyannote.audio": "4.0.4",
+            "transformers": "4.57.6",
+            "torchcodec": "0.8.1",
+            "rocm-sdk-core": "7.2.1",
+            "rocm-sdk-libraries-custom": "7.2.1",
+            "whisperx": "3.8.7rc1",
+            "hip": "7.2.53211-158bd99533"
+          },
+          "gpu_forwards": {
+            "acoustic": 60
+          },
+          "miopen_convolution": false,
+          "decoder": "ffmpeg-pcm",
+          "gpu_reserved_peak_bytes": 3344957440
+        },
+        "speakers": {
+          "requested_device": "amd-rocm",
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "physical_device": {
+            "index": 0,
+            "name": "AMD Radeon RX 7900 XTX",
+            "pci": "0000:03:00.0",
+            "bytes": 25753026560
+          },
+          "requested_precision": "float32",
+          "actual_precision": "torch.float32",
+          "precision_source": "segmentation_model_parameter",
+          "model": "pyannote-speaker-diarization-community-1",
+          "model_revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+          "cpu_fallback": false,
+          "versions": {
+            "torch": "2.9.1+rocm7.2.1",
+            "torchaudio": "2.9.1+rocm7.2.1",
+            "pyannote.audio": "4.0.4",
+            "transformers": "4.57.6",
+            "torchcodec": "0.8.1",
+            "rocm-sdk-core": "7.2.1",
+            "rocm-sdk-libraries-custom": "7.2.1",
+            "whisperx": "3.8.7rc1",
+            "hip": "7.2.53211-158bd99533"
+          },
+          "gpu_forwards": {
+            "segmentation": 56,
+            "embedding": 177
+          },
+          "miopen_convolution": false,
+          "decoder": "ffmpeg-pcm",
+          "gpu_reserved_peak_bytes": 2281701376
+        }
+      },
+      "outputs": [
+        "json",
+        "md",
+        "srt",
+        "txt"
+      ],
+      "cer": {
+        "reference_chars": 5730,
+        "errors": 603,
+        "cer_percent": 10.523560209424083
+      },
+      "compared_to_research": {
+        "asr_text_equal": true,
+        "joined_text_exact": true,
+        "asr_checkpoint_equal": true,
+        "unit_text_equal": true,
+        "units": [
+          1709,
+          1709
+        ],
+        "unknown_time": [
+          0,
+          0
+        ],
+        "unit_times": {
+          "n": 3418,
+          "different": 0,
+          "median_ms": 0.0,
+          "max_ms": 0
+        },
+        "unit_speaker_mismatch": 0,
+        "unknown_speaker": [
+          153,
+          153
+        ],
+        "turn_count": [
+          465,
+          465
+        ],
+        "speaker_count": [
+          2,
+          2
+        ],
+        "turn_label_order_equal": true,
+        "turn_times": {
+          "n": 930,
+          "different": 0,
+          "median_ms": 0.0,
+          "max_ms": 0
+        },
+        "exported": [
+          "json",
+          "md",
+          "srt",
+          "txt"
+        ],
+        "duration_ms": 1800000
+      }
+    },
+    "long-ko-62m-combo-cli-E": {
+      "after_vram": 0,
+      "after_ram": 32768,
+      "status": "completed",
+      "wall_s": 254.54266549999738,
+      "ram": 3215523840,
+      "vram": 3767406592,
+      "compute": 100.0,
+      "input_sha256": "f99c7b396f413b4dea810aacb78dadb11bbf9fd3279638d92f2c854adc6aaa38",
+      "error": null,
+      "optional_stages": {
+        "align": {
+          "status": "completed",
+          "seconds": 68.973,
+          "peak_bytes": 3296796672
+        },
+        "speakers": {
+          "status": "completed",
+          "seconds": 108.933,
+          "peak_bytes": 2625093632
+        }
+      },
+      "execution": {
+        "transcribe": {
+          "requested_device": "amd-rocm",
+          "actual_device": "cuda",
+          "backend": "amd-rocm",
+          "physical_device": {
+            "index": 0,
+            "name": "AMD Radeon RX 7900 XTX",
+            "pci": "0000:03:00.0",
+            "bytes": 25753026560
+          },
+          "requested_precision": "float16",
+          "actual_precision": "float16",
+          "model": "turbo",
+          "model_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+          "versions": {
+            "whisperx": "3.8.7rc1",
+            "faster-whisper": "1.2.0",
+            "ctranslate2": "4.9.2",
+            "torch": "2.8.0+cpu"
+          },
+          "cpu_fallback": false
+        },
+        "align": {
+          "requested_device": "amd-rocm",
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "physical_device": {
+            "index": 0,
+            "name": "AMD Radeon RX 7900 XTX",
+            "pci": "0000:03:00.0",
+            "bytes": 25753026560
+          },
+          "requested_precision": "float32",
+          "actual_precision": "torch.float32",
+          "precision_source": "model_parameter",
+          "model": "wav2vec2-large-xlsr-korean",
+          "model_revision": "629c9a3501c10ba128bf3fa1eebb12af3be03f61",
+          "cpu_fallback": false,
+          "versions": {
+            "torch": "2.9.1+rocm7.2.1",
+            "torchaudio": "2.9.1+rocm7.2.1",
+            "pyannote.audio": "4.0.4",
+            "transformers": "4.57.6",
+            "torchcodec": "0.8.1",
+            "rocm-sdk-core": "7.2.1",
+            "rocm-sdk-libraries-custom": "7.2.1",
+            "whisperx": "3.8.7rc1",
+            "hip": "7.2.53211-158bd99533"
+          },
+          "gpu_forwards": {
+            "acoustic": 124
+          },
+          "miopen_convolution": false,
+          "decoder": "ffmpeg-pcm",
+          "gpu_reserved_peak_bytes": 3344957440
+        },
+        "speakers": {
+          "requested_device": "amd-rocm",
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "physical_device": {
+            "index": 0,
+            "name": "AMD Radeon RX 7900 XTX",
+            "pci": "0000:03:00.0",
+            "bytes": 25753026560
+          },
+          "requested_precision": "float32",
+          "actual_precision": "torch.float32",
+          "precision_source": "segmentation_model_parameter",
+          "model": "pyannote-speaker-diarization-community-1",
+          "model_revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+          "cpu_fallback": false,
+          "versions": {
+            "torch": "2.9.1+rocm7.2.1",
+            "torchaudio": "2.9.1+rocm7.2.1",
+            "pyannote.audio": "4.0.4",
+            "transformers": "4.57.6",
+            "torchcodec": "0.8.1",
+            "rocm-sdk-core": "7.2.1",
+            "rocm-sdk-libraries-custom": "7.2.1",
+            "rocm": "7.2.1",
+            "rocm-sdk-devel": "7.2.1",
+            "torchvision": "0.24.1+rocm7.2.1",
+            "nltk": "3.9.4",
+            "whisperx": "3.8.7rc1",
+            "hip": "7.2.53211-158bd99533"
+          },
+          "gpu_forwards": {
+            "segmentation": 116,
+            "embedding": 357
+          },
+          "miopen_convolution": false,
+          "decoder": "ffmpeg-pcm",
+          "gpu_reserved_peak_bytes": 2281701376
+        }
+      },
+      "outputs": [
+        "json",
+        "md",
+        "srt",
+        "txt"
+      ],
+      "cer": {
+        "reference_chars": 11842,
+        "errors": 1279,
+        "cer_percent": 10.800540449248437
+      }
+    }
+  },
+  "extra_trials": {
+    "cpu-asr-optional-gpu": {
+      "status": "completed",
+      "code": null,
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe",
+        "align",
+        "speakers"
+      ],
+      "execution": {
+        "transcribe": {
+          "actual_device": "cpu",
+          "backend": "cpu",
+          "actual_precision": "int8_float32",
+          "cpu_fallback": false,
+          "gpu_forwards": null
+        },
+        "align": {
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "actual_precision": "torch.float32",
+          "cpu_fallback": false,
+          "gpu_forwards": {
+            "acoustic": 3
+          }
+        },
+        "speakers": {
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "actual_precision": "torch.float32",
+          "cpu_fallback": false,
+          "gpu_forwards": {
+            "segmentation": 3,
+            "embedding": 15
+          }
+        }
+      }
+    },
+    "offline-ko": {
+      "status": "completed",
+      "code": null,
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe",
+        "align",
+        "speakers"
+      ],
+      "execution": {
+        "transcribe": {
+          "actual_device": "cuda",
+          "backend": "amd-rocm",
+          "actual_precision": "float16",
+          "cpu_fallback": false,
+          "gpu_forwards": null
+        },
+        "align": {
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "actual_precision": "torch.float32",
+          "cpu_fallback": false,
+          "gpu_forwards": {
+            "acoustic": 3
+          }
+        },
+        "speakers": {
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "actual_precision": "torch.float32",
+          "cpu_fallback": false,
+          "gpu_forwards": {
+            "segmentation": 3,
+            "embedding": 15
+          }
+        }
+      }
+    },
+    "offline-en": {
+      "status": "completed",
+      "code": null,
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe",
+        "align"
+      ],
+      "execution": {
+        "transcribe": {
+          "actual_device": "cuda",
+          "backend": "amd-rocm",
+          "actual_precision": "float16",
+          "cpu_fallback": false,
+          "gpu_forwards": null
+        },
+        "align": {
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "actual_precision": "torch.float32",
+          "cpu_fallback": false,
+          "gpu_forwards": {
+            "acoustic": 1
+          }
+        }
+      }
+    },
+    "offline-ja": {
+      "status": "completed",
+      "code": null,
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe",
+        "align"
+      ],
+      "execution": {
+        "transcribe": {
+          "actual_device": "cuda",
+          "backend": "amd-rocm",
+          "actual_precision": "float16",
+          "cpu_fallback": false,
+          "gpu_forwards": null
+        },
+        "align": {
+          "actual_device": "cuda:0",
+          "backend": "torch-rocm",
+          "actual_precision": "torch.float32",
+          "cpu_fallback": false,
+          "gpu_forwards": {
+            "acoustic": 1
+          }
+        }
+      }
+    },
+    "gpu-candidate": {
+      "status": "completed",
+      "code": null,
+      "stage": "retry-segment",
+      "checkpoints": [],
+      "candidate_precision": "float16"
+    },
+    "missing-both": {
+      "status": "partial",
+      "code": "GPU_COMPONENT_MISSING",
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe"
+      ]
+    },
+    "one-stage-cpu": {
+      "status": "partial",
+      "code": "GPU_COMPONENT_MISSING",
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe",
+        "align"
+      ],
+      "execution": {
+        "transcribe": {
+          "actual_device": "cpu",
+          "backend": "cpu",
+          "actual_precision": "int8_float32",
+          "cpu_fallback": false,
+          "gpu_forwards": null
+        },
+        "align": {
+          "actual_device": "cpu",
+          "backend": "torch-cpu",
+          "actual_precision": "torch.float32",
+          "cpu_fallback": true,
+          "gpu_forwards": null
+        }
+      }
+    },
+    "other-stage-cpu": {
+      "status": "completed",
+      "code": null,
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe",
+        "align",
+        "speakers"
+      ],
+      "execution": {
+        "transcribe": {
+          "actual_device": "cpu",
+          "backend": "cpu",
+          "actual_precision": "int8_float32",
+          "cpu_fallback": false,
+          "gpu_forwards": null
+        },
+        "align": {
+          "actual_device": "cpu",
+          "backend": "torch-cpu",
+          "actual_precision": "torch.float32",
+          "cpu_fallback": true,
+          "gpu_forwards": null
+        },
+        "speakers": {
+          "actual_device": "cpu",
+          "backend": "torch-cpu",
+          "actual_precision": "torch.float32",
+          "cpu_fallback": true,
+          "gpu_forwards": null
+        }
+      }
+    },
+    "missing-model": {
+      "status": "partial",
+      "code": "MODEL_MISSING",
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe"
+      ]
+    },
+    "model-recovered": {
+      "status": "completed",
+      "code": null,
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe",
+        "speakers"
+      ]
+    },
+    "missing-library": {
+      "status": "partial",
+      "code": "GPU_COMPONENT_MISSING",
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe"
+      ]
+    },
+    "library-recovered": {
+      "status": "completed",
+      "code": null,
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe",
+        "align"
+      ]
+    },
+    "fault-init": {
+      "status": "partial",
+      "code": "GPU_INITIALIZATION_FAILED",
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe"
+      ]
+    },
+    "fault-oom": {
+      "status": "partial",
+      "code": "GPU_OUT_OF_MEMORY",
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe"
+      ]
+    },
+    "fault-crash": {
+      "status": "partial",
+      "code": "GPU_WORKER_CRASH",
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe"
+      ]
+    },
+    "recovered-init": {
+      "status": "completed",
+      "code": null,
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe",
+        "align"
+      ],
+      "execution": {
+        "transcribe": {
+          "actual_device": "cpu",
+          "backend": "cpu",
+          "actual_precision": "int8_float32",
+          "cpu_fallback": false,
+          "gpu_forwards": null
+        },
+        "align": {
+          "actual_device": "cpu",
+          "backend": "torch-cpu",
+          "actual_precision": "torch.float32",
+          "cpu_fallback": true,
+          "gpu_forwards": null
+        }
+      }
+    },
+    "recovered-oom": {
+      "status": "completed",
+      "code": null,
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe",
+        "speakers"
+      ],
+      "execution": {
+        "transcribe": {
+          "actual_device": "cpu",
+          "backend": "cpu",
+          "actual_precision": "int8_float32",
+          "cpu_fallback": false,
+          "gpu_forwards": null
+        },
+        "speakers": {
+          "actual_device": "cpu",
+          "backend": "torch-cpu",
+          "actual_precision": "torch.float32",
+          "cpu_fallback": true,
+          "gpu_forwards": null
+        }
+      }
+    },
+    "recovered-crash": {
+      "status": "completed",
+      "code": null,
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe",
+        "align"
+      ],
+      "execution": {
+        "transcribe": {
+          "actual_device": "cpu",
+          "backend": "cpu",
+          "actual_precision": "int8_float32",
+          "cpu_fallback": false,
+          "gpu_forwards": null
+        },
+        "align": {
+          "actual_device": "cpu",
+          "backend": "torch-cpu",
+          "actual_precision": "torch.float32",
+          "cpu_fallback": true,
+          "gpu_forwards": null
+        }
+      }
+    },
+    "missing-align": {
+      "status": "partial",
+      "code": "GPU_COMPONENT_MISSING",
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe",
+        "speakers"
+      ]
+    },
+    "recover-after-speakers": {
+      "status": "completed",
+      "code": null,
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe",
+        "speakers",
+        "align"
+      ],
+      "execution": {
+        "transcribe": {
+          "actual_device": "cpu",
+          "backend": "cpu",
+          "actual_precision": "int8_float32",
+          "cpu_fallback": false,
+          "gpu_forwards": null
+        },
+        "speakers": {
+          "actual_device": "cpu",
+          "backend": "torch-cpu",
+          "actual_precision": "torch.float32",
+          "cpu_fallback": false,
+          "gpu_forwards": null
+        },
+        "align": {
+          "actual_device": "cpu",
+          "backend": "torch-cpu",
+          "actual_precision": "torch.float32",
+          "cpu_fallback": true,
+          "gpu_forwards": null
+        }
+      }
+    },
+    "cancel-transcribe": {
+      "status": "cancelled",
+      "code": null,
+      "stage": "transcribe",
+      "checkpoints": []
+    },
+    "cancel-align": {
+      "status": "cancelled",
+      "code": null,
+      "stage": "align",
+      "checkpoints": [
+        "transcribe"
+      ]
+    },
+    "cancel-speakers": {
+      "status": "cancelled",
+      "code": null,
+      "stage": "speakers",
+      "checkpoints": [
+        "transcribe",
+        "align"
+      ]
+    },
+    "resume-all": {
+      "status": "completed",
+      "code": null,
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe",
+        "align",
+        "speakers"
+      ]
+    },
+    "backup-status": {
+      "status": "completed",
+      "code": null,
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe"
+      ]
+    },
+    "backup-view": {
+      "status": "completed",
+      "code": null,
+      "stage": "view",
+      "checkpoints": []
+    },
+    "backup-review": {
+      "status": "completed",
+      "code": null,
+      "stage": "review",
+      "checkpoints": []
+    },
+    "backup-export": {
+      "status": "completed",
+      "code": null,
+      "stage": "completed",
+      "checkpoints": [
+        "transcribe"
+      ]
+    }
+  },
+  "offline": {
+    "container": true,
+    "connection_error": 10013,
+    "successful": [
+      "ko",
+      "en",
+      "ja",
+      "partial"
+    ]
+  },
+  "raw_sha256": {
+    "additional.py": "ed881492e91c853d9f8d5b96f32bda8c194fe6c629956a6a49eb1e24e3b5fec6",
+    "after_performance.py": "6fbdd560f564815bef42c25e5515a693ed73c3ebebd5759f6c2314a5f6154d8b",
+    "approved-A.json": "c52f13bf3433f8fb1b6783686f669e8735f2fe5dc0ddef2d401cb8dd32813751",
+    "approved-B.json": "69b2c5279392b37b155b006911589ffdd62ea723689b8c13fae8511bdbac6fa3",
+    "approved-C.json": "06801e9499c8b24e0853e0dca9b59eab22f662d300f8591b015cdad9c7e60a19",
+    "approved-D.json": "33b3ff6fda6702ab1f7015769e6a21ed23725507850dbdb75231c509eada4bd8",
+    "approved-E.json": "4509bbeea4becd8443cb6a8069e1f7f50e339be0b95adcb8b3ab155a30040233",
+    "approved30.json": "76de5cdda5751f843f5813e60f5dc7d3edf57136b611c24685b4b9506459df79",
+    "assess.py": "9ba58d5bcf342c6beb4ad89b65d46050e82e5ac7179588dca700cbf62d5bd32e",
+    "assessment.json": "1e429d107b177ef829e6b969e8f18ac7ab7e2e50d0162f14ec28f1a0217a6184",
+    "backup-export.json": "200c8d1fb29cbbf60c5ad6d7db8c7ab0f9b0fc2fff01fc520d6129fbeaacd48f",
+    "backup-export.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backup-review.json": "88df03a262004ed11e6c47928b5d574c5ed45cebda4c531b14aa076effcb14c2",
+    "backup-review.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backup-status.json": "8db47e1e98ab73b43fb99f77c727572fd611c22b04c216aed1ecc456b75e4ff9",
+    "backup-status.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backup-view.json": "f92c9133aa3ea1094f6df9bd3c19ccc788cdca94fef2a04f8b1b0dbdd88c07f8",
+    "backup-view.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cancel-align.json": "ea847f6c0b193803029f6101c584a67986d15dc4af2a191242f89a7a2dd36dc7",
+    "cancel-align.log": "518cff67395a9ec082eafd3d6cbb04cd955676031147fdd133d524fff2cf212d",
+    "cancel-request-align.json": "5a811839220e0a92cde24adc91474f24d103b8a25bd849e6e63aca729a66a1b5",
+    "cancel-request-align.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cancel-request-speakers.json": "90395aa28ade14c960d20a48c398ceebdbd4158d493b00d6db3b3f364f713025",
+    "cancel-request-speakers.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cancel-request-transcribe.json": "7fb65d9fa918717dece4703f6ea710dee8a3b3a49c4c27eb9d8ed3fe8fd25c3e",
+    "cancel-request-transcribe.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cancel-speakers.json": "14db9bca40f442d209170943b77cc1c764c9607e4f7b486f0068b128eaf108db",
+    "cancel-speakers.log": "3c6b53e1d969d7d9d2d43cdeb543ef9f778b6fd78e1c158fd59ce6f96f789af5",
+    "cancel-transcribe.json": "9c0e2b8e2c677b844ebcc0dc41bdeb3d069b86b5caadbbc6dd315d30bf4fb7f2",
+    "cancel-transcribe.log": "dc99b7cc87cbbff45b3f8514dfad59586fc2c690491c3df9510df3731f128f3d",
+    "checks.py": "a9859d14bfae23ac7c30f86c19e891c5d7938b45aaeb75724db5bcdf6144ceca",
+    "combo-cli-A.json": "6be660722cbf1f0108a9b3f002583cd8cff16da58fa11f51ed8e6a7ce04824c5",
+    "combo-cli-A.log": "1e508a1fd30b2005120c31eb1ecad6f3f6a61e8c025f84a64b3d82960fa0a84d",
+    "combo-cli-A.meter.json": "f5530429922a747d7a6f2b582e75a93553f06b66261e3b3f735a2fc2745dafe4",
+    "combo-cli-A.samples.json": "80b591ab03cadcf8ae05c95bb1a0d9140fd4e4318f9eace07592ffd2fc97ac1a",
+    "combo-cli-B.json": "167bee8fc294f3417f247aaec23cc467889e49d54ba937a249d7d06b01185772",
+    "combo-cli-B.log": "a84313092694b1a9414e1f7b29883f675235b411cb72a63048911a0e8fbff27d",
+    "combo-cli-B.meter.json": "890c3b2a08658a1d8a1770a3b9c7c82fb1d716123101d5eca35d54ac707bbd8e",
+    "combo-cli-B.samples.json": "e9b6796cf5998b518f361e9032154843d18495bd6cf2933e83c97d269223f3cd",
+    "combo-cli-C.json": "3cb7607fb2761d71dfb0a92a09b1469b853e232ab2ea037831de1dab05f8b278",
+    "combo-cli-C.log": "7a4e12c52cfb41758d093de050c01e556fdae4c67182ae001a7380e7bea05849",
+    "combo-cli-C.meter.json": "30631a2caf54b522a2d2528e0442611c6b675bb2c6ac3f8fe515d910fd9a74b1",
+    "combo-cli-C.samples.json": "71345b6cb801e5e416c2533c2dbaf8dedb555824dfcc602bfae6525738f10d8e",
+    "combo-cli-D.json": "7b48f9404ed4daab2798c88ed9f91d91be9798a61af1c7c8a5e7a3dd3f8ca7da",
+    "combo-cli-D.log": "be1690ec1b87fe72e149d8fac082e407c94604b9e8f30ef8e6f68f006083bd47",
+    "combo-cli-D.meter.json": "01e5a357c571add93541115d4857b079cb2ef77959af50a5aac5be6b4ae65603",
+    "combo-cli-D.samples.json": "a68b854669ba35245c85d420f908e920de892a040b8ad05e70bce4707185e766",
+    "combo-dev-E.json": "3651c343f20f05aadb693ebe592f7bac1b880a502bd15c732617c119c773e9a1",
+    "combo-dev-E.log": "cdd2d068c723734d5326aeb1ae97d1a8d9848f99ac1e9945a2298084f6537b05",
+    "combo-dev-E.meter.json": "1bee8a7e09e53379378e7ce526f1286a23dc557a613724549bd83334ee45cdca",
+    "combo-dev-E.samples.json": "14c3ed4d3d7765a5d7137071efc9aecdbfe95edd7dffea45659bb5c490fa0acf",
+    "contract.py": "8790e02fb18c7e8fbec99f5f88b1a39122fc3c5326d9c275d3f78f2fad476883",
+    "cpu-absent-devices.json": "d069991eb6741e1b9e88e3d1e487fec29a97b65fbaa620fd1962cf8de340c4d4",
+    "cpu-absent-devices.stderr": "d340041f56f6aa7c37ca89e6db344713e35f2d442afef924f6b52b3bca516b5f",
+    "cpu-asr-optional-gpu.json": "7134c37110cd7125b5c9696f0f2c909c8b015b54e72c950ef00c5b05b1ee0479",
+    "cpu-asr-optional-gpu.stderr": "6550cc4cf79bd18cb517cfef38a4e3e1761a6c131ee151d23e83bd3eb5720c15",
+    "cpu_plus.py": "d30be37076d74d78ae864465cbc9da83b7af3f691e748387cf713015fe993f90",
+    "fault-crash.json": "eba3e0cbe0c2aeff2e4f104d49c083426c76725c3978d9d8fb97dff531342158",
+    "fault-crash.stderr": "c852b3386584be275f1c0abe43ce2a08bcf7d679cb2719b1d1ab998c1be33d7b",
+    "fault-init.json": "933ab6e8efeb1be9e5d50bf8bce08a2f4271c14775a59efa430f22482b5f71b0",
+    "fault-init.stderr": "88ba1da1e88149acf1c0fc943bd5d77f4e87180007e3c09e3e1c3f8df03cac49",
+    "fault-oom.json": "a61c6355da869300773ce291c08a31aaa1af355f418f9254ee063555e26f34c5",
+    "fault-oom.stderr": "fd98d7917a9972fb08d13279ee738f602cf2db373489bb5e7d89eaebc4d97a8d",
+    "finish_index.py": "bd960a285eee2aceaaa5205b8a1680263b11563d1315376e1c4e692239722c09",
+    "gpu-candidate.json": "4bdd1fe37b15118ad60b0fc6a0b98466c5fd605b45c763b18ae23b60a36c2c9b",
+    "gpu-candidate.stderr": "d340041f56f6aa7c37ca89e6db344713e35f2d442afef924f6b52b3bca516b5f",
+    "inventory.py": "37777fb7628aad3a9b33503f11a5972673f0e8aae671d72b43fd5cee6494b5ca",
+    "library-recovered.json": "e2eb1bfda6104b69fc64d70def07731005783bf0a86eda8a9997a80fbd6ab1d0",
+    "library-recovered.stderr": "525ed724a28dbfae6a4ee78958764c90c7959f8e133bbac6fab8548b4c08a85a",
+    "long-ko-30m-combo-cli-E.json": "7810f9a90f80d1c5a0ed73a18751fae2cf60a259312cd746a3151d78c6af758b",
+    "long-ko-30m-combo-cli-E.log": "c772a1a227093f82dad1285fb85469077788c0486f52d026bc6ef926c780c35a",
+    "long-ko-30m-combo-cli-E.meter.json": "94a42de24953746323565ad8cab4d89b2f665edc7ebcaaaed206fa8307622556",
+    "long-ko-30m-combo-cli-E.samples.json": "59230af60f7c5022c3299140d3936e94f84ea5bcd3a0c60c039e3a9de2bd5684",
+    "long-ko-62m-combo-cli-E.json": "fe31a22e38e4b992b2386e1d4f720b9165e88c5b752345e91e192c3d6a7b193e",
+    "long-ko-62m-combo-cli-E.log": "30cfe732878d491ef9d1256b30f3a4dc72f51ba033ef553657f665358d86994e",
+    "long-ko-62m-combo-cli-E.meter.json": "e5f3c0a055cf3e46da6947edccfc13fef35a9cebcc9a03ebff39d986cbd1d365",
+    "long-ko-62m-combo-cli-E.samples.json": "7a8b636b428a7b807d7c0a1a21ba0f3df69e621055f6dfc446b8415843805757",
+    "missing-align.json": "f554a43a1bbbc3b688bd07ea2cfce6c402d199520a7be404613067d502abc96c",
+    "missing-align.stderr": "65b03d35cbab78b67ed6d6b6f510d8182892743d483acac5365353c464d3f858",
+    "missing-both.json": "fb3a5bdf366cefa678e442284b50ed9916e8856797cb2aa0d460c748d79c35df",
+    "missing-both.stderr": "473ba9f3257c486e82e3c7856c0f031495081f0c5f65ec21768a6176b6e21e7f",
+    "missing-library.json": "baf7089a241b4dc274052b1ae1e617c4921ca80370bb9510ebb7e196735fa507",
+    "missing-library.stderr": "08bab47995c0025df6df1a3cf115384e96fc7d22a4d8108f950e4d712cefdfde",
+    "missing-model.json": "88fcf762a3c3190b403f5a806bc7303a47be3e73020c8411e83011ec2188a1f1",
+    "missing-model.stderr": "ba99bed8a23b022dd89030c97015b9072a7e660615ac5b285dadc352549eef32",
+    "model-recovered.json": "33d6958d0fe1357decfd7a1f56721c94d49bb6add1a815d81e6d409b39dd108e",
+    "model-recovered.stderr": "1c26be8af1c0941fa08891c96b1f4182b9cd1119ce2c24d9895d628fab0d28d2",
+    "new-install.log": "10366f1d2d20ef9ae01372df203f62cc7b028d7457094b11e0d712b322c37baa",
+    "offline-en.json": "4030d91f8dc6cc80d1382934ad207d957a4c0fbbdc1ba845ef6295151a6798cf",
+    "offline-en.stderr": "85bdd85994db5775de19a688481ab89e9d29d58ce46112763f692e9e8d776dd7",
+    "offline-evidence.json": "0afc7669cfb7cef5ed928638a1df68e0ab52dbc48b8da98c62708dd51b31e242",
+    "offline-ja.json": "579a45c61f3bf24b308a521fd22d1bc1dba0791935d49b39de4da158109808e4",
+    "offline-ja.stderr": "abf9ed8bbc4d08a3fedce8b7d2a25f2653cc5a41137b30d0daf1ff7e942ff0ce",
+    "offline-ko.json": "d87fe1b55bede2a2c6ef077766ad6463f1331b38bb2c1a3a0d14e119049caf20",
+    "offline-ko.stderr": "b7737c4ac997f587cec86e745252f387254be18d474935bba420eba31a25207b",
+    "one-stage-cpu.json": "115b2766334a4435a1e46e05bf0243a0dd2292f91482718078d65506dda9ea88",
+    "one-stage-cpu.stderr": "0165c0a3ed9c5a1e3ba99c389b594b7401697c09ce21f61c2b8c64b166b202c7",
+    "other-stage-cpu.json": "5403f3e87a8820817ccef28ca9e4f3d02303d70e2b78132ddf8190a52d5d3107",
+    "other-stage-cpu.stderr": "9657547628a98d2716a55fdf519bbcb33b8d6898f7e52b859c4373b74d875a04",
+    "performance.py": "61d72ae82968efb49cc855495ed75f27531a889c21c7a873a71b688645816b8d",
+    "post-commit-regression.log": "a4048afdcaf9fe5637aa79806f2cf4954d7b77f4e0736ae989ac86ac740c797a",
+    "publish.py": "c3d81e332231bca86a20f63e6ce57263464651eeecce88761dce3ed0f8721cc0",
+    "recover-after-speakers.json": "dd4b6969e80d57c7370e71973210de6ef3b8dc77d97ce367585b7379b5de598e",
+    "recover-after-speakers.stderr": "ecb4159d0715e00abc3dded22f90f0601d7bfcef6c54169216e3b5a2dba6e4ce",
+    "recovered-crash.json": "5c291a727e82c45c3ffaef55f84ed408451d5c5468401cde475e0ba923c6b211",
+    "recovered-crash.stderr": "b949d14159ce7c8b2fc0c4959fca87dbd9ceb6da336c3e1e946a7eda1b1f0188",
+    "recovered-init.json": "85ddd6e0ff7979a25eb1faa4cddab905cec165f8f75c5395f4acf34137ecbece",
+    "recovered-init.stderr": "254410025f93ddde373c11ad4eaa7739fd1fc2152c475aa5ddf38151947d7b48",
+    "recovered-oom.json": "5404973fad332251f16ec084e53186b454582151d5ce664bb65ae1c621aad155",
+    "recovered-oom.stderr": "41de861791c7b141c3887761bfe4e69aa6215e649c1b33aa76dfe398f9b2d5fc",
+    "recovery.py": "541701b64a7e168d4e1d8166b8aa82185d86b7828cbfefbc45beca3c5ab2cd62",
+    "regression-desktop.log": "19a1aa189e9c62db2525ed05b144680ffca5d246630b8220feeb3ba9e033770d",
+    "regression-final.log": "3cccc83e610cdae11c22ec9b0d952dd7ba65f7d75502a6403db2287d6b4f7453",
+    "regression-fixed.log": "a21e081d83a9027b51a60851f7c8c458ff6bb1962ae90f931a1e0ba0cbf6664c",
+    "regression-release.log": "ef1b3a9e62304a2fd41907eff97c9d0e70a0672973e6cbae1c5966a8cf07a7cd",
+    "regression.log": "520cee2d10952de81808db8201eca00338a809962b20f59bc767b626b1fc2d7a",
+    "resume-all.json": "17b9bf4e7e24448e3e8854a3b0fa1ce679f67850014f33ec225baed23cf0fa1b",
+    "resume-all.stderr": "e83c596d5011345f254a67e552a9aa9d68afe1966b8c439c0989ffa00e5a158d",
+    "run.py": "f33524c1f89b1873663b7f84d1a782b56b30d0537f64a0b46bcfef5307f7b120",
+    "sizes.json": "89383277d88892bd159dd35131c054cbdc9209eacf94c54319143163bf0a5c65",
+    "stage-schema.json": "1006d34516a20aa1e5554e136e5c7b4068c4c31526d8fbce76ef6e403799a165",
+    "stage-schema.stderr": "d340041f56f6aa7c37ca89e6db344713e35f2d442afef924f6b52b3bca516b5f",
+    "validate-missing.json": "439ee4db23c75bbe68420d1542d516ceeddc8742fc009cd08bd81ba613b110dd",
+    "validate-missing.stderr": "d340041f56f6aa7c37ca89e6db344713e35f2d442afef924f6b52b3bca516b5f",
+    "validate-stage.json": "960b59dcc8a6c4ac5be903db6d9e08c4d311ff5e7a96c2886c5030a11db4cb94",
+    "validate-stage.stderr": "d340041f56f6aa7c37ca89e6db344713e35f2d442afef924f6b52b3bca516b5f"
+  },
+  "regression": "53"
+}

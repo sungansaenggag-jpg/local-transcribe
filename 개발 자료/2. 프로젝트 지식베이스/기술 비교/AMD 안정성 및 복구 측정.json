@@ -1,0 +1,445 @@
+{
+  "research_base": "3fafcf5",
+  "product": "a814767",
+  "cases": {
+    "offline": {
+      "status": "completed",
+      "wall_seconds": 75.62,
+      "observed_compute_peak": null,
+      "observed_pid_dedicated_bytes": null,
+      "ram_sample_peak_bytes": 2797920256,
+      "error_code": null,
+      "metrics_sha256": "058efd0347de0536bce29eee2b5a19bc16381b2fafbe04157b0f65762a8ca871",
+      "trace_sha256": "346d5ed8269505ffb30b23d78d8632b4491b700fe39da079a3e542a3ea010885",
+      "samples_sha256": "c5eb560fb9edef5b542ed04265c2d39a2ef2c3c33e75d303adf0d52d91f28e2b"
+    },
+    "mixed": {
+      "status": "completed",
+      "wall_seconds": 74.968,
+      "observed_compute_peak": 87.104,
+      "observed_pid_dedicated_bytes": 2972614656.0,
+      "ram_sample_peak_bytes": 2756988928,
+      "error_code": null,
+      "metrics_sha256": "5447dfff9be1b70afbad5fafe6e7fd6745062991328e6d2fdefc2f507338a977",
+      "trace_sha256": "940510c6c5fae83023b487366725155878837b592fc8a8ce22ab54078c36331c",
+      "samples_sha256": "ed9be5e90d98aca2bb6b0a02970779e30b54961c3a0c00351922c74795eec876"
+    },
+    "gpu-candidate": {
+      "status": "completed",
+      "wall_seconds": 9.259,
+      "observed_compute_peak": 82.984,
+      "observed_pid_dedicated_bytes": 2912706560.0,
+      "ram_sample_peak_bytes": 2262126592,
+      "error_code": null,
+      "metrics_sha256": "4d21cc1583019a272189d70429307e427e7dd87623120b25237ef9020e34cdbf",
+      "trace_sha256": "b7837d493c5655aa729e7bd1f6bd7e2c3173a41e855820baaa9ca4ec5559034a",
+      "samples_sha256": "a42be319338d9deb8db702e917eb416facbe98234f45297aa47a7c96745f2414"
+    },
+    "candidate-oom": {
+      "status": "failed",
+      "wall_seconds": 6.814,
+      "observed_compute_peak": 0,
+      "observed_pid_dedicated_bytes": 0,
+      "ram_sample_peak_bytes": 580096000,
+      "error_code": "WORKER_FAILED",
+      "metrics_sha256": "91b1f71efe56d2cfbbb390c28be7a1a7d8eea85ba7f3103be7dc6815c07d335d",
+      "trace_sha256": "4f2dee26ece406d0542ee41bc263ce0feeb3dcef30bf569aee888725ac384c5e",
+      "samples_sha256": "10b1cb5f5a0d1c80a2cd48f0feae21312308503629e42356a64a6cb13551d326"
+    },
+    "init": {
+      "status": "failed",
+      "wall_seconds": 3.363,
+      "observed_compute_peak": 0,
+      "observed_pid_dedicated_bytes": 0,
+      "ram_sample_peak_bytes": 0,
+      "error_code": "WORKER_FAILED",
+      "metrics_sha256": "267d27961572932999c96a4766591b04ffdb6e962294199ed2209e09fddac22c",
+      "trace_sha256": "07508db1e2191935b248c2ed5184e930691020a927c2c4e7b19a94e85c800327",
+      "samples_sha256": "312aad5e243edae195c083c94b90c6702dbb04057fb8cef7b9cfac48c560637d"
+    },
+    "no-device": {
+      "status": "failed",
+      "wall_seconds": 4.092,
+      "observed_compute_peak": null,
+      "observed_pid_dedicated_bytes": null,
+      "ram_sample_peak_bytes": 26329088,
+      "error_code": "WORKER_FAILED",
+      "metrics_sha256": "03753ade2f96b977e4a4d4e8d40370e3299b7f3a308c0c5cafc11859bbaa6437",
+      "trace_sha256": "44b4a1d5921b5747ad9adbfd1c0d5478d9ae2e812d5bed1c126272beaaf95438",
+      "samples_sha256": "78ab6686c671e63d051a154f8bf3d6f7cd2b874cfb50e0bde23dccb23afe2d10"
+    },
+    "missing-dll": {
+      "status": "failed",
+      "wall_seconds": 3.363,
+      "observed_compute_peak": 0,
+      "observed_pid_dedicated_bytes": 0,
+      "ram_sample_peak_bytes": 0,
+      "error_code": "WORKER_FAILED",
+      "metrics_sha256": "4038a64208be70f0915ae566c3e68a150e759756b1a17e76a21ee1668c13b9ef",
+      "trace_sha256": "9de1fc1b0142062b1ac6fc411d6c4b2df990c88f4346be10c2c9fac08454b33e",
+      "samples_sha256": "f068844c4842fafb2d9066754e54d8d6dc9d89f2e74cbc6023139306923c5480"
+    },
+    "missing-model": {
+      "status": "failed",
+      "wall_seconds": 6.815,
+      "observed_compute_peak": 0,
+      "observed_pid_dedicated_bytes": 0,
+      "ram_sample_peak_bytes": 594567168,
+      "error_code": "WORKER_FAILED",
+      "metrics_sha256": "d43cc594279d8e728bc204d1d0f9712acc6f50feb844609f2e9525fd29640c23",
+      "trace_sha256": "1424c382fc3cdcc4f5e563e6113c08d4ede66205c749430fdc62ffbe64acc136",
+      "samples_sha256": "eff45e69f51eebaa69059a10f0436f4759046098f92d296094653442e6318140"
+    },
+    "oom": {
+      "status": "failed",
+      "wall_seconds": 6.817,
+      "observed_compute_peak": 0,
+      "observed_pid_dedicated_bytes": 0,
+      "ram_sample_peak_bytes": 595341312,
+      "error_code": "WORKER_FAILED",
+      "metrics_sha256": "e1aab4d42a8a0d36fba014e10fc601722209bb5e43a6dac158a14e140ff0afd1",
+      "trace_sha256": "46b8f93d6a8cb4af9059f9a4979c1b07fe93616d54adb552ecb9e67d1a83a412",
+      "samples_sha256": "a1c7141df03676e4e8aeecd80d3763ddeca8ebfdb9f7ed3fce24a933b2f36fca"
+    },
+    "crash": {
+      "status": "failed",
+      "wall_seconds": 158.565,
+      "observed_compute_peak": 75.737,
+      "observed_pid_dedicated_bytes": 2844286976.0,
+      "ram_sample_peak_bytes": 2747371520,
+      "error_code": "WORKER_FAILED",
+      "metrics_sha256": "c9db6b3d484b11727e73f804de927ebf7b95748e74a5b328c6e2033b1de9d05f",
+      "trace_sha256": "5dd2238867aa0bf8ae2d6e6953b283bfff63fb8886fe1d926d94a43edad87044",
+      "samples_sha256": "c95652b508a19dfd4be1e94e9dae596f4eed6044f93205f71d80d458fc0149f1"
+    },
+    "crash-resume": {
+      "status": "completed",
+      "wall_seconds": 19.119,
+      "observed_compute_peak": 79.708,
+      "observed_pid_dedicated_bytes": 2934333440.0,
+      "ram_sample_peak_bytes": 2758389760,
+      "error_code": null,
+      "metrics_sha256": "913794e8f2c5b078196f923ea47668f6adab86aca5b91cfa3a091ecb5d476eb0",
+      "trace_sha256": "404ca2ade67912489971b464c26cd70f81d38b00f65c4790efeb454e15ad681a",
+      "samples_sha256": "57a1655398842c3e168587417f33eaf4557df3e088858c950c0a85f78eb52c69"
+    },
+    "same-job-cpu": {
+      "status": "failed",
+      "wall_seconds": 0.183,
+      "observed_compute_peak": 0,
+      "observed_pid_dedicated_bytes": 0,
+      "ram_sample_peak_bytes": 0,
+      "error_code": "UNSUPPORTED_OPTION",
+      "metrics_sha256": "7183edd7973c7ca4b96c6133fafe2baf2a4a98d7e765b52c583a547ecfdc381a",
+      "trace_sha256": "f1a79b9a71e6477839bfdcfd75cb65344abda63010e494c275bedc95a9e9cafa",
+      "samples_sha256": "36568019f50716da1fcd81b58c1e8d24b3f49ca40ce3ef24dfbdea4f2d8e7725"
+    },
+    "cpu-retry": {
+      "status": "completed",
+      "wall_seconds": 21.635,
+      "observed_compute_peak": 0,
+      "observed_pid_dedicated_bytes": 0,
+      "ram_sample_peak_bytes": 2424561664,
+      "error_code": null,
+      "metrics_sha256": "e333fa7846af1e857418d2d309f33d01178fb211223dee39156ed51d805a68e8",
+      "trace_sha256": "58d73dc17f7a4ecae3a19323e96495d720bdcecd955a33c70d0b71510c90ca33",
+      "samples_sha256": "525be15bcf50df038f1546252755c8db50b6fd43e3a409e5024b80e5126e113e"
+    },
+    "installed-cpu-retry": {
+      "status": "completed",
+      "wall_seconds": 29.649,
+      "observed_compute_peak": null,
+      "observed_pid_dedicated_bytes": null,
+      "ram_sample_peak_bytes": 2420183040,
+      "error_code": null,
+      "metrics_sha256": "2b1c48c3c886034aa43eb2415647edb0b2557a4f6506e430c25955d1292003aa",
+      "trace_sha256": "7ab03bf1f3d5ab2bddb65c5eeb87124ab357beaef9a53be6a59a06bce4db068e",
+      "samples_sha256": "c94e5442f3e8f2e6a0cf4dcfdff675055038cb8072245766329cbb9bf5422fb1"
+    },
+    "checkpoint-interrupt": {
+      "status": "partial",
+      "wall_seconds": 36.336,
+      "observed_compute_peak": 85.879,
+      "observed_pid_dedicated_bytes": 2972614656.0,
+      "ram_sample_peak_bytes": 2759151616,
+      "error_code": "WORKER_FAILED",
+      "metrics_sha256": "34f473c730ed073587b653afaae9caddec74700e1c43ca7543ed7a2812c1beb7",
+      "trace_sha256": "a5c024389e88e2deb7451561f5d1da560596d7b26b69d77a46f711d4e0d6add2",
+      "samples_sha256": "7caf3535b6fcd56fc23f42e8b00636ecf7628c99635f487b872b03ff3ff7746d"
+    },
+    "checkpoint-resume": {
+      "status": "completed",
+      "wall_seconds": 19.122,
+      "observed_compute_peak": 0,
+      "observed_pid_dedicated_bytes": 0,
+      "ram_sample_peak_bytes": 0,
+      "error_code": null,
+      "metrics_sha256": "f7827568bf392454e45fe267f26a48ba88f9a4e165aedb6b00eb44be9e3d8778",
+      "trace_sha256": "a55efb74481642464802c3e0ca6f6532aad817e3e27143cb279ce6a5e6afb41a",
+      "samples_sha256": "55b12c3f24fb02f03728bce7356359c1401336aa14c9f8f3f861ab601a26597c"
+    },
+    "cancel": {
+      "status": "cancelled",
+      "wall_seconds": 19.978,
+      "observed_compute_peak": 84.785,
+      "observed_pid_dedicated_bytes": 2972614656.0,
+      "ram_sample_peak_bytes": 2769092608,
+      "error_code": null,
+      "metrics_sha256": "89cad230f6f9335a19d353dc1260a3d20aa542f3489fa941e2ab71a5ce6627e3",
+      "trace_sha256": "e673fe9c67bf8c0e50e9c41eea9494f610bb87d3fdcb47b9962adfcc1a003fc1",
+      "samples_sha256": "6d84174ad9def68742f484661ead2d43cd38392b0da92a91d26785b73f6d7b47"
+    },
+    "cancel-resume": {
+      "status": "completed",
+      "wall_seconds": 21.643,
+      "observed_compute_peak": 87.378,
+      "observed_pid_dedicated_bytes": 2972614656.0,
+      "ram_sample_peak_bytes": 2766602240,
+      "error_code": null,
+      "metrics_sha256": "1bd5eed72dc0db0630d9e0a0b79e27fbd14f2732d1661982f4514a31aeac9a83",
+      "trace_sha256": "320cec56a701f947993e8fb62d3ad1f9216dd8a2f0cc22610dbb2e6484a3a25e",
+      "samples_sha256": "f723a5b4d401ff789f03dce83f9dbe55f075fdffdbd9e87dfc333447b25665dc"
+    }
+  },
+  "hardware": [
+    {
+      "index": 0,
+      "name": "AMD Radeon RX 7900 XTX",
+      "pci": "0000:03:00.0",
+      "bytes": 25753026560
+    }
+  ],
+  "precision": [
+    "bfloat16",
+    "float16",
+    "float32",
+    "int8",
+    "int8_bfloat16",
+    "int8_float16",
+    "int8_float32"
+  ],
+  "mixed": {
+    "seconds": 74.96789410000201,
+    "stages": {
+      "align": {
+        "status": "completed",
+        "seconds": 26.21,
+        "peak_bytes": 3793620992
+      },
+      "speakers": {
+        "status": "completed",
+        "seconds": 27.06,
+        "peak_bytes": 3192885248
+      }
+    },
+    "direct": 8,
+    "joined": 8,
+    "turns": 8,
+    "timed": 81,
+    "labels": 2
+  },
+  "asr_worker_seconds": 16.665,
+  "candidate": {
+    "actual": "float16",
+    "recorded": "int8",
+    "segments": 1,
+    "words": 14,
+    "untouched_exports": true,
+    "unchanged_candidates": true,
+    "seconds": 9.258590199999162
+  },
+  "verified_code": {
+    "runtime.py": "62595b2287e2b6a05aa7a0029eb609bed9a896912deb36c95b08bcfbf0b11c65",
+    "cli.py": "c1cc9f5af0ab811e7bd5c1cf1eb71780b1bb8c378948529361012570adb3974f",
+    "worker.py": "d83666c569e83bb3c224bb44a88af7c2959579116b2e21fb87ba9b9124f00b9c",
+    "jobs.py": "00980b3dd47703030ce8cfe7c24be8f8b753c73f1fbca9f3ae3a318ee536f0fd",
+    "candidates.py": "64c3af1155264de8e1058f361d4e991b0afaa35436e9f9ae9f7fa81bc6651f20",
+    "outputs.py": "36b8fcaca8f69337a7741060b5b41c11ce603335f60136dd30a13317987ac117",
+    "execution.py": "239557e6d367c28a00f3d736753e5257fe3b8faa6d9b9868641ba6e1245a1c31",
+    "retry_asr.py": "24e7def8a3e09bd9cdcd6d0023bdcbbbfbd440b981e0e3ae9c76613ac0843794",
+    "alignment_stage.py": "c85b36d2679f5bf6e13f7979a82f3e21d2ffd3d7de6790131bf124251f8e7bcd",
+    "speaker_stage.py": "33456980945fa6699c339643fb361236bacc7f868d8e6831cee2566cedfc67c2"
+  },
+  "os_isolation": {
+    "container": true,
+    "net_caps": 0,
+    "tcp": 10013,
+    "dns": {
+      "error": "TimeoutError",
+      "winerror": null
+    }
+  },
+  "hip_error": {
+    "name": "hipErrorOutOfMemory",
+    "code": 2,
+    "bytes": 1152921504606846976,
+    "null": true
+  },
+  "checkpoint": {
+    "previous_files_unchanged": true,
+    "asr_skipped": true,
+    "decoded_unchanged": true,
+    "new_revision": true
+  },
+  "crash_intervention": {
+    "elapsed": 140.12640380000084,
+    "exit_code": 73,
+    "before": 258,
+    "terminate": 1,
+    "error": null,
+    "after": 0
+  },
+  "cpu_install": {
+    "files": 46489,
+    "manifest": "4e149af04e334e02accc5d7acf4d78cfc132dab8125821eff24edf8627a59fc2",
+    "entry_digests": [
+      "e6c07188984d41b80f822dcdaeaceeb217cdf977f18f79c421a3a53edba895c3",
+      "c2a933043b4db2de21e1dcba94a5cfa8ef39e3ddfdfd14be2b9bc2e1cd55be2b",
+      "59711b297bde2d644e4d5875231208818041fc494e132ceaa49b4faf19efa505",
+      "ecec022994e56d085351d5d4ff309db9017311680fc9171783b737139c739a6e"
+    ],
+    "same_install": true,
+    "old_job_unchanged": true,
+    "seconds": 29.64866439999969
+  },
+  "memory_probe": {
+    "ready": {
+      "ready": true,
+      "step": "completed",
+      "versions": {
+        "ctranslate2": "4.9.2",
+        "faster-whisper": "1.2.0",
+        "rocm-sdk-core": "7.2.0.dev0",
+        "rocm-sdk-libraries-custom": "7.2.0.dev0"
+      },
+      "verified_native_files": 8,
+      "verified_model_files": 9,
+      "devices": [
+        {
+          "index": 0,
+          "name": "AMD Radeon RX 7900 XTX",
+          "pci": "0000:03:00.0",
+          "bytes": 25753026560
+        }
+      ],
+      "device_index": 0,
+      "compute_types": [
+        "bfloat16",
+        "float16",
+        "float32",
+        "int8",
+        "int8_bfloat16",
+        "int8_float16",
+        "int8_float32"
+      ],
+      "backend": "CTranslate2 ROCm",
+      "actual": "float16",
+      "segments": 1,
+      "verified_loaded_modules": 4
+    },
+    "baseline_free": [
+      25596395520,
+      25596395520,
+      25596395520
+    ],
+    "minimum_free": 25596395520,
+    "peak_ram": 2264375296,
+    "peak_vram": 2844286976.0,
+    "compute": 77.919,
+    "after": [
+      [
+        25596395520,
+        36864,
+        0,
+        0
+      ],
+      [
+        25596395520,
+        36864,
+        0,
+        0
+      ],
+      [
+        25596395520,
+        36864,
+        0,
+        0
+      ],
+      [
+        25596395520,
+        36864,
+        0,
+        0
+      ]
+    ],
+    "after_handle_close": [
+      25596395520,
+      0,
+      0,
+      0
+    ],
+    "terminated": true
+  },
+  "cpu_retry": {
+    "same_job_error": "UNSUPPORTED_OPTION",
+    "new_job": true,
+    "old_job_unchanged": true,
+    "ct2": "4.6.0",
+    "actual": {
+      "model": "turbo",
+      "export": [
+        "txt",
+        "md",
+        "srt"
+      ],
+      "language": "ko",
+      "device": "cpu",
+      "compute_type": "int8",
+      "threads": 4,
+      "batch_size": 1,
+      "beam_size": 5,
+      "vad_method": "pyannote",
+      "vad_onset": 0.5,
+      "vad_offset": 0.363,
+      "chunk_size": 30,
+      "audio_track": "auto",
+      "align": "off",
+      "speakers": "off"
+    }
+  },
+  "cancel": {
+    "completed_batch": true,
+    "accepted": true,
+    "reused_pcm": true,
+    "new_asr": true
+  },
+  "resume": {
+    "pcm_identity": true,
+    "asr_checkpoint": true,
+    "old_attempt": true
+  },
+  "assets": {
+    "model_directory_shared": true,
+    "native_hashes": {
+      "ctranslate2/_ext.cp313-win_amd64.pyd": "63b49b23fe791fcbb0c118c4fc9cb934e4dd6b11fe508f69e0897f5db2b5ff6f",
+      "ctranslate2/ctranslate2.dll": "31d030d865ce934f4da582d4775be32dc7fb9850d111941aa1e41fccd3b3da59",
+      "ctranslate2/libiomp5md.dll": "982233366b0afcda1e0f55a0b134097e35b779613f54ddb69e685e6cd06b755f",
+      "_rocm_sdk_core/bin/amd_comgr0702.dll": "e6cbc0ad87b1a22f61e8bdb348f3ed2d60a2553129b78db1c36275ba6ecc1f27",
+      "_rocm_sdk_core/bin/amdhip64_7.dll": "c1f0125424ea5f532a1586aa99e1db4449b95b6d1fab16fc817cf37934d1e4fa",
+      "_rocm_sdk_libraries_custom/bin/hipblas.dll": "53e17de23833e898aaae95d32d5195cea55083c63d167102f4a6b367557ae9a1",
+      "_rocm_sdk_libraries_custom/bin/libhipblaslt.dll": "7be13e4e68438709d6abe04c2600ffff4e799a96b755c9f28e01ca21e352cfe0",
+      "_rocm_sdk_libraries_custom/bin/rocblas.dll": "128db8aab6a99121e83337982bb79eb3e15c5003eb3476530e762cdb99579214"
+    }
+  },
+  "local_harness_sha256": {
+    "entry.py": "44b325d3ceddb37e6392c88adb09eddeb25b7822eff45430d5660111da8be4f9",
+    "exercise.py": "601cf78c446b012fd5c73f5c922e6eff4720fc6de12f4ea34e37021b61446236",
+    "suite.py": "4b10592d78e46cf9a764b1af7c5a36ac9067815135c9bbbe68ff481f643c728b",
+    "reap.py": "b9e8faa3f20f4a61d96b8a661f06e4d18356a4838bbe9491cca3058b7c5a5767",
+    "missing_install.py": "de7495c7439e469f6ab5bb0599ddd6c6441710ca75fa16271faf0f444f676d85",
+    "original_cpu.py": "e3ea3a897fbce3d5ae7c48696946a4cc9a609a872523da290871dcca194b05d3",
+    "release_check.py": "5790bbb819ea7a1752894c1fd085a3945abcf3eb99d12faa891ecb93b4afdd23",
+    "extra.py": "bcb3fad7d8bbe598a858b14579812328e29c7cf6e3c8f32f92891bcf4c3732be"
+  },
+  "hash_algorithm": "SHA-256"
+}

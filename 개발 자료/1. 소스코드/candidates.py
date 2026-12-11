@@ -3,14 +3,13 @@ import json
 from contextlib import contextmanager
 from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 import time
 from uuid import uuid4
 
 from audio_input import decode
-from execution import Cancelled,attempt_marker,check_cancel,contain_process_tree,run_child
+from execution import Cancelled,attempt_marker,check_cancel,contain_process_tree
 from jobs import existing, job_uuid, read_json, save
 from job_artifacts import verified_json, job_entry
 from locking import locked
@@ -56,7 +55,11 @@ def parameters(args, state):
     if not isinstance(model,str) or model not in FOLDERS or vad not in ("on","off"):
         raise Problem("UNSUPPORTED_OPTION", "로컬 모델과 VAD 허용값을 확인하세요.",
                       models=list(FOLDERS), vad=["on","off"])
-    return dict(expected_revision_id=args.get("expected_revision_id"),start_ms=a,end_ms=b,model=model,vad=vad)
+    request = dict(expected_revision_id=args.get("expected_revision_id"),start_ms=a,end_ms=b,model=model,vad=vad)
+    if "device" in args:
+        from runtime import resolve
+        request["device"] = resolve({"device":args["device"],"model":model})["device"]
+    return request
 
 
 @contextmanager
@@ -110,6 +113,11 @@ def build_candidate(args):
         if request["vad"] == "on" and (missing := retry_vad_missing()):
             raise Problem("MODEL_MISSING", "부분 전사 VAD 파일을 확인하세요.", 3, missing=missing)
         settings = state["effective_settings"] | {"model":model}
+        from runtime import resolve
+        if "device" in request:
+            settings["device"] = request["device"]
+            settings.pop("compute_type",None)
+        settings = resolve(settings)
         source = Path(state["source"]["path"])
         if not source.is_file() or checksum(source)!=state["input_sha256"]:
             raise Problem("REQUEST_CONFLICT", "작업 당시 원음과 같은 파일이 필요합니다.", 5)
@@ -123,16 +131,18 @@ def build_candidate(args):
             params.write_bytes(json_bytes(window))
             cmd = [sys.executable,str(APP/"worker.py"),str(audio),str(out),json.dumps(settings),"retry",str(params)]
             with job_entry(folder/f"retry-{cid}.log").open("ab") as log:
-                worker = run_child(cmd,stdout=log,stderr=subprocess.STDOUT)
-            if worker.returncode:
-                raise Problem("WORKER_FAILED", "부분 전사 실패. 해당 후보의 로그를 확인하세요.", 3)
+                from compute import launch
+                launch(folder,cmd,settings,"retry",out,log)
             result = read_json(out)
+        execution = result["stage_execution"]["retry"]
+        if execution["actual_device"] == "cpu" and state.get("fallback_from"):
+            execution.update(cpu_fallback=True,fallback_from=state["fallback_from"])
         comparison = compare(data,result["segments"],window,cid)
         candidate = dict(schema_version="1", candidate_id=cid, job_id=state["job_id"],request=request,
                          input_sha256=state["input_sha256"],window=window,engine="faster-whisper/nonbatched",
                          model_revision=read_json(MODELS/FOLDERS[model]/"MODEL-SOURCE.json")["revision"],
-                         engine_version=state["environment"]["versions"]["faster-whisper"],
-                         cpu_threads=settings["threads"],compute_type="int8",beam_size=5,temperature=0,
+                         engine_version=execution["versions"]["faster-whisper"], execution=execution,
+                         cpu_threads=settings["threads"],compute_type=execution["actual_precision"],beam_size=5,temperature=0,
                          condition_on_previous_text=False,word_timestamps=True,
                          vad_method="bundled_silero" if request["vad"]=="on" else "off",
                          language=result["applied_language"],raw_segments=result["segments"],

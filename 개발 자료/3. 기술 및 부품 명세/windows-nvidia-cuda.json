@@ -1,0 +1,170 @@
+{
+  "python": "python.json",
+  "cpu_packages": "wheels.json",
+  "exclude": [
+    "torch",
+    "torchaudio",
+    "torchvision"
+  ],
+  "components": [
+    {
+      "name": "torch",
+      "version": "2.8.0+cu128",
+      "file": "torch-2.8.0+cu128-cp313-cp313-win_amd64.whl",
+      "size": 3461390892,
+      "sha256": "9e20646802b7fc295c1f8b45fefcfc9fb2e4ec9cbe8593443cd2b9cc307c8405",
+      "url": "https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp313-cp313-win_amd64.whl",
+      "index": "https://download.pytorch.org/whl/cu128/torch/",
+      "auth": false,
+      "runtime_dlls": [
+        {
+          "path": "torch/lib/cublas64_12.dll",
+          "size": 113716224,
+          "sha256": "9513540e4ec4c51ee9e7304138c2cc255c29a8c181f9e80c38efa25738becd99"
+        },
+        {
+          "path": "torch/lib/cublasLt64_12.dll",
+          "size": 674667520,
+          "sha256": "b199d1ff892a81b7fd3d57ba1781549609b41500b36008fef326038393ad46c7"
+        },
+        {
+          "path": "torch/lib/cudart64_12.dll",
+          "size": 573952,
+          "sha256": "c2c9a9c22a9bcba90e261825968836787b331038047a26770cffb7a583c28344"
+        },
+        {
+          "path": "torch/lib/cudnn64_9.dll",
+          "size": 266288,
+          "sha256": "9edbcdff73b0af070eb160b2ce66e59feca04aa017351d8eedcc5e8e149967d2"
+        },
+        {
+          "path": "torch/lib/cudnn_adv64_9.dll",
+          "size": 282445872,
+          "sha256": "f202e8ff36209ac4292fe2ef79d4539487495b3b948f0c978cc63298f43a1850"
+        },
+        {
+          "path": "torch/lib/cudnn_cnn64_9.dll",
+          "size": 4618272,
+          "sha256": "3f03dec3b81f137f049e1d1c06ff469248eef54ff9424b3b9045fc0f69559d1a"
+        },
+        {
+          "path": "torch/lib/cudnn_engines_precompiled64_9.dll",
+          "size": 513926688,
+          "sha256": "ebc2c1f74366b029a4350f7f9a3b109ccd5aa9b4ae02527950793dd29f7b74fb"
+        },
+        {
+          "path": "torch/lib/cudnn_engines_runtime_compiled64_9.dll",
+          "size": 20201008,
+          "sha256": "93ab6351ca0f2b6ca842f83d284e56c427525778c14657229801a13cf8121bd8"
+        },
+        {
+          "path": "torch/lib/cudnn_graph64_9.dll",
+          "size": 2420256,
+          "sha256": "a933efeb280a3252297f92d79f7e83003bcbc6f665872d11645d1dbbab9cb598"
+        },
+        {
+          "path": "torch/lib/cudnn_heuristic64_9.dll",
+          "size": 56823328,
+          "sha256": "458175f12771a35de0ea39c04250d727c2424d42a7ffe0bc987ae81204748fba"
+        },
+        {
+          "path": "torch/lib/cudnn_ops64_9.dll",
+          "size": 126508576,
+          "sha256": "851d8f4191a24b322b0be738d191a3159455f0da4db47a19f5cc7ad6e55edf61"
+        }
+      ],
+      "role": "cu128 Tensor 연산과 CUDA/cuBLAS/cuDNN DLL",
+      "requires_dist": [
+        "filelock",
+        "typing-extensions >=4.10.0",
+        "sympy >=1.13.3",
+        "networkx",
+        "jinja2",
+        "fsspec",
+        "setuptools ; python_version >= \"3.12\"",
+        "opt-einsum >=3.3 ; extra == 'opt-einsum'",
+        "optree >=0.13.0 ; extra == 'optree'",
+        "pyyaml ; extra == 'pyyaml'"
+      ],
+      "notices": [
+        "torch-2.8.0+cu128.dist-info/LICENSE",
+        "torch-2.8.0+cu128.dist-info/NOTICE"
+      ],
+      "license": "BSD-3-Clause and bundled third-party components",
+      "path": "cuda-wheels/torch-2.8.0+cu128-cp313-cp313-win_amd64.whl"
+    },
+    {
+      "name": "torchaudio",
+      "version": "2.8.0+cu128",
+      "file": "torchaudio-2.8.0+cu128-cp313-cp313-win_amd64.whl",
+      "size": 4673227,
+      "sha256": "3146bbd48992d215f6bb1aef9626d734c3180b377791ded2a4d4d2c0e63c0cc2",
+      "url": "https://download-r2.pytorch.org/whl/cu128/torchaudio-2.8.0%2Bcu128-cp313-cp313-win_amd64.whl",
+      "index": "https://download.pytorch.org/whl/cu128/torchaudio/",
+      "auth": false,
+      "role": "영어 정렬 음향 모델 및 음성 신호 연산",
+      "requires_dist": [
+        "torch==2.8.0+cu128"
+      ],
+      "notices": [
+        "torchaudio-2.8.0+cu128.dist-info/licenses/LICENSE"
+      ],
+      "license": "BSD-2-Clause and bundled third-party components",
+      "path": "cuda-wheels/torchaudio-2.8.0+cu128-cp313-cp313-win_amd64.whl"
+    },
+    {
+      "name": "torchvision",
+      "version": "0.23.0+cu128",
+      "file": "torchvision-0.23.0+cu128-cp313-cp313-win_amd64.whl",
+      "size": 7540079,
+      "sha256": "f69174bc69474bd4d1405bac3ebd35bb39c8267ce6b8a406070cb3149c72e3b8",
+      "url": "https://download-r2.pytorch.org/whl/cu128/torchvision-0.23.0%2Bcu128-cp313-cp313-win_amd64.whl",
+      "index": "https://download.pytorch.org/whl/cu128/torchvision/",
+      "auth": false,
+      "role": "기존 고정 torchmetrics/transformers 가져오기와 호환되는 PyTorch 확장",
+      "requires_dist": [
+        "numpy",
+        "torch (==2.8.0+cu128)",
+        "pillow (!=8.3.*,>=5.3.0)",
+        "gdown (>=4.7.3) ; extra == 'gdown'",
+        "scipy ; extra == 'scipy'"
+      ],
+      "notices": [
+        "torchvision-0.23.0+cu128.dist-info/LICENSE"
+      ],
+      "license": "BSD-3-Clause and bundled third-party components",
+      "path": "cuda-wheels/torchvision-0.23.0+cu128-cp313-cp313-win_amd64.whl"
+    }
+  ],
+  "platform": "Windows x86-64 CPython 3.13.13",
+  "cuda": "12.8",
+  "environment": ".venv-cuda",
+  "sources": [
+    "https://pytorch.org/get-started/previous-versions/",
+    "https://opennmt.net/CTranslate2/installation.html",
+    "https://docs.nvidia.com/cuda/archive/12.8.1/cuda-toolkit-release-notes/index.html",
+    "https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/eula.html",
+    "https://docs.nvidia.com/cuda/eula/index.html"
+  ],
+  "system_prerequisites": {
+    "nvidia_display_driver": "Appropriate Windows driver and compatible physical GPU for actual inference. CUDA 12.8 Update 1 associated Windows driver >= 572.61. Install manually if needed.",
+    "vc_runtime": "Use the Windows x64 Microsoft Visual C++ v14 runtime already required by the CPU product."
+  },
+  "install_measurement": {
+    "shared_archive_bytes": 220745817,
+    "cuda_archive_bytes": 3473604198,
+    "all_107_archive_bytes": 3694350015,
+    "python_installer_bytes": 29143512,
+    "env_files": 31077,
+    "env_bytes": 8103593290,
+    "models_included": false,
+    "physical_cuda_devices": 0,
+    "pip_check": "passed",
+    "cuDNN_version": 91002,
+    "cuBLAS_version": "12.8.4",
+    "cudaRuntimeGetVersion": 12080,
+    "cuda_runtime_libraries_loaded": 11,
+    "ct2_bound_cudnn": "Lib/site-packages/torch/lib/cudnn64_9.dll",
+    "contains_hardware_inference": false
+  }
+}

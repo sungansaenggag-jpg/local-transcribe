@@ -1,0 +1,319 @@
+{
+  "product_commits": [
+    "9fa63b2",
+    "41b8db7",
+    "0bc9a58"
+  ],
+  "baseline": "6bbc6aa",
+  "stable": "a814767",
+  "assessment_date": "2026-12-11",
+  "process_memory": {
+    "peak_ram": 2759827456,
+    "peak_vram": 2934333440.0,
+    "compute": 84.316,
+    "post": [
+      0,
+      0
+    ]
+  },
+  "card": {
+    "index": 0,
+    "name": "AMD Radeon RX 7900 XTX",
+    "pci": "0000:03:00.0",
+    "bytes": 25753026560
+  },
+  "packages": {
+    "torch": "2.8.0+cpu",
+    "torchaudio": "2.8.0+cpu",
+    "whisperx": "3.8.7rc1",
+    "pyannote.audio": "4.0.4",
+    "ctranslate2": "4.9.2",
+    "faster-whisper": "1.2.0",
+    "rocm-sdk-core": "7.2.0.dev0",
+    "rocm-sdk-libraries-custom": "7.2.0.dev0"
+  },
+  "native_file_count": 8,
+  "model_file_count": 9,
+  "mixed": {
+    "duration_ms": 71734,
+    "processing_seconds": 72.431,
+    "stages": {
+      "transcribe": {
+        "requested_device": "amd-rocm",
+        "actual_device": "cuda",
+        "backend": "amd-rocm",
+        "physical_device": {
+          "index": 0,
+          "name": "AMD Radeon RX 7900 XTX",
+          "pci": "0000:03:00.0",
+          "bytes": 25753026560
+        },
+        "requested_precision": "float16",
+        "actual_precision": "float16",
+        "model": "turbo",
+        "model_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+        "versions": {
+          "whisperx": "3.8.7rc1",
+          "faster-whisper": "1.2.0",
+          "ctranslate2": "4.9.2",
+          "torch": "2.8.0+cpu"
+        },
+        "cpu_fallback": false
+      },
+      "align": {
+        "requested_device": "cpu",
+        "actual_device": "cpu",
+        "backend": "torch-cpu",
+        "requested_precision": "model-default",
+        "actual_precision": "torch.float32",
+        "precision_source": "model_parameter",
+        "model": "wav2vec2-large-xlsr-korean",
+        "model_revision": "629c9a3501c10ba128bf3fa1eebb12af3be03f61",
+        "cpu_fallback": false,
+        "versions": {
+          "whisperx": "3.8.7rc1",
+          "torch": "2.8.0+cpu",
+          "pyannote.audio": "4.0.4",
+          "transformers": "4.57.6",
+          "torchaudio": "2.8.0+cpu"
+        }
+      },
+      "speakers": {
+        "requested_device": "cpu",
+        "actual_device": "cpu",
+        "backend": "torch-cpu",
+        "requested_precision": "model-default",
+        "actual_precision": "torch.float32",
+        "precision_source": "segmentation_model_parameter",
+        "model": "pyannote-speaker-diarization-community-1",
+        "model_revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+        "cpu_fallback": false,
+        "versions": {
+          "whisperx": "3.8.7rc1",
+          "torch": "2.8.0+cpu",
+          "pyannote.audio": "4.0.4",
+          "transformers": "4.57.6",
+          "torchaudio": "2.8.0+cpu"
+        }
+      }
+    },
+    "segments": 7,
+    "speaker_turns": 16,
+    "exports": [
+      "json",
+      "md",
+      "srt",
+      "txt"
+    ]
+  },
+  "validation": {
+    "packaged-diagnosis": {
+      "command": "devices",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "38bac597599780dda6d66cc35262a16cf431761e0f2c5f3d5d2bc70d283edcc6",
+      "amd_ready": true,
+      "amd_reason": null,
+      "diagnostic_step": "completed"
+    },
+    "cached": {
+      "command": "devices",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "38bac597599780dda6d66cc35262a16cf431761e0f2c5f3d5d2bc70d283edcc6",
+      "amd_ready": true,
+      "amd_reason": null,
+      "diagnostic_step": "completed"
+    },
+    "visibility-change": {
+      "command": "devices",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "df4815cb359a4f60607aa661af00f2f3cce8a001903c698456388a98f33f3511",
+      "amd_ready": false,
+      "amd_reason": "GPU_DIAGNOSTIC_REQUIRED",
+      "diagnostic_step": null
+    },
+    "missing-native": {
+      "command": "devices",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "8489ba8a1fae15d9515bf4997bad0a9caf92fec78acfd4a362b150af8d098077",
+      "amd_ready": false,
+      "amd_reason": "GPU_COMPONENT_INVALID",
+      "diagnostic_step": "native_files"
+    },
+    "invalid-pci": {
+      "command": "devices",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "90cd0e2f69e672a63422fc1959a4e9e213be689021de9de2eb04752395e83bc1",
+      "amd_ready": false,
+      "amd_reason": "GPU_DEVICE_INVALID",
+      "diagnostic_step": "device"
+    },
+    "inject-init": {
+      "command": "transcribe",
+      "status": "failed",
+      "reason": "GPU_INITIALIZATION_FAILED",
+      "local_reply_sha256": "9d5a19b3d5da7b1cd0c4061423f7e950ebc14f7cbeea3fcb5a822190c049602e"
+    },
+    "inject-oom": {
+      "command": "transcribe",
+      "status": "failed",
+      "reason": "GPU_OUT_OF_MEMORY",
+      "local_reply_sha256": "5dfaa2417f2bf5499d4ee5a664bca83fec3c84a45d57dc71962b4b3a50418f63"
+    },
+    "inject-crash": {
+      "command": "transcribe",
+      "status": "failed",
+      "reason": "GPU_WORKER_EXIT_STALLED",
+      "local_reply_sha256": "3c6c8bc22e3570619c9da4f836a5b834c8f94da3efedcf702da62d3070d2e214"
+    },
+    "resumed": {
+      "command": "completed",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "1bf01f9e120f9bc66ec964c97a5a9b69920428f90297a5eb4604e5b6094dc4ef",
+      "result_sha256": "3911f0f42f368bee0ff0b7ba89d806ba946517d192b6292064c4aa6456443dd3"
+    },
+    "cancel-request": {
+      "command": "transcribe",
+      "status": "running",
+      "reason": null,
+      "local_reply_sha256": "a76167d0fa1a4e84d4042d067a03f9494efddffe8cb29593ed3c6e9eb4b19dac"
+    },
+    "cancel-resumed": {
+      "command": "completed",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "90cf37a7997e54e0498b4694384cca22c9ab5b6f2ac07355830947c34d890ef4",
+      "result_sha256": "ee2aae0072af9597b37d946e0d10f95d71cd93b3e7565f5508d5eaca456f9996"
+    },
+    "final-candidate": {
+      "command": "retry-segment",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "c859809dd5dab362663b583bf2c365121a1385723136149fb7e1921c2e32d29b",
+      "actual_precision": "float16"
+    },
+    "explicit-gpu-candidate": {
+      "command": "retry-segment",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "56f3d443d7604258389a6db66ec7a14f5f4cfecf958ade7b2ae0571cd4cd693e",
+      "actual_precision": "float16"
+    },
+    "blocked-large": {
+      "command": "retry-segment",
+      "status": "failed",
+      "reason": "UNSUPPORTED_OPTION",
+      "local_reply_sha256": "6b5617c6749de1b737f1c20959a3da5be6ecb822f582a7f03ce1ad2f046a65b7"
+    },
+    "missing": {
+      "command": "transcribe",
+      "status": "failed",
+      "reason": "GPU_COMPONENT_MISSING",
+      "local_reply_sha256": "da873b258d8abb41cdade808b94b3a61c4b1355b0677a3021e169d5e3acb76cf"
+    },
+    "fallback": {
+      "command": "completed",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "2932e3f9e0d904b7a6e2fafbcf9ba7f9b463f04184fb8536db9f079948143144",
+      "result_sha256": "8b5ef24fd1ba6a68cc645adfdc1d53f2b3aa63a1b4e3b62134e04b343eba5428"
+    },
+    "fallback-again": {
+      "command": "completed",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "2932e3f9e0d904b7a6e2fafbcf9ba7f9b463f04184fb8536db9f079948143144",
+      "result_sha256": "8b5ef24fd1ba6a68cc645adfdc1d53f2b3aa63a1b4e3b62134e04b343eba5428"
+    },
+    "candidate-denied": {
+      "command": "retry-segment",
+      "status": "failed",
+      "reason": "GPU_COMPONENT_MISSING",
+      "local_reply_sha256": "a9993a6eb2ba8ca971fc3961f36abdfc72eda4502661c449db142aa3c5285d58"
+    },
+    "cpu-only": {
+      "command": "devices",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "2f07ddbde54ef631c9c5c97a94cb5f3be8fca63066fbe6e48d032c41db5301e8",
+      "amd_ready": false,
+      "amd_reason": "GPU_COMPONENT_MISSING",
+      "diagnostic_step": "interpreter"
+    },
+    "legacy-status": {
+      "command": "completed",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "36c614c18ebfd1b6aebf29fe4bf4658324b675d7ee040ed25e235e89f50c44eb",
+      "result_sha256": "a8ee4ff353bb09d6ca684039bafbd371cd77fd2f3e583088e582ec77bae53a17"
+    },
+    "legacy-view": {
+      "command": "view",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "f92c9133aa3ea1094f6df9bd3c19ccc788cdca94fef2a04f8b1b0dbdd88c07f8"
+    },
+    "legacy-review": {
+      "command": "review",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "88df03a262004ed11e6c47928b5d574c5ed45cebda4c531b14aa076effcb14c2"
+    },
+    "legacy-export": {
+      "command": "completed",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "fefccb2a3e3ae00c211659ec54136fb23ad12d2c4c8efa10ce00669798b30327",
+      "result_sha256": "a8ee4ff353bb09d6ca684039bafbd371cd77fd2f3e583088e582ec77bae53a17"
+    },
+    "meter-result": {
+      "command": "completed",
+      "status": "completed",
+      "reason": null,
+      "local_reply_sha256": "08cac10775d7172f39bfa9840ae00c3877eb9f46d8d9fdf809a9216b6780485b",
+      "result_sha256": "b195d09b279a80b282063bfc161d1b583160c87b19dcf3f1424fc6bc6fee2310"
+    }
+  },
+  "regression": {
+    "existing": 43,
+    "added": 4,
+    "passed": 47
+  },
+  "error_injection": {
+    "init": {
+      "code": 101,
+      "message": "hipErrorInvalidDevice"
+    },
+    "allocation": {
+      "code": 2,
+      "message": "hipErrorOutOfMemory"
+    },
+    "exit_code": 73
+  },
+  "offline": {
+    "container": true,
+    "tcp": 10013,
+    "network_caps": []
+  },
+  "recovery": {
+    "pcm_preserved_after_crash": true,
+    "pcm_preserved_after_cancel": true,
+    "repeated_cpu_retry_same_revision": true
+  },
+  "local_harness": {
+    "checks.py": "bcc1410da8a84d23e279d9a0a179e1ab158f6bc07c79d66cc41acaf765aca0c4",
+    "faults.py": "2116f24ab123417f730a1b7912b296463e9bab0d48ae9a10c745f46b85f108c8",
+    "fault_injection.py": "e992bc7a5e5779b810b18ea1ed88853023b22b2a4033328ce2d2b0364f64dc43",
+    "release.py": "00c68ce14a3c94785cedb36890d2745a59034f984f768204b8d8b98917fc3a36",
+    "compatibility.py": "c6af1a85fc3b6722f0af3de189530e050cb07e86b7abbec219747de37966ad62",
+    "cancel_check.py": "3efff3ab8fb6c4416e8aa9d8a5e86048850226aeecb608e51c87e96a4d401ea3",
+    "resume_final.py": "5b07abd671a18acb3558bdb40f44599067126b17bc9e16a709319e965d124828",
+    "candidate_choice.py": "804b6807b9faf1568fb035ee7a94ca4209dacc9160a23cfd7991d8672ecb33c2",
+    "missing_files.py": "67656aa7708cba86bac3efa7a6a45eb3608c80f21510a1c1160697c8bb59e558"
+  }
+}

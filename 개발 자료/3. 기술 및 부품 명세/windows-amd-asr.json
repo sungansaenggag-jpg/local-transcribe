@@ -1,0 +1,64 @@
+{
+  "python": "3.13.13",
+  "cpu_packages": "wheels.json",
+  "exclude": [
+    "ctranslate2"
+  ],
+  "components": [
+    {
+      "file": "rocm-python-wheels-Windows.zip",
+      "url": "https://github.com/OpenNMT/CTranslate2/releases/download/v4.9.2/rocm-python-wheels-Windows.zip",
+      "size": 193976433,
+      "sha256": "7fcd67104e0d36fff10f94cd145af5c686fb6943b1c562173a96c4346cd46b7c",
+      "upstream_sha256": "7fcd67104e0d36fff10f94cd145af5c686fb6943b1c562173a96c4346cd46b7c"
+    },
+    {
+      "file": "rocm_sdk_core-7.2.0.dev0-py3-none-win_amd64.whl",
+      "url": "https://repo.radeon.com/rocm/windows/rocm-rel-7.2/rocm_sdk_core-7.2.0.dev0-py3-none-win_amd64.whl",
+      "size": 636833391,
+      "sha256": "f8dac46ea54d570dd73a694e9f6793e80889a8168dd484be57b0d2f65079dde3",
+      "upstream_sha256": null,
+      "version": "7.2.0.dev0",
+      "metadata_license": null,
+      "requires": [],
+      "notices": [
+        "_rocm_sdk_core/share/doc/amd_comgr/LICENSE.txt",
+        "_rocm_sdk_core/share/doc/hipcc/LICENSE.txt"
+      ],
+      "name": "rocm-sdk-core",
+      "role": "Windows HIP 런타임·컴파일러 도구",
+      "license": "단일 라이선스 명시 없음. 공급자 구성요소별 조건 확인 필요"
+    },
+    {
+      "file": "rocm_sdk_libraries_custom-7.2.0.dev0-py3-none-win_amd64.whl",
+      "url": "https://repo.radeon.com/rocm/windows/rocm-rel-7.2/rocm_sdk_libraries_custom-7.2.0.dev0-py3-none-win_amd64.whl",
+      "size": 492439790,
+      "sha256": "29a155b8f0da7b4ea05481ba665dc08749462a66bfc7cee27a6976bdea41f0cc",
+      "upstream_sha256": null,
+      "version": "7.2.0.dev0",
+      "metadata_license": null,
+      "requires": [],
+      "notices": [],
+      "name": "rocm-sdk-libraries-custom",
+      "role": "Windows ROCm GPU 수학 라이브러리",
+      "license": "단일 라이선스 명시 없음. 공급자 구성요소별 조건 확인 필요"
+    },
+    {
+      "file": "ctranslate2-4.9.2-cp313-cp313-win_amd64.whl",
+      "url": "https://github.com/OpenNMT/CTranslate2/releases/download/v4.9.2/rocm-python-wheels-Windows.zip#temp-windows/ctranslate2-4.9.2-cp313-cp313-win_amd64.whl",
+      "size": 21889084,
+      "sha256": "bae5e9955a06e97681cc15bf9a022656a1ca7f79aaedc0d9dafe69689b837dac",
+      "version": "4.9.2",
+      "metadata_license": "MIT",
+      "requires": [
+        "numpy",
+        "pyyaml<7,>=5.3"
+      ],
+      "notices": [],
+      "name": "ctranslate2",
+      "role": "ROCm CTranslate2 전사·부분 전사",
+      "license": "MIT"
+    }
+  ],
+  "license_reference": "https://rocm.docs.amd.com/en/latest/about/license.html"
+}

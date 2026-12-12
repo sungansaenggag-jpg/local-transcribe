@@ -4,6 +4,18 @@
 
 녹음이나 영상 파일을 창에 놓으면 한국어·영어·일본어 발언을 글로 옮깁니다. 단어 시각과 화자 구분을 켤 수 있고, 누락이 의심되는 구간은 원음을 들으며 부분 재전사할 수 있습니다. 후보를 직접 반영하거나 이전 판으로 돌아갈 수 있습니다. 음원과 전사 결과는 PC 안에서 처리하며 JSON·MD·TXT·SRT로 저장할 수 있습니다.
 
+## 개발 중단과 보관 안내
+
+**2026년 12월 13일부로 신규 개발과 정기적인 유지보수를 중단했습니다.** 마지막 정식 릴리스는 [v1.1.0](https://github.com/sungansaenggag-jpg/local-transcribe/releases/tag/v1.1.0)입니다. 이후의 Windows 파일 드롭 오류 수정, 검토 화면 개선, 평가 도구와 [한국어 전사 정확도 연구 결과](https://github.com/sungansaenggag-jpg/local-transcribe/blob/4129aebba6b77d81e25459086e33810fb2fb9d0d/%EA%B0%9C%EB%B0%9C%20%EC%9E%90%EB%A3%8C/2.%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%A7%80%EC%8B%9D%EB%B2%A0%EC%9D%B4%EC%8A%A4/%ED%95%9C%EA%B5%AD%EC%96%B4%20%EC%A0%84%EC%82%AC%20%EC%A0%95%ED%99%95%EB%8F%84%20%EC%97%B0%EA%B5%AC%20%EB%A7%88%EA%B0%90.md)는 [최종 보관 브랜치](https://github.com/sungansaenggag-jpg/local-transcribe/tree/archive/v1.1.0-research-20261213)에 남겼습니다.
+
+이 프로젝트는 긴 녹음을 AI로 전사할 때 사용량 한도에 걸려 작업이 중단되는 문제를 해결하고, 개인 녹음을 PC 안에서 처리하기 위해 시작했습니다.
+
+개발을 중단한 계기는 **GPT-6.3 Astra가 소리를 직접 토큰으로 처리할 수 있게 된 것**입니다. [OpenAI의 기능 소개](https://openai.com/index/introducing-gpt-6-3-astra/)에 따르면 모델은 녹음에서 말의 내용과 함께 억양 변화나 배경음도 파악할 수 있습니다. [Codex에서 이 기능을 사용할 수 있는 환경](https://help.openai.com/en/articles/20001743-analyze-uploaded-audio-with-audio-understanding)에서는 별도의 음성인식 모델을 PC에 설치하지 않고도 녹음을 전사해 달라고 요청할 수 있습니다.
+
+개인적으로는 외부 처리가 허용된 녹음에 한해 Codex로 긴 파일을 나누고, Astra에 각 구간의 전사를 요청한 뒤 대화 정리와 핵심 요약까지 이어서 처리하는 방식을 선택했습니다. 이 용도에 맞춰 대용량 모델과 GPU 실행 환경, 전용 프로그램을 계속 관리할 필요가 줄었습니다.
+
+두 방식의 한국어 전사 정확도와 토큰 사용량을 동일 조건에서 비교해 우열을 확인한 적은 없습니다. AI 서비스에는 여전히 사용량 제한이 있습니다. 외부 전송이 금지된 녹음이나 인터넷 연결 없이 처리해야 하는 작업에는 이 저장소의 로컬 전사 방식이 여전히 유용합니다.
+
 ![RX 7900 XTX를 선택한 Windows 기본 전사 화면](<완성품/실행 화면/v1.1.0 기본 화면.png>)
 
 ## 처음 사용하는 PC

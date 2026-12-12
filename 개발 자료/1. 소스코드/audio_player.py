@@ -35,6 +35,9 @@ class AudioPlayer(tk.Frame):
         self.canvas.grid(row=0, column=1, sticky="ew")
         self.canvas.bind("<Configure>", lambda _: self.draw())
         self.canvas.bind("<Button-1>", self.click)
+        self.hovered = self.wave_focused = False
+        for event in ("<Enter>", "<Leave>", "<FocusIn>", "<FocusOut>"):
+            self.canvas.bind(event,self.waveform_hint)
         for key, step in (("Left", -80000), ("Right", 80000)):
             self.canvas.bind("<" + key + ">", lambda _, n=step: self.seek(self.frame + n))
         self.canvas.bind("<Home>", lambda _: self.seek(0))
@@ -162,11 +165,12 @@ class AudioPlayer(tk.Frame):
     def draw_markers(self):
         c=self.canvas
         c.delete("review_marker")
-        if not self.media or not self.app.reader.warnings.get(): return
+        if not self.media: return
         width=max(1,c.winfo_width()-4)
         end_ms=self.media.frames/16
         ranges=[]
-        for region in self.app.issues:
+        for index in self.app.reader.shown:
+            region=self.app.issues[index]
             left=max(0, min(width, int(region["start_ms"]*width/end_ms)))
             right=min(width,max(left+1,round(region["end_ms"]*width/end_ms)))
             if ranges and left<=ranges[-1][1]:
@@ -183,12 +187,23 @@ class AudioPlayer(tk.Frame):
             self.canvas.itemconfigure(self.bars[i], fill="#649aff" if i < count else MUTED)
         self.painted = count
 
+    def waveform_hint(self,event):
+        if event.type in (tk.EventType.Enter,tk.EventType.Leave):
+            self.hovered = event.type==tk.EventType.Enter
+        elif event.type in (tk.EventType.FocusIn,tk.EventType.FocusOut):
+            self.wave_focused = event.type==tk.EventType.FocusIn
+        if self.mode=="ready":
+            self.update_position()
+
     def update_position(self):
         if not self.media:
             return
         total = self.media.frames
         self.times.configure(text=f"{clock_text(self.frame)} / {clock_text(total)}")
-        status = {"ready":"파형 클릭 · ← → 5초 이동", "playing":"재생 중", "paused":"일시정지",
+        hint = ""
+        if self.mode=="ready" and (self.hovered or self.wave_focused):
+            hint = "파형 클릭 · ← → 5초 이동"
+        status = {"ready":hint, "playing":"재생 중", "paused":"일시정지",
                   "selected":"선택 위치", "ended":"재생 완료"}
         self.state_label.configure(text=status.get(self.mode, ""))
         self.tint(self.frame * len(self.bars) // total if self.mode in ("playing","paused","ended") else 0)

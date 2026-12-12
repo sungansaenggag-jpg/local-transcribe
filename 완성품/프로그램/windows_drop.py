@@ -3,7 +3,8 @@ import ctypes as C
 from ctypes import wintypes as W
 
 
-def enable_drop(root,receive):
+def enable_drop(root,enqueue):
+    """enqueue must only hand off plain paths; calling Tcl inside WNDPROC is unsafe."""
     shell=C.windll.shell32
     user=C.windll.user32
     user.GetAncestor.argtypes=[W.HWND,W.UINT]
@@ -31,7 +32,7 @@ def enable_drop(root,receive):
                     buf=C.create_unicode_buffer(size)
                     shell.DragQueryFileW(wparam,i,buf,size)
                     paths.append(buf.value)
-                root.after_idle(receive,paths)
+                enqueue(paths)
             finally:
                 shell.DragFinish(wparam)
             return 0

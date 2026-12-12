@@ -81,26 +81,33 @@ def main():
                 bounds=reader.text.tag_ranges(f"seg{i}")
                 assert reader.text.get(*bounds)==s["text"]+"\n"
             contents=reader.text.get("1.0","end")
-            assert all(timestamp(s["start_ms"])+" – "+timestamp(s["end_ms"])+"  ·  "+speaker_name(s) in contents for s in segments)
+            assert all(timestamp(s["start_ms"])+" – "+timestamp(s["end_ms"])+"   ● "+speaker_name(s) in contents for s in segments)
             regions=app.issues
-            assert len(reader.cards)==len(regions)
-            cards=[w for w in reader.text.winfo_children() if w.winfo_exists()]
-            assert len(cards)==len(regions)
-            for card,reg in zip(cards,regions):
-                words=" ".join(w.cget("text") for w in descendants(card) if isinstance(w,tk.Label))
+            assert not reader.review and sorted(reader.controls)==list(range(len(regions)))
+            reader.tabs[1].invoke()
+            for i,reg in enumerate(regions):
+                reader.controls[i].invoke()
+                words=reader.text.get("1.0","end")
                 assert timestamp(reg["start_ms"])+" – "+timestamp(reg["end_ms"]) in words
-                assert all(WARNINGS[s["reason"]][0] in words for s in reg["signals"])
+                label=reader.strips[i].kind.cget("text")
+                assert all((reader.gap_label(i) or WARNINGS[s["reason"]][0]) in label for s in reg["signals"])
+                reader.controls[i].invoke()
+            reader.tabs[0].invoke()
+            reader.text.yview_moveto(0)
             print("PASS read",app.result["applied_language"],len(segments),len(regions),flush=True)
         capture("전사 결과와 품질 검토.png")
         assert any(s["reason"]=="text_repetition" for r in app.issues for s in r["signals"])
         assert any(s["reason"]=="speech_gap" for r in app.issues for s in r["signals"])
+        reader.tabs[1].invoke()
+        root.update()
         initial=reader.text.yview()[0]
-        cards[0].event_generate("<MouseWheel>",delta=-120)
+        reader.controls[0].event_generate("<MouseWheel>",delta=-120)
         root.update()
         assert reader.text.yview()[0]>initial
         reader.text.yview_moveto(0)
         first = app.issues[0]
-        button(cards[0],"부분 재전사…").invoke()
+        reader.controls[0].invoke()
+        button(reader.text,"부분 재전사…").invoke()
         root.update()
         assert app.workspace.winfo_ismapped() and app.book.select()==str(app.pages[1])
         assert (int(app.a.get()),int(app.b.get()))==(first["start_ms"],first["end_ms"])
@@ -120,9 +127,9 @@ def main():
         open_job(new[0]["job"])
         head = app.current_view
         region_index=next(i for i,r in enumerate(app.issues) if 0<r["end_ms"]-r["start_ms"]<=30000)
-        target=reader.text.winfo_children()[region_index]
+        reader.tabs[1].invoke()
         wait(app,lambda:reader.player.mode=="ready")
-        button(target,"원음 듣기").invoke()
+        reader.strips[region_index].listen.invoke()
         wait(app,lambda:not app.busy)
         assert reader.player.mode=="playing" and reader.player.device is not None
         app.stop_sound()
@@ -173,7 +180,7 @@ def main():
         previous,_,next_page=reader.pager.winfo_children()
         next_page.invoke()
         root.update()
-        assert reader.page==1 and len(reader.cards)<=PAGE_SIZE
+        assert reader.page==1 and all(reader.owner[i]//PAGE_SIZE==1 for i in reader.controls)
         previous.invoke()
         assert reader.page==0
         reader.render_page((size-1)//PAGE_SIZE)
@@ -182,22 +189,19 @@ def main():
         issues=json.dumps(app.issues,sort_keys=True)
         reader.warning_switch.invoke()
         root.update()
-        assert not reader.cards and len(reader.entries)==len(app.result["segments"]) and reader.page>0
+        assert not reader.controls and len(reader.entries)==len(app.result["segments"]) and reader.page>0
         reader.warning_switch.invoke()
         root.update()
         assert len(reader.entries)==size and json.dumps(app.issues,sort_keys=True)==issues
         assert before==(checksum(RUNS/app.job/"job.json"),checksum(RUNS/app.job/(app.current_view+".json")))
         reader.render_page(4)
-        slot=next(i for i,item in enumerate(reader.entries[4*PAGE_SIZE:5*PAGE_SIZE])
-                  if i>=6 and item[0]=="segment")
-        anchor=reader.entries[4*PAGE_SIZE+slot]
+        anchor=4*PAGE_SIZE+6
         root.update_idletasks()
-        reader.text.yview(f"row{slot}")
-        for _ in range(2):
-            reader.warning_switch.invoke()
+        reader.text.yview(f"row{anchor}")
+        for tab in (1,0):
+            reader.tabs[tab].invoke()
             root.update()
-            offset=reader.entries.index(anchor)-reader.page*PAGE_SIZE
-            assert 0<=offset<PAGE_SIZE and reader.text.dlineinfo(f"row{offset}") is not None
+            assert reader.page==4 and reader.text.dlineinfo(f"row{anchor}") is not None
         print("PASS 62-minute saved job, entries and pages",size,(size+PAGE_SIZE-1)//PAGE_SIZE,flush=True)
     finally:
         app.close()

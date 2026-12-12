@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전사 결과 · 읽기와 검토 시안</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101114;color:#e4e4e7;font:14px/1.6 'Malgun Gothic',sans-serif}
+main{max-width:822px;margin:16px auto}section{background:#18191c;padding:18px 26px 14px}header,footer,.row,.tabs,.player,.title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.title{font-size:12px;background:#1f2024;height:32px;padding:0 10px}.logo{background:#2460c8;border-radius:4px;color:white;font-weight:bold;line-height:17px;padding:0 3px}
+h1{font-size:23px;color:#f4f4f5;margin:0}.push{margin-left:auto}header{padding:4px 0 13px;border-bottom:1px solid #363940}
+i,button,summary{font:inherit;font-style:normal;color:inherit;background:#2a2c32;border:1px solid #515662;border-radius:5px;padding:7px 12px;display:inline-block}
+button,summary{cursor:pointer}button:hover,summary:hover{background:#33363e}button:focus-visible,summary:focus-visible{outline:2px solid #78a9ff}
+.primary{background:#2460c8;border-color:#2460c8;color:white}small,.meta,.note{color:#a8adb9;font-size:13px}
+.player{background:#212226;padding:12px;margin:9px 0}.wave{display:flex;gap:2px;flex:1;height:42px;align-items:center}.wave b{background:#a8adb9;flex:1;border-radius:2px}
+time{font:14px Consolas,monospace;color:#b8c5d9}.tabs,footer{padding:10px 0;border-top:1px solid #363940}
+.tabs button,.filters button{background:transparent;border-color:transparent;padding:4px 10px}
+button[aria-pressed=true]{background:#283b59;color:#c0d9ff;border-color:#41699f;font-weight:bold}
+article{background:#212226;min-height:310px;padding:3px 16px 12px}
+p{margin:4px 0 0;font-size:15px;line-height:1.75} .entry{padding:11px 0 9px}
+summary{background:transparent;list-style:none;padding:1px 6px;color:#f0b666;border:0;font-weight:bold;font-size:13px}
+summary::-webkit-details-marker{display:none}summary:after{content:'  ›'}details[open] summary:after{content:'  ⌄'}details[open]{border-left:2px solid #f0b666;background:#292b31;padding:8px 12px;margin:6px 0}
+details[open] summary{padding-left:0}details div{margin-top:6px}.gap{display:flex;gap:10px;align-items:center;margin:7px 0;flex-wrap:wrap}
+.filters{display:flex;align-items:center;gap:4px;border-bottom:1px solid #393c43;padding:8px 0;flex-wrap:wrap}
+footer{margin-top:8px;padding-bottom:0} .note{padding:8px 0}.muted{color:#a8adb9}strong{color:#f4f4f5}
+[hidden]{display:none!important}.read details,.read .gap,.read .filters{display:none}
+@media(max-width:625px){section{padding:12px}.player{gap:5px}.wave{gap:1px}.meta{width:100%;order:4}.push{margin-left:0}article{padding:4px 10px}.tabs{gap:3px}h1{font-size:20px}}
+</style>
+<main>
+<div class="note">화면 시안　·　공개 시험 음원 예시　·　모드, 필터와 경고 펼치기만 체험할 수 있습니다.</div>
+<div class="title"><span class="logo">ıⅠı</span>로컬 전사<span class="push">─　　 □　　 ×</span></div>
+<section>
+<header><i>‹ 기본 전사</i><h1>전사 결과</h1><span class="push muted">02-한국어-두화자.wav</span><i>실행 장치</i></header>
+<div class="player"><i>▶ 재생</i><time>00:00</time><div class="wave" aria-label="공개 두 화자 음원의 최대 진폭"></div><time>01:11</time></div>
+<div class="tabs"><strong>전사문</strong><span class="meta">한국어　·　발언 7개　·　검토 후보 7곳　·　현재 판</span><button class="push" id="read">읽기</button><button id="review">검토</button></div>
+<article>
+<div class="filters"><button id="all">전체</button><button id="priority">우선 확인</button><button id="timing">시각</button><button id="repeat">반복</button><small class="push" id="order">시간순</small></div>
+<div class="entry" data-type="timing"><div class="row"><time>00:01.377 – 00:11.162</time><small>화자 00</small><details><summary>△ 시각 확인</summary><div>한 단어에 3.822초가 배정됐습니다. 말끝과 다음 발언 사이를 들어 보세요.</div><div class="row"><time>00:07.340 – 00:11.162</time><i>원음 듣기</i><i>부분 재전사…</i></div></details></div>
+<p>적대적 환경코스에 대한 인터넷 검색 결과가 아마도 현지 주소를 제공해 줄 것입니다.</p></div>
+<div class="entry" data-type="repeat"><div class="row"><time>00:11.262 – 00:17.364</time><small>화자 01</small><details><summary>△ 반복 확인</summary><div>앞 발언과 문장이 유사합니다. 실제 반복일 수 있습니다.</div><div class="row"><i>원음 듣기</i><i>부분 재전사…</i></div></details></div>
+<p>적대적 환경코스에 대한 인터넷 검색 결과가 아마도 현지 주소를 제공해 줄 것입니다.</p></div>
+<div data-type="priority" id="focus">
+<div class="gap"><time>00:18.880 – 00:25.428</time><details id="explain"><summary>△ 누락 의심 2곳</summary>
+<div>두 구간 모두 음성 감지와 화자 분리에서 말소리가 감지됐지만 대응하는 단어 시각이 없습니다.</div>
+<div class="row"><time>00:18.880 – 00:21.985</time><i>원음 듣기</i><i>부분 재전사…</i></div>
+<div class="row"><time>00:22.272 – 00:25.428</time><i>원음 듣기</i><i>부분 재전사…</i></div>
+</details></div></div>
+<div class="note">공개 시험 결과의 앞부분 발췌</div>
+</article>
+<footer><i>품질 검토</i><small>완료</small><i class="push">변경 이력</i><i class="primary">결과 저장</i></footer>
+</section>
+</main>
+<script>
+const get=id=>document.getElementById(id)
+const panel=document.querySelector('article')
+function show(key){
+ const read=key==='read'
+ panel.classList.toggle('read',read)
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.id===key||(!read&&b.id==='review')))
+ for(const row of document.querySelectorAll('[data-type]'))row.hidden=!read&&key!=='all'&&row.dataset.type!==key
+ for(const d of document.querySelectorAll('details'))d.open=false
+ get('order').textContent=key==='priority'?'근거가 겹치는 공백부터':'시간순'
+ if(key==='priority')get('explain').open=true
+}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>show(b.id==='review'?'all':b.id)
+const initial=location.hash.slice(1)
+show(['read','priority','all'].includes(initial)?initial:'all')
+const peaks='0 1 13 15 9 9 9 8 7 12 11 8 8 8 6 4 1 1 1 0 2 2 24 42 25 21 21 10 22 14 17 18 14 20 19 14 0 1 13 15 9 9 9 7 8 12 11 8 8 8 6 5 1 1 1 0 2 2 24 42 25 21 21 10 22 14 17 18 14 20 19 16 0 1 13 15 9 9 9 7 8 12 11 8 8 8 6 5 1 1 1 0 2 2 24 42 25 21 21 15 22 13 17 18 14 20 19 16 0 1 9 15 9 9 9 7 8 12 11 8 8 8 6 5 1 1 1 0 2 2 18 42 25 21 21 20 22 14 17 18 14 20 19 16 0'
+for(const p of peaks.split(' ')){
+ const bar=document.createElement('b')
+ bar.style.height=Math.max(1,+p)+'px'
+ document.querySelector('.wave').append(bar)
+}
+</script></html>

@@ -1,0 +1,87 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src file: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>통화 01 · 로컬 검수</title>
+<style>
+*{box-sizing:border-box}body{color:#e4e8ef;background:#18191c;font:16px/1.65 'Malgun Gothic',sans-serif;max-width:840px;margin:auto;padding:24px}
+h1{font-size:23px}small,summary,#progress{color:#bcc6d2}section,details{background:#23262b;padding:14px;margin:12px 0;border-radius:7px}
+button,select,input,textarea{font:inherit;color:inherit;background:#343841;border:1px solid #565e70;border-radius:5px;padding:5px 10px;max-width:100%}
+button,summary,select{cursor:pointer}button:disabled{opacity:.5}.main{background:#2159c3}audio,textarea{width:100%}
+label{display:inline-block;margin:4px 8px 4px 0}input[type=number]{width:125px}input[type=file]{font-size:13px}p{margin:7px 0;overflow-wrap:anywhere}
+strong{color:#ffca7a}#status{color:#91dac5}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+</style>
+<h1>통화 01　<span id="progress"></span></h1>
+<small>개인용 · 오프라인 | 1–19번부터 필요한 만큼만 검수하세요. 두 문장 모두 틀릴 수 있습니다. 먼저 소리를 듣고 비교를 열어 보세요.</small>
+<section>
+<button id="prev">이전</button> <select id="jump"></select> <button id="next">다음</button>
+<p id="time"></p><audio id="player" controls preload="metadata"></audio>
+<button id="play" class="main">구간 듣기</button> <button id="context">앞뒤 2초 더</button> <button id="stop">정지</button>
+<small> 열리지 않으면 같은 작업의 변환 WAV 선택</small> <input type="file" id="wav" accept="audio/wav">
+</section>
+<details id="compare"><summary>AI 초안과 Turbo 비교 · 주변 문맥 포함, 시각은 근사치</summary>
+<div id="cards"><div><strong>기존 AI 청취 초안</strong><p id="a"></p></div><div><strong>Turbo</strong><p id="b"></p></div></div><small id="hint"></small>
+</details>
+<section>
+<strong>해당 구간의 Turbo 판정</strong> <select id="verdict"><option value="">미검수</option><option value="normal">정상</option><option value="error">오류 있음</option><option value="unsure">보류</option></select>
+<label><input type="checkbox" id="critical">중요 오류</label>
+<select id="meaning"><option value="">의미 판단 보류</option><option value="yes">의미 변경</option><option value="no">의미 유지</option></select>
+<div id="tags"></div>
+<details><summary>선택 · 확정 문구, 화자, 실제 판정 범위 지정</summary>
+<small>입력한 범위 안에서 확인한 발언만 적으세요. 침묵이나 불확실한 내용은 비워 두세요. 여러 문제가 있으면 한 가지를 좁혀 판정하세요.</small>
+<textarea id="text" placeholder="확정한 발언만"></textarea>
+<label>시작 ms <input id="start" type="number"></label><label>끝 ms <input id="end" type="number"></label>
+<label>화자 <input id="speaker" size="6" placeholder="A / B"></label></details>
+<button id="save" class="main">기록 후 다음</button> <span id="status" role="status"></span>
+</section>
+<button id="download">검수 JSON 저장</button> <label>이어서 검수 <input id="load" type="file" accept=".json"></label>
+<p><small>기록은 창을 닫으면 사라집니다. 닫기 전에 JSON으로 저장하세요. 음성과 답안은 외부에 공유하지 마세요.</small></p>
+<script>
+const {plan,key,media}=/*DATA*/;
+const $=id=>document.getElementById(id), clips=plan.clips, audio=$('player');
+let index=0, answers={}, limit=null, dirty=false;
+const labels=['누락','짧은 응답','동시 발화','고유명사','전문용어','숫자','단위','부정','비언어음','오인식','추가','시각','화자','불확실'];
+const types={major:'주요 차이',control:'대조 표본',negative:'부정 후보',number:'숫자 후보',uncertain:'재확인'};
+const msg=t=>$('status').textContent=t;
+audio.src=media;
+clips.forEach((c,i)=>$('jump').add(new Option((i+1)+' · '+types[c.stratum],i)));
+plan.tags.forEach((tag,i)=>{let l=document.createElement('label'),x=document.createElement('input');x.type='checkbox';x.id='tag'+i;l.append(x,labels[i]);$('tags').append(l)});
+function stop(){audio.pause();limit=null}
+function play(extra){
+ const c=clips[index];stop();
+ if(!audio.readyState)return msg('변환 WAV 위치를 확인하세요');
+ audio.currentTime=Math.max(0,c.start_ms/1000-extra);limit=c.end_ms/1000+extra;
+ audio.play().catch(()=>msg('재생을 확인하세요'));
+}
+function tick(){if(limit!==null&&audio.currentTime>=limit)stop();if(!audio.paused)requestAnimationFrame(tick)}
+audio.onplaying=tick;audio.ontimeupdate=()=>{if(limit!==null&&audio.currentTime>=limit)stop()};
+$('wav').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');
+ if(hash!==plan.pcm_hash)return msg('다른 음원입니다');
+ stop();audio.src=URL.createObjectURL(f);msg('변환 음원 확인됨')};
+function display(i){
+ stop();index=i;const c=clips[i], r=answers[c.id]||{};
+ $('jump').value=i;$('prev').disabled=!i;$('next').disabled=i===clips.length-1;
+ $('progress').textContent=Object.keys(answers).length+' / '+clips.length+' 기록';
+ $('time').textContent=c.id+'　'+[c.start_ms,c.end_ms].map(x=>new Date(x).toISOString().slice(14,23)).join(' – ')+'　'+((c.end_ms-c.start_ms)/1000).toFixed(2)+'초';
+ $('compare').open=false;$('a').textContent=c.pair[0]||'대응 문구 없음';$('b').textContent=c.pair[1]||'대응 문구 없음';
+ $('hint').textContent='표본과 겹치는 경고 '+(c.warning_ids.join(', ')||'없음')+' · 경고 자체는 오류 판정이 아닙니다';
+ $('start').value=r.start_ms??c.start_ms;$('end').value=r.end_ms??c.end_ms;
+ for(const id of ['text','speaker','verdict'])$(id).value=r[id]||'';
+ $('critical').checked=!!r.critical;$('meaning').value=r.meaning_error==null?'':r.meaning_error?'yes':'no';
+ plan.tags.forEach((k,i)=>$('tag'+i).checked=(r.tags||[]).includes(k));msg('');
+}
+$('save').onclick=()=>{
+ const c=clips[index],start_ms=Number($('start').value),end_ms=Number($('end').value),verdict=$('verdict').value;
+ const text=$('text').value.trim(),critical=$('critical').checked,meaning_error=$('meaning').value===''?null:$('meaning').value==='yes';
+ if(!verdict||!(start_ms>=c.start_ms&&end_ms<=c.end_ms&&start_ms<end_ms&&Number.isInteger(start_ms)&&Number.isInteger(end_ms)))return msg('판정과 구간을 확인하세요');
+ if(verdict!=='error'&&(critical||meaning_error)||verdict==='unsure'&&text)return msg('판정과 상세 정보가 맞지 않습니다');
+ answers[c.id]={verdict,text,critical,meaning_error,start_ms,end_ms,speaker:$('speaker').value.trim(),tags:plan.tags.filter((k,i)=>$('tag'+i).checked)};
+ dirty=true;display(Math.min(index+1,clips.length-1));msg(c.id+' 기록됨 · 닫기 전 JSON 저장');
+};
+$('prev').onclick=()=>display(index-1);$('next').onclick=()=>display(index+1);$('jump').onchange=e=>display(+e.target.value);
+$('play').onclick=()=>play(0);$('context').onclick=()=>play(2);$('stop').onclick=stop;
+$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({key,answers})],{type:'application/json'}));a.download='검수-01.json';a.click();dirty=false};
+$('load').onchange=async e=>{try{const r=JSON.parse(await e.target.files[0].text());if(r.key!==key||!r.answers||dirty&&!confirm('저장하지 않은 기록을 덮어쓸까요?'))return msg('불러오지 않았습니다');answers=r.answers;dirty=false;display(Math.max(0,clips.findIndex(c=>!answers[c.id])))}catch{msg('파일 형식을 확인하세요')}};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
+display(0);
+</script></html>

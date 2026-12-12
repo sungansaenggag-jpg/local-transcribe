@@ -111,7 +111,7 @@ class Desktop:
         self.show_home()
         root.update_idletasks()
         set_window_chrome(root)
-        self.drop_close=enable_drop(root,self.dropped)
+        self.drop_close=enable_drop(root,lambda paths: self.queue.put((self.dropped,paths)))
         root.protocol("WM_DELETE_WINDOW",self.close)
         self.drain_timer=root.after(60,self.drain)
         self.poll_timer=root.after(600,self.poll)

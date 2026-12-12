@@ -11,8 +11,8 @@
   },
   {
     "path": "AGENTS.md",
-    "size": 3890,
-    "sha256": "e3215c964a466eec468a12f8543d07c2f0eca991e65bdcc5ef9f727c5f7cd1e4"
+    "size": 4641,
+    "sha256": "eff5b3036cafb118c55147a2d65561fe227c66bd542894210137c3142aed56df"
   },
   {
     "path": "LICENSE",
@@ -21,8 +21,8 @@
   },
   {
     "path": "README.md",
-    "size": 6591,
-    "sha256": "10ec5d9c18595e4caf6f121c36286b62ece9a08f497c0d4ac64ef0c80c4fa3d3"
+    "size": 7457,
+    "sha256": "882d8774874ca7cd20dc9d2000e41a879930045fc8979a9756e074e8e31133fd"
   },
   {
     "path": "개발 자료/.gitattributes",
@@ -66,8 +66,8 @@
   },
   {
     "path": "개발 자료/1. 소스코드/audio_player.py",
-    "size": 11533,
-    "sha256": "18287c01345897127450869cef321524e48684fe04100e66e6342840b6eea6e2"
+    "size": 12195,
+    "sha256": "8a3be0a268458456f611efb1f18128db3d365611cc0d121e3afceb10cce89738"
   },
   {
     "path": "개발 자료/1. 소스코드/auxiliary_ui.py",
@@ -116,8 +116,8 @@
   },
   {
     "path": "개발 자료/1. 소스코드/desktop_app.py",
-    "size": 60261,
-    "sha256": "e73cdfa2d08d8715ed01c78992da93075101cd183e7a8ac9621ed39d601d0f28"
+    "size": 60299,
+    "sha256": "ab9e730e608dda76235f5498d4383fa4ce135539e30125c3869086a54632a788"
   },
   {
     "path": "개발 자료/1. 소스코드/device_ui.py",
@@ -206,8 +206,8 @@
   },
   {
     "path": "개발 자료/1. 소스코드/result_screen.py",
-    "size": 21418,
-    "sha256": "f458cca8c27fb393f4106047f10387b49c4cda02b3524698fa93ac872f678cf0"
+    "size": 38388,
+    "sha256": "859785b30850bb7fa39c9daca5e4f6abfba8526511ec8de62c5ed7824f06827e"
   },
   {
     "path": "개발 자료/1. 소스코드/retry_asr.py",
@@ -266,8 +266,8 @@
   },
   {
     "path": "개발 자료/1. 소스코드/windows_drop.py",
-    "size": 1790,
-    "sha256": "7274e5b1cd98eb07be5257de1ed442a891af5675c6acdb4f61ca9e9aae2e3d03"
+    "size": 1862,
+    "sha256": "a3238c93e89c714da1c357c632f0e097e7ec266b580a022af96d69818fda7c0c"
   },
   {
     "path": "개발 자료/1. 소스코드/worker.py",
@@ -286,8 +286,8 @@
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/00 프로젝트 지식 지도.md",
-    "size": 8989,
-    "sha256": "d881391c02944eff88693a6295fb48488eaeae2b8176b64802097f7dc00b812e"
+    "size": 9604,
+    "sha256": "5dba041584dcbe28bf10c59c6f6c912a029cdca6fa489535ee692e9ea8e8f94e"
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/01 개발 철학 및 사용자 요구사항.md",
@@ -316,8 +316,8 @@
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/06 문제 해결 및 실패 경험.md",
-    "size": 5476,
-    "sha256": "dd95bbaa2441c46614edfd47b5e29482f0fd8c4aee3eeeaa108c9aa751750a89"
+    "size": 5952,
+    "sha256": "e2126cf236aadb84dae0ac4772476646f3c093fe62314612f1e51a1dd45ec1fe"
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/07 UI·UX 디자인 연구.md",
@@ -331,8 +331,8 @@
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/09 유지보수 및 복원.md",
-    "size": 5388,
-    "sha256": "2c70d4f2a02445ebe6b80d1c12257ba1f24d2c994d844e6b6f0b4ae6816c1755"
+    "size": 7322,
+    "sha256": "6f7594c28651f957d93a7efe765bd20f3f4983f1f61c4acaca67ffbb85c28de4"
   },
   {
     "path": "개발 자료/2. 프로젝트 지식베이스/10 미래 기술 및 업그레이드.md",
@@ -473,6 +473,26 @@
     "path": "개발 자료/2. 프로젝트 지식베이스/기술 비교/후보 평가 양식.md",
     "size": 5816,
     "sha256": "de35b81950cdcb83bc0f1b240aea015e43fc2bf56aeca86a1a20f2c31258be63"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/실사용 전사 평가.md",
+    "size": 9427,
+    "sha256": "e2faddceb4428d78843c69805ed3c13bb088346f1dc6017588e14b7ac4a8d899"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/통화 전사 품질 검토 연구.md",
+    "size": 27898,
+    "sha256": "6d237c62ed95b48ce414dc9ebddcbb164ff17dff13e7e8c7cc2ec14b576ceaca"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/한국어 전사 연구 설정과 집계.json",
+    "size": 3689,
+    "sha256": "7a1190a4e5c8d523877e8628da05bd5a34e9ec9e25e175ff6ce08c7a1292b1bf"
+  },
+  {
+    "path": "개발 자료/2. 프로젝트 지식베이스/한국어 전사 정확도 연구 마감.md",
+    "size": 7387,
+    "sha256": "a3c20cccc80d9e8708298c6176f8d9af488c5959973f39bb1f30d9b89587ceed"
   },
   {
     "path": "개발 자료/3. 기술 및 부품 명세/antlr4-python3-runtime-wheel.json",
@@ -638,6 +658,11 @@
     "path": "개발 자료/5. 성능 및 검증/run_tests.py",
     "size": 856,
     "sha256": "e84ea737b32d3578f497bcf598353ed22ed488d2c127eb8ab9374b0185bfb797"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/v1.1.0 Windows 파일 드롭 종료 검증.md",
+    "size": 4669,
+    "sha256": "fc4533989ce475481ef084ed7c317874b42e4aeb38615d023c3a150d763a350c"
   },
   {
     "path": "개발 자료/5. 성능 및 검증/v1.1.0 공개 전 제품 점검.md",
@@ -810,6 +835,11 @@
     "sha256": "2aeeaec8fdf0e1f246f1b0bc1cff2f748af4ccb570c2aca16724b0385e065f37"
   },
   {
+    "path": "개발 자료/5. 성능 및 검증/시험 코드/test_reader_modes.py",
+    "size": 10638,
+    "sha256": "1ab7e627bee819168b32d2f3a10454fc3b6040757c1fdb89f609424658f3b22d"
+  },
+  {
     "path": "개발 자료/5. 성능 및 검증/시험 코드/test_reconnect.py",
     "size": 1505,
     "sha256": "7957b82fb1c1e5d9185dff29eb0b146092a888cad8ea96914a9571a24ee0c4ac"
@@ -860,6 +890,11 @@
     "sha256": "a9a6d0037194850afbb3b7963fd3d06e977bd4c61f5009a9efaecdb66d32d126"
   },
   {
+    "path": "개발 자료/5. 성능 및 검증/시험 코드/test_windows_drop.py",
+    "size": 1482,
+    "sha256": "c0b129ed2d1eefec96fdc64bb9284a22b5682038bcc9d8d1c0f93c167861db21"
+  },
+  {
     "path": "개발 자료/5. 성능 및 검증/시험 코드/verify_amd_stages.py",
     "size": 2722,
     "sha256": "3378c8797c5cfebcc45c6d267e210e79f31850d0bced211b99b21063765b53bd"
@@ -901,8 +936,8 @@
   },
   {
     "path": "개발 자료/5. 성능 및 검증/시험 코드/verify_desktop.py",
-    "size": 13389,
-    "sha256": "e5f81a4ec61a6a0bf9775620a21c9042c5ef3a280f5602d7a4559b853fc36c79"
+    "size": 13639,
+    "sha256": "705b23795a6053bec48bdc697cdfeda65d400bf192368a169127027772384ca6"
   },
   {
     "path": "개발 자료/5. 성능 및 검증/시험 코드/verify_endurance.py",
@@ -996,8 +1031,8 @@
   },
   {
     "path": "개발 자료/5. 성능 및 검증/시험 코드/verify_result_screen.py",
-    "size": 10106,
-    "sha256": "32f7e249db1d09813a5b9e0bb69e1405e0b5f3c8086b1f85484bb5bf41e5633c"
+    "size": 10136,
+    "sha256": "8d955d97485bf2418b055ddf649b61b69ec281cabe6981bd7770a2445c9a446c"
   },
   {
     "path": "개발 자료/5. 성능 및 검증/시험 코드/verify_revision_cycle.py",
@@ -1080,6 +1115,41 @@
     "sha256": "f0a84e20a21fb384d0e5b3caab83488db7fd609dc4ce05da1c50119b79e6f1d7"
   },
   {
+    "path": "개발 자료/5. 성능 및 검증/평가 도구/README.md",
+    "size": 8524,
+    "sha256": "b445d9cdad14e9f473c11edf692db7e269a716e15f33249190c7f6056a600443"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/평가 도구/evaluate.py",
+    "size": 14499,
+    "sha256": "4b97f5c3aa1f98fa23342e18726d4aa0ac4be49d97c0284bf3ea955f7e02373e"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/평가 도구/metrics.py",
+    "size": 9681,
+    "sha256": "4fbdde8a7b46d0fcf9731f503cadd6ddecbfe2d5b9a1905697f6fdc14bb83ad4"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/평가 도구/register.py",
+    "size": 2590,
+    "sha256": "295193440731c07924cad86da0aee899bdd1a96f55e7e1323a4d4b38551c3094"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/평가 도구/review.html",
+    "size": 8015,
+    "sha256": "30581168e3c4f6361dfa4ef563c912f73c8e24e72b9c7dbb95f7c947b58698b9"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/평가 도구/review.py",
+    "size": 10117,
+    "sha256": "04782285142996c8c672b94c45c3837191ec6f6cebbce7eeb1da88e5d15605f1"
+  },
+  {
+    "path": "개발 자료/5. 성능 및 검증/평가 도구/test_evaluate.py",
+    "size": 7357,
+    "sha256": "56bec172c7022842e6fc575e2268dd97aa6a73afd880ab8a4223fddbcc4c64d8"
+  },
+  {
     "path": "개발 자료/6. 디자인 시스템/01 Gemini 의견과 승인본 대조.md",
     "size": 7983,
     "sha256": "aebed37e9cf624389106bb73ca33583156616d5a67a7c7c63b5bc2755b7bb5e6"
@@ -1090,9 +1160,14 @@
     "sha256": "c8b9ee587278010ed753b46972a4d80bc70b1e66df22cf644e0ab76757b36eeb"
   },
   {
+    "path": "개발 자료/6. 디자인 시스템/품질 검토 모드 시안.html",
+    "size": 6919,
+    "sha256": "df305c7ef062f4ac7370eb6d4bbe2920d72f09ac3c56354370bac00e5897220b"
+  },
+  {
     "path": "개발 자료/7. 유지보수 및 확장/GitHub 보관 범위.md",
-    "size": 3066,
-    "sha256": "676cd5eaaf5ea9082419777485fbe1c95ce2b07c9aba55be787140bbc0c7a2eb"
+    "size": 3421,
+    "sha256": "e20e25173a238b5b7c5c8e223e345be85cb8da2b7a5aeccc22975b2970bede38"
   },
   {
     "path": "개발 자료/7. 유지보수 및 확장/안내.md",
@@ -1151,8 +1226,8 @@
   },
   {
     "path": "완성품/사용 안내/최종 기능 및 설정 목록.md",
-    "size": 5497,
-    "sha256": "f9ce3a8b5a874f3ccf4ef0ccf978eda650664e02f0056a634b048845a0417a81"
+    "size": 7511,
+    "sha256": "3abd7728182e7afddc3135d3c9b969670dcd575f4e4b60c50dcd268b3e307272"
   },
   {
     "path": "완성품/사용 안내/프로그램 최소 및 권장 사양.md",
@@ -1206,8 +1281,8 @@
   },
   {
     "path": "완성품/프로그램/audio_player.py",
-    "size": 11533,
-    "sha256": "18287c01345897127450869cef321524e48684fe04100e66e6342840b6eea6e2"
+    "size": 12195,
+    "sha256": "8a3be0a268458456f611efb1f18128db3d365611cc0d121e3afceb10cce89738"
   },
   {
     "path": "완성품/프로그램/auxiliary_ui.py",
@@ -1256,8 +1331,8 @@
   },
   {
     "path": "완성품/프로그램/desktop_app.py",
-    "size": 60261,
-    "sha256": "e73cdfa2d08d8715ed01c78992da93075101cd183e7a8ac9621ed39d601d0f28"
+    "size": 60299,
+    "sha256": "ab9e730e608dda76235f5498d4383fa4ce135539e30125c3869086a54632a788"
   },
   {
     "path": "완성품/프로그램/device_ui.py",
@@ -1341,8 +1416,8 @@
   },
   {
     "path": "완성품/프로그램/result_screen.py",
-    "size": 21418,
-    "sha256": "f458cca8c27fb393f4106047f10387b49c4cda02b3524698fa93ac872f678cf0"
+    "size": 38388,
+    "sha256": "859785b30850bb7fa39c9daca5e4f6abfba8526511ec8de62c5ed7824f06827e"
   },
   {
     "path": "완성품/프로그램/retry_asr.py",
@@ -1406,8 +1481,8 @@
   },
   {
     "path": "완성품/프로그램/windows_drop.py",
-    "size": 1790,
-    "sha256": "7274e5b1cd98eb07be5257de1ed442a891af5675c6acdb4f61ca9e9aae2e3d03"
+    "size": 1862,
+    "sha256": "a3238c93e89c714da1c357c632f0e097e7ec266b580a022af96d69818fda7c0c"
   },
   {
     "path": "완성품/프로그램/worker.py",

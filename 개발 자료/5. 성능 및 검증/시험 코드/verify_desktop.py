@@ -75,7 +75,7 @@ def launcher():
         user.PostMessageW(hwnd,0x10,0,0)
 
 
-def drop(root,path):
+def drop(root,path,*,post=False):
     kernel=C.windll.kernel32
     kernel.GlobalAlloc.argtypes=[W.UINT,C.c_size_t]; kernel.GlobalAlloc.restype=W.HGLOBAL
     kernel.GlobalLock.argtypes=[W.HGLOBAL]; kernel.GlobalLock.restype=C.c_void_p
@@ -86,7 +86,13 @@ def drop(root,path):
     addr=kernel.GlobalLock(handle)
     C.memmove(addr,blob,len(blob)); kernel.GlobalUnlock(handle)
     hwnd=user.GetAncestor(root.winfo_id(),2)
-    user.SendMessageW(hwnd,0x233,handle,0)
+    if post:
+        user.PostMessageW.argtypes=[W.HWND,W.UINT,W.WPARAM,W.LPARAM]
+        if not user.PostMessageW(hwnd,0x233,handle,0):
+            kernel.GlobalFree(W.HGLOBAL(handle))
+            raise C.WinError()
+    else:
+        user.SendMessageW(hwnd,0x233,handle,0)
 
 
 def descendants(widget):
